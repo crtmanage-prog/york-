@@ -4516,8 +4516,9 @@ async function uploadHomeworkFeedbackImage(file){
   homeworkFeedbackUploading = true;
   try {
   button.disabled = true; saveStatus.textContent = 'Загружаем картинку…';
-  const encodedName = encodeURIComponent(String(file.name || 'image').replace(/[\\/\u0000-\u001f]/g,'_').slice(0,120));
-  const path = `${currentUser.id}/homework-feedback/${activeHomeworkFeedbackId}/${Date.now()}_${encodedName}`;
+  const extension = ({'image/png':'png','image/jpeg':'jpg','image/webp':'webp'})[file.type] || 'img';
+  const uniqueName = (window.crypto && typeof window.crypto.randomUUID === 'function') ? window.crypto.randomUUID() : Math.random().toString(36).slice(2);
+  const path = `${currentUser.id}/homework-feedback/${activeHomeworkFeedbackId}/${Date.now()}_${uniqueName}.${extension}`;
   const {error} = await supabase.storage.from('homework-feedback').upload(path,file,{contentType:file.type,upsert:false});
   if (error){ button.disabled = false; saveStatus.textContent = 'Новый комментарий'; errorEl.textContent = 'Не получилось загрузить изображение. Проверьте доступ к хранилищу и попробуйте ещё раз.'; input.value = ''; return; }
   const {data:signedData,error:signedError} = await supabase.storage.from('homework-feedback').createSignedUrl(path,3600);

@@ -524,6 +524,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 #appScreen .fbk p{margin:0;font-size:13.5px}
 #appScreen .fbk .fb-t{margin:0;font-size:13.5px}
 #appScreen .fbk .fb-t img.fb-img{display:block;max-width:100%;height:auto;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+#appScreen .fb-feedback-image{display:block;margin-top:7px}
+#appScreen .fb-image-toggle{border:0;border-radius:999px;background:#fff;padding:6px 11px;color:#535b4a;font:600 12px 'Golos Text',sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px #e5e7db}
+#appScreen .fb-image-toggle:hover{background:#f7f8ef}
+#appScreen .fbk .fb-t img.fb-img[hidden]{display:none}
 #appScreen .hwc-sub{display:flex;gap:8px;margin-top:4px}
 #appScreen .hwc-sub input{flex:1;min-width:0;height:46px;border-radius:99px;border:none;background:#F7F8EF;box-shadow:inset 0 0 0 1px #ECEBE4;padding:0 18px;font-family:inherit;font-size:13.5px;color:var(--ink)}
 #appScreen .hwc-sub input:focus{outline:none;box-shadow:inset 0 0 0 1.5px #C6DF27;background:#fff}
@@ -2869,7 +2873,7 @@ function renderHomeworkItem(h){
     extra = '<p class="hwc-d" style="margin:0">Сдано — ожидает проверки преподавателем.</p>';
   } else {
     const fb = h.teacher_feedback || 'Проверено.';
-    const long = fb.length > 140;
+    const long = fb.length > 140 && !/data-hw-feedback-path/.test(fb);
     const tn = teacherFullName ? firstName(teacherFullName) : 'преподаватель';
     extra = `<div class="fbk" id="fbk-${h.id}"><span class="av">${esc2(initials(firstName(teacherFullName) || 'П').charAt(0))}</span><div><small>Комментарий преподавателя · ${esc2(tn)}</small><div class="fb-t">${formatTeacherFeedback(fb, h)}</div>${long ? `<button class="fb-more" type="button" onclick="toggleHwClamp('${h.id}')" style="display:none">Показать полностью</button>` : ''}</div></div>`;
   }
@@ -3835,7 +3839,7 @@ function formatTeacherFeedback(value, homework){
         }
         if (tag === 'IMG'){
           var path = child.getAttribute('data-hw-feedback-path') || '', parts = path.split('/'), valid = homework && homework.teacher_id && parts.length >= 4 && parts[0] === String(homework.teacher_id) && parts[1] === 'homework-feedback' && parts[2] === String(homework.id), src = valid && window.__hwFeedbackImageUrls && window.__hwFeedbackImageUrls[path];
-          if (valid && src) out += '<img class="fb-img" src="' + esc2(src) + '" alt="' + esc2(child.getAttribute('alt') || 'Картинка к комментарию') + '" loading="lazy">';
+          if (valid && src) out += '<span class="fb-feedback-image"><button type="button" class="fb-image-toggle" onclick="toggleHomeworkFeedbackImage(this)">Показать изображение</button><img class="fb-img" src="' + esc2(src) + '" alt="' + esc2(child.getAttribute('alt') || 'Картинка к комментарию') + '" loading="lazy" hidden></span>';
           return;
         }
         var inside = clean(child);
@@ -3864,11 +3868,19 @@ async function loadHomeworkFeedbackImages(list){
   window.__hwFeedbackImageExpiry = window.__hwFeedbackImageExpiry || {};
   await Promise.all(Array.from(paths).map(async function(path){
     if (window.__hwFeedbackImageUrls[path] && window.__hwFeedbackImageExpiry[path] > Date.now()) return;
-    var result = await supabase.storage.from('homework-feedback').createSignedUrl(path,3600);
+    var objectPath = path.split('/').map(function(part){ try { return decodeURIComponent(part); } catch (_) { return part; } }).join('/');
+    var result = await supabase.storage.from('homework-feedback').createSignedUrl(objectPath,3600);
     if (!result.error && result.data && result.data.signedUrl){ window.__hwFeedbackImageUrls[path] = result.data.signedUrl; window.__hwFeedbackImageExpiry[path] = Date.now() + 55*60*1000; }
   }));
   renderHomeworkList();
   renderOvHw();
+}
+
+function toggleHomeworkFeedbackImage(button){
+  var image = button && button.parentElement && button.parentElement.querySelector('img.fb-img');
+  if (!image) return;
+  image.hidden = !image.hidden;
+  button.textContent = image.hidden ? 'Показать изображение' : 'Скрыть изображение';
 }
 
 function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -4100,6 +4112,7 @@ function openHw(id){
 function checkFbClamp(){
   document.querySelectorAll('#homeworkList .fbk').forEach(f => {
     const t = f.querySelector('.fb-t'), b = f.querySelector('.fb-more');
+    if (t && t.querySelector('.fb-image-toggle')){ f.classList.add('open'); if (b) b.style.display = 'none'; return; }
     if (!t || !b || f.classList.contains('open')) return;
     b.style.display = t.scrollHeight > t.clientHeight + 2 ? '' : 'none';
   });
@@ -4687,8 +4700,8 @@ document.getElementById('referralCopyCode')?.addEventListener('click', async () 
     var grd = h.status === 'reviewed' && h.grade ? '<span class="grd">' + gradeHtml(h.grade) + '</span>' : '';
     var body = (h.description ? '<p class="hwc-d">' + esc2(h.description) + '</p>' : '') + hwMats(h);
     if (h.status === 'reviewed'){
-      var fb = h.teacher_feedback || 'Проверено.', long = fb.length > 140;
-      body += '<div class="fbk" id="mfbk-' + h.id + '"><span class="av">' + esc2(teacherName().charAt(0).toUpperCase()) + '</span><div><small>' + esc2(teacherName()) + '</small><div class="fb-t">' + formatTeacherFeedback(fb, h) + '</div>' + (long ? '<button class="fb-more" type="button" data-mfb="' + h.id + '">Показать полностью</button>' : '') + '</div></div>';
+      var fb = h.teacher_feedback || 'Проверено.', long = fb.length > 140 && !/data-hw-feedback-path/.test(fb);
+      body += '<div class="fbk' + (/data-hw-feedback-path/.test(fb) ? ' open' : '') + '" id="mfbk-' + h.id + '"><span class="av">' + esc2(teacherName().charAt(0).toUpperCase()) + '</span><div><small>' + esc2(teacherName()) + '</small><div class="fb-t">' + formatTeacherFeedback(fb, h) + '</div>' + (long ? '<button class="fb-more" type="button" data-mfb="' + h.id + '">Показать полностью</button>' : '') + '</div></div>';
     } else body += '<p class="hwc-d" style="margin:0">Сдано — ожидает проверки преподавателем.</p>';
     return '<article class="hwc mhw acc2"><div class="hx-h" data-macc>' + '<div class="hx-t">' + chip + '<b>' + esc2(h.title) + '</b><small>' + esc2(dl.short) + '</small></div>' + grd + '<span class="chv">' + S(P.chv, 15) + '</span></div><div class="acc2-b">' + body + '</div></article>';
   }
