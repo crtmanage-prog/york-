@@ -368,7 +368,74 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   .hw-grade{font-family:'Unbounded',sans-serif; font-weight:700; color:var(--ink); margin-bottom:4px;}
 
+  /* Full homework feedback editor */
+  .hwfb-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(24,26,28,.34);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+  .hwfb-backdrop.open{display:flex}
+  .hwfb-dialog{width:min(790px,100%);max-height:min(820px,94vh);overflow:auto;background:rgba(249,250,251,.78);backdrop-filter:blur(26px) saturate(145%);-webkit-backdrop-filter:blur(26px) saturate(145%);border:1px solid rgba(255,255,255,.78);border-radius:24px;box-shadow:0 26px 90px rgba(0,0,0,.24);padding:16px 18px 12px;transition:width .2s ease,background .2s ease}
+  .hwfb-dialog.answer-open{width:min(1100px,100%);background:rgba(248,249,250,.73)}
+  .hwfb-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;padding:0 2px 12px;border-bottom:1px solid rgba(28,28,28,.08)}
+  .hwfb-identity{display:flex;align-items:center;gap:11px;min-width:0}.hwfb-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:15px;background:var(--accent);display:grid;place-items:center;font:700 13px 'Unbounded',sans-serif;color:var(--ink)}
+  .hwfb-head h2{font:700 16px 'Unbounded',sans-serif;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}.hwfb-sub{color:var(--ink-soft);font-size:12px}
+  .hwfb-head-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto;padding:0;border:0;background:transparent;box-shadow:none}.hwfb-save-status{display:inline-flex;align-items:center;gap:10px;min-height:40px;box-sizing:border-box;padding:0 16px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 2px 4px rgba(36,43,52,.04);font-size:13px;font-weight:600;color:#536070;white-space:nowrap}.hwfb-save-status:before{content:'';width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#b5d51c}
+  .hwfb-answer-toggle{border:1px solid rgba(28,28,28,.08);background:rgba(255,255,255,.42);border-radius:999px;padding:8px 12px;font:600 12px 'Golos Text',sans-serif;cursor:pointer;white-space:nowrap;color:var(--ink)}
+  .hwfb-answer-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;height:40px;padding:0 16px;transition:background .2s,color .2s,padding .2s;flex-shrink:0}
+  .hwfb-head-actions .hwfb-save-status,.hwfb-head-actions .hwfb-answer-toggle{justify-content:center;box-sizing:border-box;width:190px;height:40px;min-height:40px;padding:0 14px;gap:10px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 2px 4px rgba(36,43,52,.04);font:600 13px 'Golos Text',sans-serif;color:#536070}
+  .hwfb-head-actions .hwfb-answer-toggle{width:145px}
+  .hwfb-head-actions .hwfb-answer-toggle.on{width:40px;height:40px;padding:5px;color:#536070;border-radius:50%}
+  .hwfb-eye-off{display:block;width:28px;height:26px;flex-shrink:0}
+  .hwfb-answer-toggle.on .hwfb-eye-off{display:none}
+  .hwfb-eye{display:none;width:28px;height:26px;flex-shrink:0}
+  .hwfb-answer-toggle.on .hwfb-eye{display:block}
+  .hwfb-eye-lid{transform-origin:20px 16px}
+  .hwfb-eye-pupil{transform:translate(var(--eye-x,0px),var(--eye-y,0px));transition:transform .1s ease-out}
+  .eye-reacting .hwfb-eye-pupil{animation:hwfb-eye-glance 1.15s both;transition:none}
+  .eye-reacting .hwfb-eye-lid{animation:hwfb-eye-squint 1.15s both}
+  @keyframes hwfb-eye-glance{0%,58%,100%{transform:translate(0,0)}12%,25%{transform:translate(6px,0)}37%,48%{transform:translate(-6px,0)}}
+  @keyframes hwfb-eye-squint{0%,48%,100%{transform:scaleY(1)}62%{transform:scaleY(.25)}72%,80%{transform:scaleY(.04)}}
+  @media(prefers-reduced-motion:reduce){.hwfb-eye-pupil{transition:none}.eye-reacting .hwfb-eye-pupil,.eye-reacting .hwfb-eye-lid{animation:none}}
+  .hwfb-close{display:grid;place-items:center;flex:0 0 40px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.88);box-shadow:0 2px 4px rgba(36,43,52,.04);border-radius:50%;width:40px;height:40px;padding:0;font:400 25px/1 'Golos Text',sans-serif;cursor:pointer;color:#697584}.hwfb-close:hover{background:#fff;color:#263013}
+  .hwfb-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .hwfb-context{display:none;background:rgba(255,255,255,.37);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.76);border-radius:18px;padding:16px;min-width:0}
+  .hwfb-dialog.answer-open .hwfb-grid{grid-template-columns:minmax(260px, .78fr) minmax(0,1.5fr)}.hwfb-dialog.answer-open .hwfb-context{display:block}
+  .hwfb-compose{background:rgba(255,255,255,.31);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:12px;min-width:0}
+  .hwfb-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#626753;margin:0 0 8px}.hwfb-answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.58;margin:0;color:var(--ink)}
+  .hwfb-context-block{padding:0 0 14px}.hwfb-context-block+.hwfb-context-block{border-top:1px solid rgba(28,28,28,.07);padding-top:14px}.hwfb-context-card{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.72);border-radius:14px;padding:12px}
+  .hwfb-filelist{display:flex;flex-direction:column;gap:8px;margin-top:10px}.hwfb-file-card{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 10px;border:1px solid rgba(28,28,28,.07);border-radius:14px;background:rgba(255,255,255,.67);text-decoration:none;color:var(--ink);transition:background .15s ease,border-color .15s ease}.hwfb-file-card[href]:hover{background:rgba(255,255,255,.9);border-color:rgba(28,28,28,.14)}
+  .hwfb-file-icon{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:rgba(215,239,66,.72);display:grid;place-items:center;color:#596314}.hwfb-file-icon svg,.hwfb-file-open svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .hwfb-file-info{min-width:0;flex:1}.hwfb-file-name,.hwfb-file-meta{display:block}.hwfb-file-name{font-size:12px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hwfb-file-meta{margin-top:2px;color:#686c63;font-size:10px}.hwfb-file-open{display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;color:#5c6255}
+  .hwfb-grade{display:flex;align-items:center;gap:9px;margin:0 2px 8px}.hwfb-grade .hwfb-label{margin:0}.hwfb-grade input{height:30px;width:76px;border:1px solid rgba(28,28,28,.09);border-radius:999px;background:rgba(255,255,255,.48);padding:0 10px;font:12px 'Golos Text',sans-serif}
+  .hwfb-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:7px 9px;background:rgba(255,255,255,.67);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.86);border-radius:14px;margin-bottom:9px}
+  .hwfb-toolbar button{height:31px;min-width:32px;border:1px solid transparent;background:transparent;border-radius:8px;font:600 13px 'Golos Text',sans-serif;cursor:pointer;color:var(--ink)}
+  .hwfb-toolbar button:hover{background:rgba(220,225,228,.58)}.hwfb-toolbar .sep{width:1px;height:20px;background:rgba(28,28,28,.12);margin:0 4px}
+  .hwfb-toolbar .swatch{min-width:0;width:20px;height:20px;border-radius:50%;padding:0;border:1px solid rgba(28,28,28,.08)}.hwfb-toolbar .swatch:hover{outline:2px solid rgba(28,28,28,.18);outline-offset:1px}
+  .hwfb-toolbar .image-action{display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:999px;background:rgba(215,239,66,.82);font-size:11px;white-space:nowrap}
+  .hwfb-toolbar .image-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .hwfb-editor{min-height:290px;max-height:48vh;overflow:auto;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.88);border-radius:15px;padding:17px;font:14px/1.65 'Golos Text',sans-serif;outline:none;box-shadow:inset 0 1px 3px rgba(26,29,31,.025)}
+  .hwfb-editor:empty:before{content:attr(data-placeholder);color:#92969b;pointer-events:none}.hwfb-editor ul,.hwfb-editor ol{padding-left:22px}.hwfb-editor h1{font:700 20px/1.35 'Unbounded',sans-serif;margin:0 0 10px}.hwfb-editor p{margin:0 0 8px}.hwfb-editor img{display:block;max-width:min(100%,640px);max-height:360px;object-fit:contain;border-radius:12px;margin:10px 0}.hwfb-editor img[data-hw-feedback-path]{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+  .hwfb-note{font-size:11px;color:var(--ink-soft);margin:0}.hwfb-error{min-height:16px;color:#c53242;font-size:12px;margin-top:4px}
+  .hwfb-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px 0;margin-top:12px}
+  .hwfb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hwfb-actions button{border:1px solid transparent;background:transparent;border-radius:999px;padding:10px 14px;font:500 12px 'Golos Text',sans-serif;cursor:pointer;color:#424643}.hwfb-actions .primary{background:#252728;color:#fff;border-color:#252728;font-weight:700;padding:12px 18px}.hwfb-actions .primary:hover{background:#111314}
+  .hwfb-draft-status{display:flex;align-items:center;gap:7px;font-size:11px;color:#64685f}.hwfb-draft-status:before{content:'▢';font-size:14px}
+  .hw-fb-rich{font-size:13px;line-height:1.6}.hw-fb-rich p{margin:0 0 8px}.hw-fb-rich ul,.hw-fb-rich ol{padding-left:22px}
+  @media(max-width:720px){.hwfb-backdrop{padding:8px}.hwfb-dialog,.hwfb-dialog.answer-open{width:100%;max-height:96vh;padding:13px 12px 10px;border-radius:19px}.hwfb-head{align-items:flex-start}.hwfb-head h2{max-width:45vw;font-size:14px}.hwfb-head-actions{gap:4px}.hwfb-save-status{display:none}.hwfb-answer-toggle{padding:8px 9px;font-size:11px}.hwfb-grid,.hwfb-dialog.answer-open .hwfb-grid{grid-template-columns:1fr}.hwfb-dialog.answer-open .hwfb-context{max-height:34vh;overflow:auto}.hwfb-editor{min-height:220px;max-height:36vh}.hwfb-toolbar{gap:2px;padding:6px;overflow-x:auto;flex-wrap:nowrap}.hwfb-toolbar .sep{margin:0 2px}.hwfb-footer{align-items:flex-start;flex-direction:column}.hwfb-actions{width:100%;justify-content:flex-end}.hwfb-actions .primary{padding:10px 13px}}
+
+  @media(max-width:720px){
+    .hwfb-grid > *{min-width:0}
+    #hwFeedbackDialog .hwfb-toolbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:7px;overflow:visible;max-width:100%;box-sizing:border-box}
+    #hwFeedbackDialog .hwfb-toolbar .sep{display:none}
+    #hwFeedbackDialog .hwfb-toolbar button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;height:42px;margin:0;padding:0 3px;flex-shrink:0;touch-action:manipulation}
+    #hwFeedbackDialog .hwfb-toolbar .swatch{border:0;border-radius:50%;padding:9px;background-clip:content-box}
+    #hwFeedbackDialog .hwfb-toolbar .swatch[data-value="#ffb3b3"],
+    #hwFeedbackDialog .hwfb-toolbar .swatch[data-value="#1c1c1c"]{grid-column:1}
+    #hwFeedbackDialog .hwfb-toolbar .image-action{grid-column:1 / span 2;gap:5px;padding:0 8px;font-size:12px}
+    #hwFeedbackDialog .hwfb-toolbar button:focus-visible{outline:2px solid #536070;outline-offset:1px}
+  }
+
+  .hwfb-head-actions #hwfbAnswerToggle{width:40px;height:40px;min-height:40px;padding:5px;border-radius:50%;color:#536070}
+  @media(max-width:720px){.hwfb-head-actions #hwfbAnswerToggle{width:36px;height:36px;min-height:36px;padding:4px}}
   /* progress */
+  @media(max-width:720px){.hwfb-head-actions{flex-wrap:wrap}.hwfb-head-actions .hwfb-save-status,.hwfb-head-actions .hwfb-answer-toggle{width:166px;height:36px;min-height:36px;padding:0 10px;font-size:12px}.hwfb-head-actions .hwfb-answer-toggle{width:140px}.hwfb-head-actions .hwfb-answer-toggle.on{width:36px;height:36px;min-height:36px;padding:4px}}
+  @media(max-width:720px){.hwfb-head{flex-wrap:wrap}.hwfb-head-actions{gap:8px;padding:0;margin-left:auto;max-width:100%}.hwfb-save-status{display:inline-flex;min-height:36px;padding:0 12px;font-size:12px;gap:7px}.hwfb-head h2{max-width:calc(100vw - 110px)}.hwfb-head-actions .hwfb-answer-toggle{height:36px;padding:0 12px}.hwfb-close{width:36px;height:36px;flex-basis:36px}}
   .level-hero{
     background:var(--accent); border-radius:var(--radius); padding:28px; text-align:center;
   }
@@ -951,6 +1018,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .hw-files{display:flex; gap:8px; flex-wrap:wrap;}
   .hw-grade{display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:start;}
   .hw-acts{display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;}
+  .hw-grade.hw-review-row{grid-template-columns:150px minmax(0,1fr);align-items:end}
+  .hw-review-row .hw-review-open{justify-self:end;min-height:44px;background:#1c1c1c;color:#fff;box-shadow:none;border:0;filter:none;transform:none}
+  .hw-review-row .hw-review-open:hover,.hw-review-row .hw-review-open:active{background:#1c1c1c;box-shadow:none;filter:none;transform:none}
+  @media(max-width:480px){.hw-grade.hw-review-row{grid-template-columns:100px minmax(0,1fr);gap:10px}.hw-review-row .hw-review-open{padding:8px 12px;white-space:normal;font-size:12px}}
   .hw-fb{background:#FAFAF6; border-radius:14px; padding:10px 14px; font-size:12.5px; color:#2D2E29; line-height:1.45;}
   .hw-form{position:sticky; top:20px;}
   .hw-form .chip-group label{background:#F0EFE8; border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:600; text-transform:none; letter-spacing:0; color:var(--t-ink2); cursor:pointer;}
@@ -1444,6 +1515,8 @@ function getCaptchaToken(box){
 }
 </script>
 <style>.msk-note{background:#F3F8DC;border:1.5px solid #D2E739;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4;color:#1C1C1C}</style>
+<link rel="stylesheet" href="assets/homework-feedback-stickers.css">
+<script src="assets/homework-feedback-stickers.js"></script>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -1950,6 +2023,27 @@ ym(111997160,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 
   </main>
   </div>
+</div>
+
+<div class="hwfb-backdrop" id="hwFeedbackDialog" role="presentation" onclick="if(event.target===this)closeHomeworkFeedback()">
+  <section class="hwfb-dialog" role="dialog" aria-modal="true" aria-labelledby="hwfbTitle">
+    <header class="hwfb-head"><div class="hwfb-identity"><span class="hwfb-avatar" id="hwfbAvatar">У</span><div><h2 id="hwfbTitle">Домашнее задание</h2><div class="hwfb-sub" id="hwfbMeta"></div></div></div><div class="hwfb-head-actions"><span class="hwfb-save-status" id="hwfbSaveStatus">Новый комментарий</span><button class="hwfb-answer-toggle" id="hwfbAnswerToggle" type="button" aria-expanded="false" onclick="toggleHomeworkAnswer()" aria-label="Ответ ученика" aria-controls="hwfbContext" title="Ответ ученика"><svg class="hwfb-eye-off" viewBox="0 0 40 32" aria-hidden="true"><defs><mask id="hwfbEyeOffMask"><rect width="40" height="32" fill="white"/><path d="M7 4L33 28" stroke="black" stroke-width="6"/></mask></defs><g mask="url(#hwfbEyeOffMask)"><path fill="currentColor" fill-rule="evenodd" d="M2 16Q20-8 38 16Q20 40 2 16ZM20 8a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z"/><circle cx="20" cy="16" r="5" fill="currentColor"/></g><path d="M7 4L33 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="hwfb-eye" viewBox="0 0 40 32" fill="none" aria-hidden="true"><defs><clipPath id="hwfbEyeClip"><path d="M3 16Q20-3 37 16Q20 35 3 16Z"/></clipPath></defs><g class="hwfb-eye-lid"><path d="M3 16Q20-3 37 16Q20 35 3 16Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><g clip-path="url(#hwfbEyeClip)"><circle class="hwfb-eye-pupil" cx="20" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2.8"/></g></g></svg></button><button class="hwfb-close" type="button" aria-label="Закрыть" onclick="closeHomeworkFeedback()">×</button></div></header>
+    <div class="hwfb-grid"><aside class="hwfb-context" id="hwfbContext"><div class="hwfb-context-block"><div class="hwfb-label">Ответ ученика</div><div class="hwfb-context-card"><div id="hwfbAnswer" class="hwfb-answer"></div></div><div class="hwfb-filelist" id="hwfbFiles"></div></div><div class="hwfb-context-block"><div class="hwfb-label">Условие задания</div><div class="hwfb-context-card"><div id="hwfbTask" class="hwfb-answer"></div></div></div></aside>
+      <div class="hwfb-compose"><div class="hwfb-grade"><div class="hwfb-label">Оценка</div><input id="hwfbGrade" type="text" placeholder="9/10" maxlength="40"></div>
+        <div class="hwfb-toolbar" role="toolbar" aria-label="Форматирование комментария">
+          <button type="button" data-cmd="formatBlock" data-value="H1" title="Заголовок">H1</button><button type="button" data-cmd="formatBlock" data-value="P" title="Обычный текст">Текст</button><span class="sep"></span>
+          <button type="button" data-cmd="bold" title="Жирный"><b>B</b></button><button type="button" data-cmd="italic" title="Курсив"><i>I</i></button><button type="button" data-cmd="underline" title="Подчёркнутый"><u>U</u></button><button type="button" data-cmd="strikeThrough" title="Зачёркнутый">T̶</button><span class="sep"></span>
+          <button type="button" class="swatch" data-cmd="hiliteColor" data-value="#ffb3b3" style="background:#ffb3b3" title="Красная подсветка"></button><button type="button" class="swatch" data-cmd="hiliteColor" data-value="#fff176" style="background:#fff176" title="Жёлтая подсветка"></button><button type="button" class="swatch" data-cmd="hiliteColor" data-value="#d7ef42" style="background:#d7ef42" title="Неоновая зелёная подсветка"></button><button type="button" class="swatch" data-cmd="hiliteColor" data-value="#ccecff" style="background:#ccecff" title="Светло-голубая подсветка"></button><button type="button" data-cmd="hiliteColor" data-value="transparent" title="Убрать подсветку">◌</button><span class="sep"></span>
+          <button type="button" class="swatch" data-cmd="foreColor" data-value="#1c1c1c" style="background:#1c1c1c" title="Чёрный текст"></button><button type="button" class="swatch" data-cmd="foreColor" data-value="#4d5e00" style="background:#4d5e00" title="Оливковый текст"></button><button type="button" class="swatch" data-cmd="foreColor" data-value="#c31e25" style="background:#c31e25" title="Красный текст"></button><span class="sep"></span>
+          <button type="button" data-cmd="insertUnorderedList" title="Маркированный список">☷</button><button type="button" data-cmd="insertOrderedList" title="Нумерованный список">☷₁</button><span class="sep"></span>
+          <button type="button" class="image-action" id="hwfbImageButton" onclick="selectHomeworkFeedbackImage()" title="Добавить изображение"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 3-4 5 6"/><path d="M16 3v5M13.5 5.5h5"/></svg>Картинка</button><input type="file" id="hwfbImageInput" accept="image/png,image/jpeg,image/webp" hidden>
+          <button type="button" class="sticker-action" id="hwfbStickerButton" aria-label="Стикеры" title="Стикеры" aria-expanded="false" aria-controls="hwfbStickerPicker" onclick="toggleHomeworkStickers()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1" fill="currentColor" stroke="none"/><path d="M8 14a4.3 4.3 0 0 0 8 0"/></svg></button>
+          <button type="button" data-cmd="removeFormat" title="Убрать форматирование">⌫</button>
+        </div><div class="hwfb-sticker-picker" id="hwfbStickerPicker" hidden role="region" aria-label="Стикеры для комментария"><div class="hwfb-sticker-heading"><span>Добавьте реакцию в комментарий</span><button type="button" aria-label="Закрыть стикеры" onclick="closeHomeworkStickers(true)">×</button></div><div class="hwfb-sticker-grid" id="hwfbStickerGrid"></div></div><div id="hwfbEditor" class="hwfb-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Напишите разбор домашней работы…"></div>
+        <div id="hwfbError" class="hwfb-error" role="status"></div>
+      </div></div>
+    <footer class="hwfb-footer"><span class="hwfb-draft-status" id="hwfbDraftStatus">Скриншоты можно вставить через Ctrl+V</span><div class="hwfb-actions"><button type="button" onclick="closeHomeworkFeedback()">Отмена</button><button type="button" onclick="saveHomeworkDraft()">Сохранить черновик</button><button type="button" class="primary" onclick="submitHomeworkFeedback()">Отправить комментарий</button></div></footer>
+  </section>
 </div>
 
 <script>
@@ -4108,6 +4202,7 @@ async function loadAllMyHomework(){
     .eq('teacher_id', currentUser.id).order('due_date', { ascending:true });
   window.__myHomeworkList = data || [];
   renderHomework();
+  loadTeacherHomeworkFeedbackImages(window.__myHomeworkList);
 }
 
 function updateNewSubmissionsBadge(count){
@@ -4173,12 +4268,13 @@ function renderHomework(){
     return `<div class="hw-card">${hwHead(h, '<span class="t-pill amber">на проверке</span>')}
       <div class="hw-answer${hasAns ? '' : ' none'}">${hasAns ? attrEsc(h.submission_text || 'Ответ прикреплён файлом или ссылкой') : 'Ответ пуст: ни текста, ни файла, ни ссылки'}</div>
       ${files ? `<div class="hw-files">${files}</div>` : ''}
-      <div class="hw-grade">
+      <div class="hw-grade hw-review-row">
         <div class="t-f" style="margin:0"><label>Оценка</label><input class="t-in" type="text" id="grade-${h.id}" placeholder="например 9/10"></div>
-        <div class="t-f" style="margin:0"><label>Комментарий ученику</label><textarea class="t-in" id="fb-${h.id}" style="min-height:44px" placeholder="Комментарий ученику"></textarea></div>
+        <textarea class="t-in" id="fb-${h.id}" style="display:none" aria-hidden="true"></textarea>
+        <button type="button" class="btn btn-dark btn-sm hw-review-open" onclick="openHomeworkFeedback('${h.id}')">Открыть проверку</button>
       </div>
       <div class="gz" data-gz="${h.id}" data-fb="fb-${h.id}"></div>
-      <div class="hw-acts"><button class="btn btn-dark btn-sm" onclick="markReviewed('${h.id}')">Отметить проверенным</button></div></div>`;
+      </div>`;
   }).join('') : hwEmpty(HW_ICO_OK, 'Нечего проверять', 'Все сданные работы разобраны. Новые появятся здесь, и придёт уведомление в Telegram.');
 
   const wl = document.getElementById('pendingHomeworkList');
@@ -4191,7 +4287,7 @@ function renderHomework(){
 
   const dl = document.getElementById('doneHomeworkList');
   dl.innerHTML = done.length ? done.map(h => `<div class="hw-card">${hwHead(h, `<span class="t-pill ok">проверено${h.grade ? ' · ' + attrEsc(h.grade) : ''}</span>`)}
-      ${h.teacher_feedback ? `<div class="hw-fb">${attrEsc(h.teacher_feedback)}</div>` : ''}</div>`).join('')
+      ${h.teacher_feedback ? `<div class="hw-fb hw-fb-rich">${sanitizeHwFeedbackHtml(h.teacher_feedback, true, h.id)}</div>` : ''}</div>`).join('')
     : hwEmpty(HW_ICO_DOC, 'Пока пусто', 'Проверенные работы с оценкой и комментарием будут храниться здесь.');
 
   box.classList.toggle('hidden', hwTab !== 'review');
@@ -4229,24 +4325,395 @@ async function downloadSubmission(path){
   window.open(data.signedUrl, '_blank');
 }
 
-async function markReviewed(id){
-  const grade = document.getElementById('grade-' + id).value.trim();
-  const feedback = document.getElementById('fb-' + id).value.trim();
-
-  const { error } = await supabase.from('homework').update({
-    status: 'reviewed',
-    grade: grade || null,
-    teacher_feedback: feedback || null
-  }).eq('id', id);
-
-  if (error){
-    alert('Не получилось сохранить. Попробуй ещё раз.');
+let activeHomeworkFeedbackId = null, hwFeedbackSelection = null;
+let homeworkFeedbackUploading = false, homeworkFeedbackSaving = false;
+function hwfbAllowedColor(value, palette){
+  const raw = String(value || '').toLowerCase().replace(/\s+/g,'');
+  const hex = raw.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+  let candidate = hex ? (hex[1].length === 3 ? '#' + hex[1].split('').map(x=>x+x).join('') : raw) : '';
+  const rgb = raw.match(/^rgb\((\d+),(\d+),(\d+)\)$/);
+  if (rgb) candidate = '#' + rgb.slice(1).map(x=>Number(x).toString(16).padStart(2,'0')).join('');
+  return palette.includes(candidate) ? candidate : '';
+}
+function sanitizeHwFeedbackHtml(input, includeImageSources, homeworkId){
+  const doc = new DOMParser().parseFromString(String(input || ''), 'text/html');
+  const allowed = new Set(['P','DIV','H1','BR','STRONG','B','EM','I','U','S','STRIKE','UL','OL','LI','BLOCKQUOTE']);
+  const highlights = ['#ffb3b3','#fff176','#d7ef42','#ccecff','#e8ef70','#d6ed36','#ffd7d7'], textColors = ['#1c1c1c','#4d5e00','#c31e25']; // Preserve older comments' highlights too.
+  const expectedHomeworkId = homeworkId == null ? activeHomeworkFeedbackId : homeworkId;
+  function clean(node){
+    let out = '';
+    node.childNodes.forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) out += attrEsc(child.nodeValue || '');
+      else if (child.nodeType === Node.ELEMENT_NODE){
+        const tag = child.tagName;
+        if (tag === 'SPAN' && child.hasAttribute('data-hw-sticker')){
+          const sticker = window.YorkHomeworkStickers.html(child.getAttribute('data-hw-sticker'));
+          out += sticker || attrEsc(child.textContent || ''); return;
+        }
+        if (tag === 'IMG'){
+          const path = child.getAttribute('data-hw-feedback-path') || '';
+          const parts = path.split('/');
+          const ownPath = currentUser && parts.length >= 4 && parts[0] === currentUser.id && parts[1] === 'homework-feedback' && parts[2] === String(expectedHomeworkId);
+          if (ownPath){
+            const imageSrc = includeImageSources && window.__teacherHwFeedbackImageUrls && window.__teacherHwFeedbackImageUrls[path] || '';
+            const src = imageSrc ? ` src="${attrEsc(imageSrc)}"` : '';
+            out += `<img data-hw-feedback-path="${attrEsc(path)}"${src} alt="${attrEsc(child.getAttribute('alt') || 'Иллюстрация к комментарию')}" loading="lazy">`;
+          } else if (window.__localHomeworkFeedbackPreview && /^blob:/.test(child.getAttribute('src') || '')) out += `<img src="${attrEsc(child.getAttribute('src'))}" alt="${attrEsc(child.getAttribute('alt') || 'Демо-изображение')}">`;
+          return;
+        }
+        const inner = clean(child);
+        if (tag === 'SPAN' || tag === 'FONT'){
+          const rawBg = tag === 'SPAN' ? child.style.backgroundColor : '';
+          const rawColor = tag === 'SPAN' ? child.style.color : child.getAttribute('color');
+          const bg = hwfbAllowedColor(rawBg, highlights), color = hwfbAllowedColor(rawColor, textColors);
+          const styles = [bg ? 'background-color:' + bg : '', color ? 'color:' + color : ''].filter(Boolean).join(';');
+          out += styles ? `<span style="${styles}">${inner}</span>` : inner;
+        } else out += allowed.has(tag) ? (tag === 'BR' ? '<br>' : '<' + tag.toLowerCase() + '>' + inner + '</' + tag.toLowerCase() + '>') : inner;
+      }
+    });
+    return out;
+  }
+  return clean(doc.body);
+}
+async function loadTeacherHomeworkFeedbackImages(list){
+  if (!supabase || !currentUser) return;
+  const paths = new Set();
+  (list || []).forEach(homework => {
+    if (!homework.teacher_feedback) return;
+    const doc = new DOMParser().parseFromString(String(homework.teacher_feedback), 'text/html');
+    doc.querySelectorAll('img[data-hw-feedback-path]').forEach(img => {
+      const path = img.getAttribute('data-hw-feedback-path') || '', parts = path.split('/');
+      if (parts.length >= 4 && parts[0] === currentUser.id && parts[1] === 'homework-feedback' && parts[2] === String(homework.id)) paths.add(path);
+    });
+  });
+  window.__teacherHwFeedbackImageUrls = window.__teacherHwFeedbackImageUrls || {};
+  window.__teacherHwFeedbackImageExpiry = window.__teacherHwFeedbackImageExpiry || {};
+  await Promise.all(Array.from(paths).map(async path => {
+    if (window.__teacherHwFeedbackImageUrls[path] && window.__teacherHwFeedbackImageExpiry[path] > Date.now()) return;
+    const {data,error} = await supabase.storage.from('homework-feedback').createSignedUrl(path,3600);
+    if (!error && data && data.signedUrl){ window.__teacherHwFeedbackImageUrls[path] = data.signedUrl; window.__teacherHwFeedbackImageExpiry[path] = Date.now() + 55*60*1000; }
+  }));
+  renderHomework();
+}
+function hwFeedbackDraftKey(id){ return 'york.hw-feedback-draft.' + (currentUser && currentUser.id || 'teacher') + '.' + id; }
+function homeworkAttachmentName(path,index){
+  let name = String(path || '').split('/').pop() || ('Вложение ' + (index + 1));
+  name = name.replace(/^\d+_\d+_/, '');
+  try { name = decodeURIComponent(name); } catch(_){}
+  if (/^_+$/.test(name) || !name) name = 'Вложение ' + (index + 1);
+  return name.replace(/_/g, ' ');
+}
+function homeworkFileSize(size){
+  const bytes = Number(size); if (!Number.isFinite(bytes) || bytes <= 0) return '';
+  if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' КБ';
+  return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' МБ';
+}
+function homeworkAttachmentCard(file,index){
+  const image = String(file.mimetype || file.type || '').startsWith('image/');
+  const glyph = image ? '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 17h6"/></svg>';
+  const size = homeworkFileSize(file.size), source = file.source || 'Кабинет ученика';
+  const meta = [size,source].filter(Boolean).map(attrEsc).join(' · ');
+  const path = file.path ? ` href="#" data-dl="${attrEsc(file.path)}"` : '';
+  return `<a class="hwfb-file-card"${path}${file.url ? ` href="${attrEsc(file.url)}" target="_blank" rel="noopener"` : ''}><span class="hwfb-file-icon">${glyph}</span><span class="hwfb-file-info"><span class="hwfb-file-name">${attrEsc(file.name || ('Вложение ' + (index + 1)))}</span><span class="hwfb-file-meta">${meta || attrEsc(source)}</span></span><span class="hwfb-file-open"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></span></a>`;
+}
+async function getHomeworkStorageMetadata(path){
+  if (!supabase || !path) return null;
+  const slash = path.lastIndexOf('/'), folder = slash >= 0 ? path.slice(0,slash) : '', name = path.slice(slash + 1);
+  const {data,error} = await supabase.storage.from('homework').list(folder,{search:name,limit:100});
+  if (error || !data) return null;
+  const file = data.find(item => item.name === name);
+  if (!file) return null;
+  return {name:homeworkAttachmentName(path,0),size:file.metadata && file.metadata.size,mimetype:file.metadata && (file.metadata.mimetype || file.metadata.contentType),source:'Кабинет ученика',path};
+}
+function renderHomeworkFeedbackFiles(id,h){
+  const box = document.getElementById('hwfbFiles');
+  const paths = (h.submission_file_url || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const links = (h.submission_links || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const previewFiles = h.submission_attachment_metadata || [];
+  const cards = paths.map((path,i) => {
+    const file = previewFiles[i] ? {...previewFiles[i],path:null} : {name:homeworkAttachmentName(path,i),size:null,mimetype:'',source:'Кабинет ученика',path};
+    return `<div data-hwfb-file-index="${i}">${homeworkAttachmentCard(file,i)}</div>`;
+  });
+  links.forEach((link,i) => {
+    try { const url = new URL(link); if (url.protocol === 'https:') cards.push(`<div>${homeworkAttachmentCard({name:url.hostname + (url.pathname !== '/' ? url.pathname : ''),source:'Ссылка из ответа',url:url.href},paths.length+i)}</div>`); } catch(_){}
+  });
+  box.innerHTML = cards.join('');
+  if (!window.__localHomeworkFeedbackPreview){
+    paths.forEach(async (path,i) => {
+      const meta = await getHomeworkStorageMetadata(path);
+      if (!meta || activeHomeworkFeedbackId !== id) return;
+      const row = box.querySelector(`[data-hwfb-file-index="${i}"]`); if (row) row.innerHTML = homeworkAttachmentCard(meta,i);
+    });
+  }
+}
+function selectHomeworkFeedbackImage(){
+  const editor = document.getElementById('hwfbEditor'), selection = window.getSelection();
+  if (selection && selection.rangeCount) hwFeedbackSelection = selection.getRangeAt(0).cloneRange();
+  document.getElementById('hwfbImageInput').click();
+}
+let hwStickerSelection = null;
+function closeHomeworkStickers(returnFocus){
+  document.getElementById('hwfbStickerPicker').hidden = true;
+  document.getElementById('hwfbStickerButton').setAttribute('aria-expanded','false');
+  hwStickerSelection = null;
+  if (returnFocus) document.getElementById('hwfbStickerButton').focus();
+}
+function toggleHomeworkStickers(){
+  const picker = document.getElementById('hwfbStickerPicker'), editor = document.getElementById('hwfbEditor');
+  if (!picker.hidden){closeHomeworkStickers(true); return;}
+  const selection = window.getSelection();
+  hwStickerSelection = selection && selection.rangeCount && editor.contains(selection.getRangeAt(0).commonAncestorContainer) ? selection.getRangeAt(0).cloneRange() : null;
+  const grid = document.getElementById('hwfbStickerGrid');
+  grid.innerHTML = window.YorkHomeworkStickers.items.map(item => '<button type="button" data-sticker-id="'+item.id+'" title="'+item.label+'" aria-label="'+item.label+'">'+item.emoji+'</button>').join('');
+  picker.hidden = false; document.getElementById('hwfbStickerButton').setAttribute('aria-expanded','true');
+  grid.querySelector('button').focus();
+}
+document.getElementById('hwfbStickerGrid').addEventListener('click', event => {
+  const button = event.target.closest('[data-sticker-id]'); if (!button) return;
+  const html = window.YorkHomeworkStickers.html(button.dataset.stickerId); if (!html) return;
+  const editor = document.getElementById('hwfbEditor'), selection = window.getSelection();
+  editor.focus();
+  const range = hwStickerSelection && editor.contains(hwStickerSelection.commonAncestorContainer) ? hwStickerSelection : document.createRange();
+  if (range !== hwStickerSelection){range.selectNodeContents(editor); range.collapse(false);}
+  selection.removeAllRanges(); selection.addRange(range);
+  document.execCommand('insertHTML',false,html+'&nbsp;');
+  closeHomeworkStickers(false);
+  editor.dispatchEvent(new Event('input',{bubbles:true}));
+});
+document.getElementById('hwfbStickerPicker').addEventListener('keydown', event => {
+  if (event.key === 'Escape'){event.stopPropagation(); closeHomeworkStickers(true);}
+});
+function insertHomeworkFeedbackImage(path,src,alt){
+  const editor = document.getElementById('hwfbEditor'), selection = window.getSelection();
+  editor.focus();
+  if (hwFeedbackSelection && editor.contains(hwFeedbackSelection.commonAncestorContainer) && selection){ selection.removeAllRanges(); selection.addRange(hwFeedbackSelection); }
+  let range;
+  if (selection && selection.rangeCount && editor.contains(selection.getRangeAt(0).commonAncestorContainer)) range = selection.getRangeAt(0);
+  else { range = document.createRange(); range.selectNodeContents(editor); range.collapse(false); }
+  range.deleteContents();
+  const img = document.createElement('img'); img.alt = alt || 'Иллюстрация к комментарию'; img.src = src;
+  if (path) img.setAttribute('data-hw-feedback-path',path);
+  range.insertNode(img);
+  const br = document.createElement('br'); img.after(br);
+  range.setStartAfter(br); range.collapse(true); selection.removeAllRanges(); selection.addRange(range); hwFeedbackSelection = null;
+  editor.dispatchEvent(new Event('input',{bubbles:true}));
+}
+async function uploadHomeworkFeedbackImage(file){
+  if (homeworkFeedbackUploading || homeworkFeedbackSaving) return;
+  const errorEl = document.getElementById('hwfbError'), saveStatus = document.getElementById('hwfbSaveStatus');
+  if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)){ errorEl.textContent = 'Поддерживаются изображения PNG, JPG и WEBP.'; return; }
+  if (file.size > 10 * 1024 * 1024){ errorEl.textContent = 'Изображение больше 10 МБ. Выберите файл поменьше.'; return; }
+  errorEl.textContent = '';
+  if (window.__localHomeworkFeedbackPreview){
+    const previewUrl = URL.createObjectURL(file);
+    insertHomeworkFeedbackImage('',previewUrl,file.name);
+    saveStatus.textContent = 'Демо-изображение';
     return;
   }
-  await gzSave(id);
-  await loadAllMyHomework();
-  await loadToCheck();
+  if (!activeHomeworkFeedbackId || !supabase){ errorEl.textContent = 'Сначала откройте домашнее задание.'; return; }
+  const input = document.getElementById('hwfbImageInput'), button = document.getElementById('hwfbImageButton');
+  homeworkFeedbackUploading = true;
+  try {
+  button.disabled = true; saveStatus.textContent = 'Загружаем картинку…';
+  const encodedName = encodeURIComponent(String(file.name || 'image').replace(/[\\/\u0000-\u001f]/g,'_').slice(0,120));
+  const path = `${currentUser.id}/homework-feedback/${activeHomeworkFeedbackId}/${Date.now()}_${encodedName}`;
+  const {error} = await supabase.storage.from('homework-feedback').upload(path,file,{contentType:file.type,upsert:false});
+  if (error){ button.disabled = false; saveStatus.textContent = 'Новый комментарий'; errorEl.textContent = 'Не получилось загрузить изображение. Проверьте доступ к хранилищу и попробуйте ещё раз.'; input.value = ''; return; }
+  const {data:signedData,error:signedError} = await supabase.storage.from('homework-feedback').createSignedUrl(path,3600);
+  if (!signedData || signedError){ button.disabled = false; saveStatus.textContent = 'Новый комментарий'; errorEl.textContent = 'Файл загружен, но не удалось показать предпросмотр. Повторите попытку позже.'; input.value = ''; return; }
+  insertHomeworkFeedbackImage(path,signedData.signedUrl,file.name);
+  window.__teacherHwFeedbackImageUrls = window.__teacherHwFeedbackImageUrls || {};
+  window.__teacherHwFeedbackImageUrls[path] = signedData.signedUrl;
+  window.__teacherHwFeedbackImageExpiry = window.__teacherHwFeedbackImageExpiry || {};
+  window.__teacherHwFeedbackImageExpiry[path] = Date.now() + 55*60*1000;
+  button.disabled = false; saveStatus.textContent = 'Картинка добавлена'; input.value = '';
+  } catch (_) {
+    errorEl.textContent = 'Не получилось загрузить изображение. Проверьте соединение и повторите попытку.';
+    saveStatus.textContent = 'Новый комментарий';
+  } finally {
+    homeworkFeedbackUploading = false; button.disabled = false; input.value = '';
+  }
 }
+async function hydrateHomeworkFeedbackImages(root){
+  if (!root || !supabase) return;
+  const images = Array.from(root.querySelectorAll('img[data-hw-feedback-path]'));
+  await Promise.all(images.map(async img => {
+    const path = img.getAttribute('data-hw-feedback-path');
+    const {data,error} = await supabase.storage.from('homework-feedback').createSignedUrl(path,3600);
+    if (!error && data && activeHomeworkFeedbackId && path.split('/')[2] === String(activeHomeworkFeedbackId)){
+      img.src = data.signedUrl;
+      window.__teacherHwFeedbackImageUrls = window.__teacherHwFeedbackImageUrls || {};
+      window.__teacherHwFeedbackImageUrls[path] = data.signedUrl;
+      window.__teacherHwFeedbackImageExpiry = window.__teacherHwFeedbackImageExpiry || {};
+      window.__teacherHwFeedbackImageExpiry[path] = Date.now() + 55*60*1000;
+    }
+  }));
+}
+function openHomeworkFeedback(id){
+  if (homeworkFeedbackUploading || homeworkFeedbackSaving) return;
+  hwFeedbackSelection = null;
+  closeHomeworkStickers(false);
+  const h = (window.__myHomeworkList || []).find(item => String(item.id) === String(id));
+  if (!h) return;
+  activeHomeworkFeedbackId = id;
+  const dlg = document.getElementById('hwFeedbackDialog'), editor = document.getElementById('hwfbEditor');
+  dlg.querySelector('.hwfb-dialog').classList.remove('answer-open');
+  const answerToggle = document.getElementById('hwfbAnswerToggle'); answerToggle.classList.remove('on'); answerToggle.setAttribute('aria-expanded','false');
+  answerToggle.setAttribute('aria-label','Ответ ученика'); answerToggle.title = 'Ответ ученика';
+  document.getElementById('hwfbAvatar').textContent = ovInitials(hwStudentName(h));
+  document.getElementById('hwfbTitle').textContent = h.title || 'Домашнее задание';
+  document.getElementById('hwfbMeta').textContent = hwStudentName(h) + ' · Комментарий преподавателя';
+  document.getElementById('hwfbTask').textContent = h.description || h.title || 'Домашнее задание';
+  document.getElementById('hwfbAnswer').textContent = h.submission_text || (h.submission_file_url || h.submission_links ? 'Ответ приложен файлом или ссылкой.' : 'Ученик не добавил текстовый ответ.');
+  document.getElementById('hwfbGrade').value = document.getElementById('grade-' + id)?.value || h.grade || '';
+  const hiddenFeedback = document.getElementById('fb-' + id);
+  document.getElementById('hwfbError').textContent = '';
+  document.getElementById('hwfbDraftStatus').textContent = 'Скриншоты можно вставить через Ctrl+V';
+  document.getElementById('hwfbSaveStatus').textContent = 'Новый комментарий';
+  let initial = hiddenFeedback?.value ?? h.teacher_feedback ?? '';
+  try {
+    const draft = JSON.parse(localStorage.getItem(hwFeedbackDraftKey(id)) || 'null');
+    if (draft){ initial = draft.html ?? initial; document.getElementById('hwfbGrade').value = draft.grade ?? document.getElementById('hwfbGrade').value; document.getElementById('hwfbSaveStatus').textContent = 'Черновик сохранён'; document.getElementById('hwfbDraftStatus').textContent = 'Черновик сохранён на этом устройстве'; }
+  } catch(_){ document.getElementById('hwfbSaveStatus').textContent = 'Новый комментарий'; }
+  editor.innerHTML = sanitizeHwFeedbackHtml(initial,true);
+  hydrateHomeworkFeedbackImages(editor);
+  renderHomeworkFeedbackFiles(id,h);
+  dlg.classList.add('open'); document.body.style.overflow = 'hidden'; editor.focus();
+}
+function toggleHomeworkAnswer(){
+  resetHomeworkEye();
+  const dlg = document.querySelector('#hwFeedbackDialog .hwfb-dialog'), button = document.getElementById('hwfbAnswerToggle');
+  const open = dlg.classList.toggle('answer-open');
+  button.classList.toggle('on', open); button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Скрыть ответ ученика' : 'Ответ ученика');
+  button.title = open ? 'Скрыть ответ ученика' : 'Ответ ученика';
+}
+function closeHomeworkFeedback(){
+  if (homeworkFeedbackUploading || homeworkFeedbackSaving){ document.getElementById('hwfbError').textContent = 'Дождитесь завершения сохранения или загрузки картинки.'; return; }
+  resetHomeworkEye();
+  closeHomeworkStickers(false);
+  const dlg = document.getElementById('hwFeedbackDialog'); if (dlg) dlg.classList.remove('open');
+  document.body.style.overflow = ''; activeHomeworkFeedbackId = null;
+}
+
+const homeworkEye = {frame:0,timer:0,busy:false,x:0,y:0};
+const homeworkEyeReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function resetHomeworkEye(){
+  cancelAnimationFrame(homeworkEye.frame); clearTimeout(homeworkEye.timer);
+  homeworkEye.frame = 0; homeworkEye.timer = 0; homeworkEye.busy = false;
+  const button = document.getElementById('hwfbAnswerToggle');
+  button.classList.remove('eye-reacting');
+  button.style.setProperty('--eye-x','0px'); button.style.setProperty('--eye-y','0px');
+}
+function trackHomeworkEye(){
+  homeworkEye.frame = 0;
+  const button = document.getElementById('hwfbAnswerToggle');
+  if (homeworkEye.busy || homeworkEyeReducedMotion.matches || !button.classList.contains('on') || !document.getElementById('hwFeedbackDialog').classList.contains('open')) return;
+  const rect = button.getBoundingClientRect(), dx = homeworkEye.x-rect.left-rect.width/2, dy = homeworkEye.y-rect.top-rect.height/2;
+  const distance = Math.hypot(dx,dy), strength = Math.min(distance/100,1);
+  button.style.setProperty('--eye-x',(distance ? dx/distance*5*strength : 0)+'px');
+  button.style.setProperty('--eye-y',(distance ? dy/distance*2.5*strength : 0)+'px');
+}
+document.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch') return;
+  homeworkEye.x = event.clientX; homeworkEye.y = event.clientY;
+  if (!homeworkEye.frame && !homeworkEye.busy && !homeworkEyeReducedMotion.matches && document.getElementById('hwfbAnswerToggle').classList.contains('on') && document.getElementById('hwFeedbackDialog').classList.contains('open')) homeworkEye.frame = requestAnimationFrame(trackHomeworkEye);
+}, {passive:true});
+document.getElementById('hwfbAnswerToggle').addEventListener('pointerenter', event => {
+  const button = event.currentTarget;
+  if (event.pointerType === 'touch' || homeworkEyeReducedMotion.matches || homeworkEye.busy || !button.classList.contains('on')) return;
+  homeworkEye.busy = true; cancelAnimationFrame(homeworkEye.frame); homeworkEye.frame = 0;
+  button.style.setProperty('--eye-x','0px'); button.style.setProperty('--eye-y','0px');
+  button.classList.add('eye-reacting');
+  homeworkEye.timer = setTimeout(() => {
+    button.classList.remove('eye-reacting');
+    homeworkEye.timer = setTimeout(() => {homeworkEye.busy=false; homeworkEye.timer=0; trackHomeworkEye();},2400);
+  },1150);
+});
+homeworkEyeReducedMotion.addEventListener('change',resetHomeworkEye);
+function saveHomeworkDraft(){
+  if (!activeHomeworkFeedbackId) return;
+  if (homeworkFeedbackUploading || homeworkFeedbackSaving){ document.getElementById('hwfbError').textContent = 'Дождитесь завершения загрузки или отправки.'; return; }
+  const html = sanitizeHwFeedbackHtml(document.getElementById('hwfbEditor').innerHTML);
+  try {
+  localStorage.setItem(hwFeedbackDraftKey(activeHomeworkFeedbackId), JSON.stringify({html, grade:document.getElementById('hwfbGrade').value.trim(), savedAt:new Date().toISOString()}));
+  } catch (_) { document.getElementById('hwfbError').textContent = 'Браузер не смог сохранить черновик. Скопируйте текст перед закрытием окна.'; return; }
+  document.getElementById('hwfbSaveStatus').textContent = 'Сохранено';
+  document.getElementById('hwfbDraftStatus').textContent = 'Черновик сохранён на этом устройстве';
+  document.getElementById('hwfbError').textContent = '';
+}
+async function submitHomeworkFeedback(){
+  if (!activeHomeworkFeedbackId) return;
+  if (homeworkFeedbackUploading || homeworkFeedbackSaving){ document.getElementById('hwfbError').textContent = 'Дождитесь завершения загрузки или отправки.'; return; }
+  const id = activeHomeworkFeedbackId, editor = document.getElementById('hwfbEditor');
+  const grade = document.getElementById('hwfbGrade').value.trim();
+  const cleanFeedback = sanitizeHwFeedbackHtml(editor.innerHTML).trim();
+  const hasFeedbackContent = !!(editor.innerText.trim() || editor.querySelector('img[data-hw-feedback-path], img[src^="blob:"], [data-hw-sticker]'));
+  const feedback = hasFeedbackContent ? cleanFeedback : '';
+  document.getElementById('hwfbError').textContent = '';
+  if (window.__localHomeworkFeedbackPreview){
+    window.__myHomeworkList = window.__myHomeworkList.map(h => String(h.id) === String(id) ? {...h,status:'reviewed',grade:grade || null,teacher_feedback:feedback || null} : h);
+    const hiddenGrade = document.getElementById('grade-' + id), hiddenFeedback = document.getElementById('fb-' + id);
+    if (hiddenGrade) hiddenGrade.value = grade;
+    if (hiddenFeedback) hiddenFeedback.value = feedback;
+    try { localStorage.removeItem(hwFeedbackDraftKey(id)); } catch (_) {}
+    closeHomeworkFeedback(); renderHomework();
+    return;
+  }
+  const saveBtn = document.querySelector('#hwFeedbackDialog .hwfb-actions .primary');
+  homeworkFeedbackSaving = true;
+  try {
+  if (saveBtn){ saveBtn.disabled = true; saveBtn.textContent = 'Сохраняем…'; }
+  const { data, error } = await supabase.from('homework').update({status:'reviewed', grade:grade || null, teacher_feedback:feedback || null}).eq('id', id).eq('teacher_id', currentUser.id).select('id').single();
+  if (error || !data){ document.getElementById('hwfbError').textContent = 'Не получилось сохранить комментарий. Проверьте соединение и доступ к заданию.'; return; }
+  const hiddenGrade = document.getElementById('grade-' + id), hiddenFeedback = document.getElementById('fb-' + id);
+  if (hiddenGrade) hiddenGrade.value = grade;
+  if (hiddenFeedback) hiddenFeedback.value = feedback;
+  try { localStorage.removeItem(hwFeedbackDraftKey(id)); } catch (_) {}
+  await gzSave(id);
+  homeworkFeedbackSaving = false;
+  closeHomeworkFeedback();
+  await loadAllMyHomework(); await loadToCheck();
+  } catch (_) {
+    document.getElementById('hwfbError').textContent = 'Не удалось завершить операцию. Проверьте соединение и состояние задания перед повторной отправкой.';
+  } finally {
+    homeworkFeedbackSaving = false;
+    if (saveBtn){ saveBtn.disabled = false; saveBtn.textContent = 'Отправить комментарий'; }
+  }
+}
+async function markReviewed(id){
+  const gradeEl = document.getElementById('grade-' + id), feedbackEl = document.getElementById('fb-' + id);
+  const grade = gradeEl ? gradeEl.value.trim() : '';
+  const feedback = feedbackEl ? feedbackEl.value.trim() : '';
+  const { data, error } = await supabase.from('homework').update({status:'reviewed', grade:grade || null, teacher_feedback:feedback || null}).eq('id', id).eq('teacher_id', currentUser.id).select('id').single();
+  if (error || !data){ alert('Не получилось сохранить результат. Проверьте доступ к заданию и попробуйте ещё раз.'); return; }
+  await gzSave(id); await loadAllMyHomework(); await loadToCheck();
+}
+document.addEventListener('click', e => {
+  const button = e.target.closest && e.target.closest('#hwFeedbackDialog [data-cmd]');
+  if (!button) return;
+  e.preventDefault();
+  document.execCommand(button.dataset.cmd, false, button.dataset.value || null);
+});
+document.querySelector('#hwFeedbackDialog .hwfb-toolbar')?.addEventListener('mousedown', e => e.preventDefault());
+document.getElementById('hwfbImageInput')?.addEventListener('change', e => uploadHomeworkFeedbackImage(e.target.files && e.target.files[0]));
+document.getElementById('hwfbEditor')?.addEventListener('input', () => {
+  if (!activeHomeworkFeedbackId) return;
+  const hidden = document.getElementById('fb-' + activeHomeworkFeedbackId);
+  if (hidden){ hidden.value = sanitizeHwFeedbackHtml(document.getElementById('hwfbEditor').innerHTML); hidden.dispatchEvent(new Event('input', {bubbles:true})); }
+});
+document.getElementById('hwfbEditor')?.addEventListener('paste', e => {
+  const clip = e.clipboardData || window.clipboardData;
+  const imageItem = clip && Array.from(clip.items || []).find(item => item.type && item.type.startsWith('image/'));
+  if (imageItem){
+    e.preventDefault(); const selection = window.getSelection();
+    if (selection && selection.rangeCount) hwFeedbackSelection = selection.getRangeAt(0).cloneRange();
+    uploadHomeworkFeedbackImage(imageItem.getAsFile()); return;
+  }
+  e.preventDefault(); document.execCommand('insertText', false, clip.getData('text/plain'));
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeHomeworkFeedbackId) closeHomeworkFeedback(); });
 
 /* ---------- «Над чем поработать»: темы из каталога + заметка, которую ученик не видит ---------- */
 let skillTopics = null;
@@ -4671,6 +5138,7 @@ async function gzSave(id){
 
     /* --- проверка работы --- */
     review: function(id){
+      if (typeof openHomeworkFeedback === 'function'){ openHomeworkFeedback(id); return; }
       var h = hwList().find(function(x){ return x.id === id; }); if (!h) return;
       var nm = hwStudentName(h), links = h.submission_links ? h.submission_links.split('\n').filter(Boolean) : [];
       var hasAns = h.submission_text || h.submission_file_url || links.length;

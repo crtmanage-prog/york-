@@ -522,6 +522,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 #appScreen .fbk>div{flex:1;background:#F7F8EF;border-radius:4px 16px 16px 16px;padding:10px 14px}
 #appScreen .fbk small{display:block;font-size:11.5px;color:var(--ink3);margin-bottom:3px}
 #appScreen .fbk p{margin:0;font-size:13.5px}
+#appScreen .fbk .fb-t{margin:0;font-size:13.5px}
+#appScreen .fbk .fb-t img.fb-img{display:block;max-width:100%;height:auto;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin:10px 0}
 #appScreen .hwc-sub{display:flex;gap:8px;margin-top:4px}
 #appScreen .hwc-sub input{flex:1;min-width:0;height:46px;border-radius:99px;border:none;background:#F7F8EF;box-shadow:inset 0 0 0 1px #ECEBE4;padding:0 18px;font-family:inherit;font-size:13.5px;color:var(--ink)}
 #appScreen .hwc-sub input:focus{outline:none;box-shadow:inset 0 0 0 1.5px #C6DF27;background:#fff}
@@ -536,8 +538,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 #appScreen .st-dl svg{width:15px;height:15px}
 #appScreen .grd{display:inline-flex;align-items:baseline;gap:1px;margin-left:auto;font-family:Unbounded;font-weight:800;font-size:18px;color:var(--ink);background:#F7F8EF;border-radius:12px;padding:4px 10px;box-shadow:inset 0 0 0 1px #ECEDE0}
 #appScreen .grd small{font-family:'Golos Text';font-size:11px;font-weight:600;color:var(--ink3)}
-#appScreen .fbk p.fb-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
-#appScreen .fbk.open p.fb-t{display:block}
+#appScreen .fbk .fb-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+#appScreen .fbk.open .fb-t{display:block}
 #appScreen .fb-more{border:none;background:none;padding:0;margin-top:6px;font-family:inherit;font-size:12.5px;font-weight:700;color:#3F5A06;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C6DF27}
 #appScreen .hwc-sub2{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 #appScreen .hwc-sub2 textarea{resize:vertical;min-height:64px;border-radius:18px;border:none;background:#F7F8EF;box-shadow:inset 0 0 0 1px #ECEBE4;padding:12px 16px;font-family:inherit;font-size:13.5px;color:var(--ink)}
@@ -905,7 +907,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   #appScreen .mhw .hwc-d{font-size:12.5px}
   #appScreen .mhw .hwc-sub2 textarea{min-height:56px;font-size:13px}
   #appScreen .mhw .fbk .av{width:30px;height:30px;font-size:11px}
-  #appScreen .mhw .fbk p{font-size:12.5px}
+  #appScreen .mhw .fbk p,#appScreen .mhw .fbk .fb-t{font-size:12.5px}
   #appScreen .res-row{display:flex;align-items:center;gap:14px}
   #appScreen .res-row .big{font-size:32px}
   #appScreen .res-row .gr-row{margin:0;margin-left:auto}
@@ -1474,6 +1476,8 @@ function getCaptchaToken(box){
   });
 }
 </script>
+<link rel="stylesheet" href="assets/homework-feedback-stickers.css">
+<script src="assets/homework-feedback-stickers.js"></script>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -2773,6 +2777,7 @@ async function loadHomework(){
   renderHwCounts();
   renderHwAvg();
   renderOvHw();
+  loadHomeworkFeedbackImages(list);
 
   const pending = list.filter(h => h.status === 'assigned').length;
   const sideBadge = $id('sideHwBadge');
@@ -2866,7 +2871,7 @@ function renderHomeworkItem(h){
     const fb = h.teacher_feedback || 'Проверено.';
     const long = fb.length > 140;
     const tn = teacherFullName ? firstName(teacherFullName) : 'преподаватель';
-    extra = `<div class="fbk" id="fbk-${h.id}"><span class="av">${esc2(initials(firstName(teacherFullName) || 'П').charAt(0))}</span><div><small>Комментарий преподавателя · ${esc2(tn)}</small><p class="fb-t">${esc2(fb)}</p>${long ? `<button class="fb-more" type="button" onclick="toggleHwClamp('${h.id}')" style="display:none">Показать полностью</button>` : ''}</div></div>`;
+    extra = `<div class="fbk" id="fbk-${h.id}"><span class="av">${esc2(initials(firstName(teacherFullName) || 'П').charAt(0))}</span><div><small>Комментарий преподавателя · ${esc2(tn)}</small><div class="fb-t">${formatTeacherFeedback(fb, h)}</div>${long ? `<button class="fb-more" type="button" onclick="toggleHwClamp('${h.id}')" style="display:none">Показать полностью</button>` : ''}</div></div>`;
   }
 
   return `<article class="hwc${due ? ' due' : ''}" id="hwc-${h.id}" data-st="${due ? 'todo' : 'done'}">
@@ -3809,6 +3814,62 @@ function sv(p, w){ return '<svg viewBox="0 0 24 24"' + (w ? ` style="width:${w}p
 function $id(id){ return document.getElementById(id); }
 
 function esc2(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])); }
+function formatTeacherFeedback(value, homework){
+  var raw = String(value == null ? '' : value);
+  if (!/<\/?(p|div|br|strong|b|em|i|u|s|strike|h1|ul|ol|li|blockquote|span|font|img)\b/i.test(raw)) return esc2(raw).replace(/\r?\n/g, '<br>');
+  var doc = new DOMParser().parseFromString(raw, 'text/html'), allowed = {P:1,DIV:1,H1:1,BR:1,STRONG:1,B:1,EM:1,I:1,U:1,S:1,STRIKE:1,UL:1,OL:1,LI:1,BLOCKQUOTE:1};
+  var highlights = ['#ffb3b3','#fff176','#d7ef42','#ccecff','#e8ef70','#d6ed36','#ffd7d7'], textColors = ['#1c1c1c','#4d5e00','#c31e25']; // Preserve older comments' highlights too.
+  function safeColor(value, palette){
+    var rawColor = String(value || '').toLowerCase().replace(/\s+/g,''), hex = rawColor.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/), result = hex ? (hex[1].length === 3 ? '#' + hex[1].split('').map(function(x){return x+x;}).join('') : rawColor) : '', rgb = rawColor.match(/^rgb\((\d+),(\d+),(\d+)\)$/);
+    if (rgb) result = '#' + rgb.slice(1).map(function(x){return Number(x).toString(16).padStart(2,'0');}).join('');
+    return palette.indexOf(result) >= 0 ? result : '';
+  }
+  function clean(node){
+    var out = '';
+    node.childNodes.forEach(function(child){
+      if (child.nodeType === 3) out += esc2(child.nodeValue || '');
+      else if (child.nodeType === 1){
+        var tag = child.tagName;
+        if (tag === 'SPAN' && child.hasAttribute('data-hw-sticker')){
+          out += window.YorkHomeworkStickers.html(child.getAttribute('data-hw-sticker')) || esc2(child.textContent || ''); return;
+        }
+        if (tag === 'IMG'){
+          var path = child.getAttribute('data-hw-feedback-path') || '', parts = path.split('/'), valid = homework && homework.teacher_id && parts.length >= 4 && parts[0] === String(homework.teacher_id) && parts[1] === 'homework-feedback' && parts[2] === String(homework.id), src = valid && window.__hwFeedbackImageUrls && window.__hwFeedbackImageUrls[path];
+          if (valid && src) out += '<img class="fb-img" src="' + esc2(src) + '" alt="' + esc2(child.getAttribute('alt') || 'Картинка к комментарию') + '" loading="lazy">';
+          return;
+        }
+        var inside = clean(child);
+        if (tag === 'SPAN' || tag === 'FONT'){
+          var bg = tag === 'SPAN' ? safeColor(child.style.backgroundColor, highlights) : '', color = tag === 'SPAN' ? safeColor(child.style.color, textColors) : safeColor(child.getAttribute('color'), textColors), styles = [bg ? 'background-color:' + bg : '', color ? 'color:' + color : ''].filter(Boolean).join(';');
+          out += styles ? '<span style="' + styles + '">' + inside + '</span>' : inside;
+        } else out += allowed[tag] ? (tag === 'BR' ? '<br>' : '<' + tag.toLowerCase() + '>' + inside + '</' + tag.toLowerCase() + '>') : inside;
+      }
+    });
+    return out;
+  }
+  return clean(doc.body);
+}
+async function loadHomeworkFeedbackImages(list){
+  if (!supabase || !currentUser) return;
+  var paths = new Set();
+  (list || []).forEach(function(homework){
+    if (!homework.teacher_feedback || !homework.teacher_id) return;
+    var doc = new DOMParser().parseFromString(String(homework.teacher_feedback), 'text/html');
+    doc.querySelectorAll('img[data-hw-feedback-path]').forEach(function(img){
+      var path = img.getAttribute('data-hw-feedback-path') || '', parts = path.split('/');
+      if (parts.length >= 4 && parts[0] === String(homework.teacher_id) && parts[1] === 'homework-feedback' && parts[2] === String(homework.id)) paths.add(path);
+    });
+  });
+  window.__hwFeedbackImageUrls = window.__hwFeedbackImageUrls || {};
+  window.__hwFeedbackImageExpiry = window.__hwFeedbackImageExpiry || {};
+  await Promise.all(Array.from(paths).map(async function(path){
+    if (window.__hwFeedbackImageUrls[path] && window.__hwFeedbackImageExpiry[path] > Date.now()) return;
+    var result = await supabase.storage.from('homework-feedback').createSignedUrl(path,3600);
+    if (!result.error && result.data && result.data.signedUrl){ window.__hwFeedbackImageUrls[path] = result.data.signedUrl; window.__hwFeedbackImageExpiry[path] = Date.now() + 55*60*1000; }
+  }));
+  renderHomeworkList();
+  renderOvHw();
+}
 
 function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
@@ -4627,7 +4688,7 @@ document.getElementById('referralCopyCode')?.addEventListener('click', async () 
     var body = (h.description ? '<p class="hwc-d">' + esc2(h.description) + '</p>' : '') + hwMats(h);
     if (h.status === 'reviewed'){
       var fb = h.teacher_feedback || 'Проверено.', long = fb.length > 140;
-      body += '<div class="fbk" id="mfbk-' + h.id + '"><span class="av">' + esc2(teacherName().charAt(0).toUpperCase()) + '</span><div><small>' + esc2(teacherName()) + '</small><p class="fb-t">' + esc2(fb) + '</p>' + (long ? '<button class="fb-more" type="button" data-mfb="' + h.id + '">Показать полностью</button>' : '') + '</div></div>';
+      body += '<div class="fbk" id="mfbk-' + h.id + '"><span class="av">' + esc2(teacherName().charAt(0).toUpperCase()) + '</span><div><small>' + esc2(teacherName()) + '</small><div class="fb-t">' + formatTeacherFeedback(fb, h) + '</div>' + (long ? '<button class="fb-more" type="button" data-mfb="' + h.id + '">Показать полностью</button>' : '') + '</div></div>';
     } else body += '<p class="hwc-d" style="margin:0">Сдано — ожидает проверки преподавателем.</p>';
     return '<article class="hwc mhw acc2"><div class="hx-h" data-macc>' + '<div class="hx-t">' + chip + '<b>' + esc2(h.title) + '</b><small>' + esc2(dl.short) + '</small></div>' + grd + '<span class="chv">' + S(P.chv, 15) + '</span></div><div class="acc2-b">' + body + '</div></article>';
   }
