@@ -4197,6 +4197,11 @@ async function saveDayNote(){
 }
 
 /* ---------- CHECK (SUBMITTED HOMEWORK) ---------- */
+function homeworkActivityTime(homework, field){
+  var value = homework && (homework[field] || homework.created_at || homework.due_date);
+  var time = value ? Date.parse(value) : 0;
+  return Number.isFinite(time) ? time : 0;
+}
 async function loadAllMyHomework(){
   const { data } = await supabase.from('homework').select('*, profiles!homework_student_id_fkey(full_name)')
     .eq('teacher_id', currentUser.id).order('due_date', { ascending:true });
@@ -4252,7 +4257,8 @@ function renderHomework(){
   const all = (window.__myHomeworkList || []);
   const flt = (document.getElementById('hwFilter') || {}).value || '';
   const pick = st => all.filter(h => h.status === st && (!flt || h.student_id === flt));
-  const review = pick('submitted'), waiting = pick('assigned'), done = pick('reviewed');
+  const newestFirst = field => (a,b) => homeworkActivityTime(b,field) - homeworkActivityTime(a,field);
+  const review = pick('submitted').sort(newestFirst('submitted_at')), waiting = pick('assigned').sort(newestFirst('created_at')), done = pick('reviewed').sort(newestFirst('reviewed_at'));
   const lateCount = all.filter(h => h.status === 'assigned' && hwDaysLate(h.due_date)).length;
   document.getElementById('hwNReview').textContent = review.length;
   document.getElementById('hwNWaiting').textContent = waiting.length;
@@ -4654,7 +4660,7 @@ async function submitHomeworkFeedback(){
   const feedback = hasFeedbackContent ? cleanFeedback : '';
   document.getElementById('hwfbError').textContent = '';
   if (window.__localHomeworkFeedbackPreview){
-    window.__myHomeworkList = window.__myHomeworkList.map(h => String(h.id) === String(id) ? {...h,status:'reviewed',grade:grade || null,teacher_feedback:feedback || null} : h);
+    window.__myHomeworkList = window.__myHomeworkList.map(h => String(h.id) === String(id) ? {...h,status:'reviewed',reviewed_at:new Date().toISOString(),grade:grade || null,teacher_feedback:feedback || null} : h);
     const hiddenGrade = document.getElementById('grade-' + id), hiddenFeedback = document.getElementById('fb-' + id);
     if (hiddenGrade) hiddenGrade.value = grade;
     if (hiddenFeedback) hiddenFeedback.value = feedback;
@@ -4953,7 +4959,8 @@ async function gzSave(id){
     var box = $('mHw'); if (!box) return;
     var all = hwList(), flt = ($('hwFilter') || {}).value || '';
     var pick = function(s){ return all.filter(function(h){ return h.status === s && (!flt || h.student_id === flt); }); };
-    var review = pick('submitted'), waiting = pick('assigned'), done = pick('reviewed');
+    var recentFirst = function(field){ return function(a,b){ return homeworkActivityTime(b,field) - homeworkActivityTime(a,field); }; };
+    var review = pick('submitted').sort(recentFirst('submitted_at')), waiting = pick('assigned').sort(recentFirst('created_at')), done = pick('reviewed').sort(recentFirst('reviewed_at'));
     var tabs = [['review', 'Проверить', review.length], ['waiting', 'Ждут', waiting.length], ['done', 'Готово', done.length]];
     var seg = '<div class="m-seg">' + tabs.map(function(t){ return '<button type="button" class="' + (hwTab === t[0] ? 'on' : '') + '" onclick="M.hwTab(\'' + t[0] + '\')">' + t[1] + (t[2] ? '<small>' + t[2] + '</small>' : '') + '</button>'; }).join('') + '</div>';
     var rows = function(list, pillFn, tap){

@@ -2770,11 +2770,16 @@ function renderHistoryList(){
 }
 
 /* ---------- HOMEWORK ---------- */
+function homeworkActivityTime(homework){
+  var value = homework && (homework.reviewed_at || homework.submitted_at || homework.created_at || homework.due_date);
+  var time = value ? Date.parse(value) : 0;
+  return Number.isFinite(time) ? time : 0;
+}
 async function loadHomework(){
   const { data: hw } = await supabase.from('homework').select('*')
     .eq('student_id', currentUser.id).order('due_date', { ascending:true });
 
-  const list = hw || [];
+  const list = (hw || []).slice().sort((a,b) => homeworkActivityTime(b) - homeworkActivityTime(a));
   window.__hwList = list;
   window.__hwFilter = window.__hwFilter || 'all';
   renderHomeworkList();
