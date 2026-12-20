@@ -1482,6 +1482,7 @@ function getCaptchaToken(box){
 </script>
 <link rel="stylesheet" href="assets/homework-feedback-stickers.css">
 <script src="assets/homework-feedback-stickers.js"></script>
+<style>.york-holiday{position:relative;isolation:isolate;overflow:hidden;background:#dceeff!important;color:#21486a!important;box-shadow:inset 0 0 0 1px #b2d5f3}.york-holiday-label{position:absolute;right:5px;bottom:5px;color:#326a98;font-size:15px;line-height:1;pointer-events:none;animation:york-holiday-fall 5s ease-in-out infinite}.york-holiday:nth-child(even) .york-holiday-label{animation-delay:-2s}.york-holiday::after{content:"";position:absolute;inset:-50% 0 0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 22% 30%,white 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,white 0 1px,transparent 2px);background-size:100% 50%;animation:york-holiday-snow 7s linear infinite}@keyframes york-holiday-fall{0%{transform:translateY(-14px);opacity:0}25%,75%{opacity:.9}100%{transform:translateY(4px);opacity:0}}@keyframes york-holiday-snow{to{transform:translateY(50%)}}@media(prefers-reduced-motion:reduce){.york-holiday-label,.york-holiday::after{animation:none}}</style>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -2498,7 +2499,7 @@ function renderWeekGrid(){
     const ls = lessonsByDay[key] || [];
     const t = ls.length ? new Date(ls[0].lesson_date).toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit', timeZone:tz }) : '·';
     const wdn = key === todayKey ? 'Сегодня' : cap(WEEKDAY_SHORT_RU[i7(d)]);
-    return `<button class="dy ${ls.length ? 'l' : ''} ${key === todayKey ? 'td' : ''} ${key === sel ? 'on' : ''}" data-d="${key}" type="button"><small>${wdn}</small><b>${d.getDate()}</b><span class="tm">${t}</span></button>`;
+    return `<button class="dy ${ls.length ? 'l' : ''} ${key === todayKey ? 'td' : ''} ${key === sel ? 'on' : ''}${((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '')}" data-d="${key}" type="button"><small>${wdn}</small><b>${d.getDate()}</b><span class="tm">${t}</span>${((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}</button>`;
   }).join('');
 
   // карточка выбранного дня
@@ -4624,7 +4625,7 @@ document.getElementById('referralCopyCode')?.addEventListener('click', async () 
       + days.map(function(d){
           var k = fmtLocalKey(d), ls = by[k] || [];
           var t = ls.length ? fmtTimeOnly(ls[0].lesson_date) : '';
-          return '<div class="d ' + (ls.length ? 'l ' : '') + (k === todayKey ? 'td ' : '') + (k === sel ? 'on' : '') + '" data-mday="' + k + '"><small>' + (k === todayKey ? 'Сег.' : cap(WEEKDAY_SHORT_RU[i7(d)])) + '</small><b>' + d.getDate() + '</b><span class="dot"></span><i>' + t + '</i></div>';
+          return '<div class="d ' + (ls.length ? 'l ' : '') + (k === todayKey ? 'td ' : '') + (k === sel ? 'on' : '') + ((k >= '2026-12-31' && k <= '2027-01-08') ? ' york-holiday' : '') + '" data-mday="' + k + '"><small>' + (k === todayKey ? 'Сег.' : cap(WEEKDAY_SHORT_RU[i7(d)])) + '</small><b>' + d.getDate() + '</b><span class="dot"></span><i>' + t + '</i>' + ((k >= '2026-12-31' && k <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '') + '</div>';
         }).join('') + '</div></div>';
     var sl = by[sel] || [], detail;
     if (sl.length){

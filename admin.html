@@ -509,6 +509,7 @@ function getCaptchaToken(box){
 }
 </script>
 <style>.msk-note{background:#F3F8DC;border:1.5px solid #D2E739;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4;color:#1C1C1C}</style>
+<style>.york-holiday{position:relative;isolation:isolate;overflow:hidden;background:#dceeff!important;color:#21486a!important;box-shadow:inset 0 0 0 1px #b2d5f3}.york-holiday-label{position:absolute;right:5px;bottom:5px;color:#326a98;font-size:15px;line-height:1;pointer-events:none;animation:york-holiday-fall 5s ease-in-out infinite}.york-holiday:nth-child(even) .york-holiday-label{animation-delay:-2s}.york-holiday::after{content:"";position:absolute;inset:-50% 0 0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 22% 30%,white 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,white 0 1px,transparent 2px);background-size:100% 50%;animation:york-holiday-snow 7s linear infinite}@keyframes york-holiday-fall{0%{transform:translateY(-14px);opacity:0}25%,75%{opacity:.9}100%{transform:translateY(4px);opacity:0}}@keyframes york-holiday-snow{to{transform:translateY(50%)}}@media(prefers-reduced-motion:reduce){.york-holiday-label,.york-holiday::after{animation:none}}</style>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -2170,7 +2171,7 @@ function renderCalendar(){
 
     const studentNoteDot = noteStudentDaysSet.has(key) ? '<span class="student-note-dot" title="Есть заметка об ученике">📌</span>' : '';
 
-    cells.push(`<button type="button" class="${classes.join(' ')}" data-date="${key}">
+    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}
       <div class="cal-day-top">
         <span class="cal-day-num">${d}</span>
         ${isToday ? '<span class="cal-today-badge">Сегодня</span>' : ''}
@@ -5206,7 +5207,7 @@ function renderReqCalendar(){
     if (dateObj.getDay() === 0) classes.push('dayoff');
     if (key === todayKey) classes.push('today');
     if (key === window.__reqSelectedDate) classes.push('selected');
-    cells.push(`<button type="button" class="${classes.join(' ')}" data-date="${key}">${d}</button>`);
+    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}${d}</button>`);
   }
   document.getElementById('reqCalGrid').innerHTML = cells.join('');
   document.querySelectorAll('#reqCalGrid .cal-day:not(.empty)').forEach(btn => {

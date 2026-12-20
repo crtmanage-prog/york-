@@ -1529,6 +1529,7 @@ function getCaptchaToken(box){
 <script src="assets/homework-feedback-stickers.js"></script>
 <script src="assets/homework-edit.js"></script>
 <link rel="stylesheet" href="assets/teacher-winter.css">
+<style>.york-holiday{position:relative;isolation:isolate;overflow:hidden;background:#dceeff!important;color:#21486a!important;box-shadow:inset 0 0 0 1px #b2d5f3}.york-holiday-label{position:absolute;right:5px;bottom:5px;color:#326a98;font-size:15px;line-height:1;pointer-events:none;animation:york-holiday-fall 5s ease-in-out infinite}.york-holiday:nth-child(even) .york-holiday-label{animation-delay:-2s}.york-holiday::after{content:"";position:absolute;inset:-50% 0 0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 22% 30%,white 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,white 0 1px,transparent 2px);background-size:100% 50%;animation:york-holiday-snow 7s linear infinite}@keyframes york-holiday-fall{0%{transform:translateY(-14px);opacity:0}25%,75%{opacity:.9}100%{transform:translateY(4px);opacity:0}}@keyframes york-holiday-snow{to{transform:translateY(50%)}}@media(prefers-reduced-motion:reduce){.york-holiday-label,.york-holiday::after{animation:none}}</style>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -3758,7 +3759,7 @@ function renderCalendar(){
     const noteDot = (window.__notesMap && window.__notesMap[key]) ? '<span class="note-dot" title="Есть заметка"></span>' : '';
     const studentNoteDot = noteStudentDaysSet.has(key) ? '<span class="student-note-dot" title="Есть заметка об ученике">📌</span>' : '';
 
-    cells.push(`<button type="button" class="${classes.join(' ')}" data-date="${key}">
+    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}
       <div class="cal-day-top">
         <span class="cal-day-num">${d}</span>
         ${isToday ? '<span class="cal-today-badge">Сегодня</span>' : ''}
@@ -5068,7 +5069,7 @@ async function gzSave(id){
     var strip = '<div class="m-strip">' + nextTwoWeeks().map(function(d){
       var key = fmtLocalKey(d), ls = byDay[key] || [];
       var cls = (ls.some(function(x){ return !x.is_trial; }) ? ' has' : '') + (ls.some(function(x){ return x.is_trial; }) && !ls.some(function(x){ return !x.is_trial; }) ? ' tr' : '') + (key === selDay ? ' sel' : '');
-      return '<button type="button" class="' + cls.trim() + '" onclick="M.pickDay(\'' + key + '\')"><small>' + wdN[d.getDay()] + '</small><b>' + d.getDate() + '</b><i></i></button>';
+      return '<button type="button" class="' + cls.trim() + ((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '') + '" onclick="M.pickDay(\'' + key + '\')"><small>' + wdN[d.getDay()] + '</small><b>' + d.getDate() + '</b><i></i>' + ((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '') + '</button>';
     }).join('') + '</div>';
     var keys = Object.keys(byDay).sort();
     if (!keys.length){ box.innerHTML = strip + '<div class="m-empty"><span class="e">' + I.cal + '</span><b>Уроков пока нет</b><span>Новые занятия появятся здесь.</span></div>'; return; }
