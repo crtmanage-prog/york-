@@ -3759,7 +3759,7 @@ function renderCalendar(){
     const noteDot = (window.__notesMap && window.__notesMap[key]) ? '<span class="note-dot" title="Есть заметка"></span>' : '';
     const studentNoteDot = noteStudentDaysSet.has(key) ? '<span class="student-note-dot" title="Есть заметка об ученике">📌</span>' : '';
 
-    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}
+    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-10') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-10') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}
       <div class="cal-day-top">
         <span class="cal-day-num">${d}</span>
         ${isToday ? '<span class="cal-today-badge">Сегодня</span>' : ''}
@@ -5069,7 +5069,7 @@ async function gzSave(id){
     var strip = '<div class="m-strip">' + nextTwoWeeks().map(function(d){
       var key = fmtLocalKey(d), ls = byDay[key] || [];
       var cls = (ls.some(function(x){ return !x.is_trial; }) ? ' has' : '') + (ls.some(function(x){ return x.is_trial; }) && !ls.some(function(x){ return !x.is_trial; }) ? ' tr' : '') + (key === selDay ? ' sel' : '');
-      return '<button type="button" class="' + cls.trim() + ((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '') + '" onclick="M.pickDay(\'' + key + '\')"><small>' + wdN[d.getDay()] + '</small><b>' + d.getDate() + '</b><i></i>' + ((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '') + '</button>';
+      return '<button type="button" class="' + cls.trim() + ((key >= '2026-12-31' && key <= '2027-01-10') ? ' york-holiday' : '') + '" onclick="M.pickDay(\'' + key + '\')"><small>' + wdN[d.getDay()] + '</small><b>' + d.getDate() + '</b><i></i>' + ((key >= '2026-12-31' && key <= '2027-01-10') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '') + '</button>';
     }).join('') + '</div>';
     var keys = Object.keys(byDay).sort();
     if (!keys.length){ box.innerHTML = strip + '<div class="m-empty"><span class="e">' + I.cal + '</span><b>Уроков пока нет</b><span>Новые занятия появятся здесь.</span></div>'; return; }

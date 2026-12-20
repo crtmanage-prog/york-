@@ -2171,7 +2171,7 @@ function renderCalendar(){
 
     const studentNoteDot = noteStudentDaysSet.has(key) ? '<span class="student-note-dot" title="Есть заметка об ученике">📌</span>' : '';
 
-    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}
+    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-10') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-10') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}
       <div class="cal-day-top">
         <span class="cal-day-num">${d}</span>
         ${isToday ? '<span class="cal-today-badge">Сегодня</span>' : ''}
@@ -5207,7 +5207,7 @@ function renderReqCalendar(){
     if (dateObj.getDay() === 0) classes.push('dayoff');
     if (key === todayKey) classes.push('today');
     if (key === window.__reqSelectedDate) classes.push('selected');
-    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}${d}</button>`);
+    cells.push(`<button type="button" class="${classes.join(' ')}${((key >= '2026-12-31' && key <= '2027-01-10') ? ' york-holiday' : '')}" data-date="${key}">${((key >= '2026-12-31' && key <= '2027-01-10') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}${d}</button>`);
   }
   document.getElementById('reqCalGrid').innerHTML = cells.join('');
   document.querySelectorAll('#reqCalGrid .cal-day:not(.empty)').forEach(btn => {

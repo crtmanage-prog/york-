@@ -2500,7 +2500,7 @@ function renderWeekGrid(){
     const ls = lessonsByDay[key] || [];
     const t = ls.length ? new Date(ls[0].lesson_date).toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit', timeZone:tz }) : '·';
     const wdn = key === todayKey ? 'Сегодня' : cap(WEEKDAY_SHORT_RU[i7(d)]);
-    return `<button class="dy ${ls.length ? 'l' : ''} ${key === todayKey ? 'td' : ''} ${key === sel ? 'on' : ''}${((key >= '2026-12-31' && key <= '2027-01-08') ? ' york-holiday' : '')}" data-d="${key}" type="button"><small>${wdn}</small><b>${d.getDate()}</b><span class="tm">${t}</span>${((key >= '2026-12-31' && key <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}</button>`;
+    return `<button class="dy ${ls.length ? 'l' : ''} ${key === todayKey ? 'td' : ''} ${key === sel ? 'on' : ''}${((key >= '2026-12-31' && key <= '2027-01-10') ? ' york-holiday' : '')}" data-d="${key}" type="button"><small>${wdn}</small><b>${d.getDate()}</b><span class="tm">${t}</span>${((key >= '2026-12-31' && key <= '2027-01-10') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '')}</button>`;
   }).join('');
 
   // карточка выбранного дня
@@ -4626,7 +4626,7 @@ document.getElementById('referralCopyCode')?.addEventListener('click', async () 
       + days.map(function(d){
           var k = fmtLocalKey(d), ls = by[k] || [];
           var t = ls.length ? fmtTimeOnly(ls[0].lesson_date) : '';
-          return '<div class="d ' + (ls.length ? 'l ' : '') + (k === todayKey ? 'td ' : '') + (k === sel ? 'on' : '') + ((k >= '2026-12-31' && k <= '2027-01-08') ? ' york-holiday' : '') + '" data-mday="' + k + '"><small>' + (k === todayKey ? 'Сег.' : cap(WEEKDAY_SHORT_RU[i7(d)])) + '</small><b>' + d.getDate() + '</b><span class="dot"></span><i>' + t + '</i>' + ((k >= '2026-12-31' && k <= '2027-01-08') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '') + '</div>';
+          return '<div class="d ' + (ls.length ? 'l ' : '') + (k === todayKey ? 'td ' : '') + (k === sel ? 'on' : '') + ((k >= '2026-12-31' && k <= '2027-01-10') ? ' york-holiday' : '') + '" data-mday="' + k + '"><small>' + (k === todayKey ? 'Сег.' : cap(WEEKDAY_SHORT_RU[i7(d)])) + '</small><b>' + d.getDate() + '</b><span class="dot"></span><i>' + t + '</i>' + ((k >= '2026-12-31' && k <= '2027-01-10') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '') + '</div>';
         }).join('') + '</div></div>';
     var sl = by[sel] || [], detail;
     if (sl.length){
