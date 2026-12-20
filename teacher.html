@@ -1105,6 +1105,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ls-menu.hidden{display:none;}
   .ls-menu a, .ls-menu button{display:block; width:100%; text-align:left; border:none; background:none; padding:9px 12px; border-radius:9px; font:inherit; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer; text-decoration:none;}
   .ls-menu a:hover, .ls-menu button:hover{background:#F3F2ED;}
+  #lessonHistory .t-hd{flex-wrap:wrap;gap:10px}
+  #lessonHistory [hidden]{display:none!important}
+  #lessonHistory .hs-row .m{min-width:0;overflow-wrap:anywhere}
+  #lessonHistory .hs-sel{max-width:100%;margin-bottom:12px}
+  #lessonHistory button{border:1px solid #e6e6e1;border-radius:24px;background:white;padding:9px 14px;color:#43443e;font:500 13px 'Golos Text',sans-serif;cursor:pointer}
   .hs-sel{height:36px; width:auto; min-width:170px; font-size:13px;}
   .hs-row .m small{white-space:normal;}
   @media (max-width:1100px){ .sc-grid{grid-template-columns:1fr;} }
@@ -1247,8 +1252,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     /* Ученики: без смены уровня и подсказок */
     .st-card .t-f, .st-card.trial .t-hint, #panel-students > p.t-hint{display:none;}
     .st-card{padding:16px; gap:12px;}
-    /* Расписание: без истории и личных заметок */
-    #panel-lessons > .t-card, #dayNoteEditor{display:none;}
+    /* Расписание */
+    #panel-lessons > .t-card:not(#lessonHistory), #dayNoteEditor{display:none;}
     /* График: без списка уроков */
     #avSched, #avSched ~ *{display:none;}
     .av-side .t-card:has(#avSched){display:none;}
@@ -1264,7 +1269,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     /* Десктопное содержимое экранов прячем, показываем мобильные блоки */
     #panel-overview > :not(.m-wrap):not(.sm-back),
     #panel-check > :not(.m-wrap),
-    #panel-lessons > :not(.m-wrap),
+    #panel-lessons > :not(.m-wrap):not(#lessonHistory),
     #panel-students > :not(.m-wrap),
     #panel-salary > :not(.m-wrap){display:none !important;}
     #panel-builder{display:none !important;}
@@ -1832,10 +1837,18 @@ ym(111997160,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
         </div>
       </div>
 
-      <div class="t-card" style="margin-top:16px;">
-        <div class="t-hd"><h3>История уроков<small>прошедшие занятия, включая пробные</small></h3>
-          <select id="histMonth" class="t-in hs-sel" onchange="window.__histMonth = this.value; renderTeacherHistoryList()"></select></div>
-        <div class="t-rows" id="teacherHistoryList"></div>
+      <div class="t-card" id="lessonHistory" style="margin-top:16px">
+        <div class="t-hd"><h3>История уроков<small>Включая пробные занятия</small></h3>
+          <button type="button" id="historyToggle" aria-controls="historyBody" aria-expanded="true" onclick="toggleLessonHistory()">Скрыть историю</button>
+        </div>
+        <div id="historyBody">
+          <select id="historyPeriod" aria-label="Период истории уроков" class="t-in hs-sel" onchange="renderTeacherHistoryList()">
+            <option value="14">Последние 14 дней</option>
+            <option value="1">Последний месяц</option>
+            <option value="2">Последние 2 месяца</option>
+          </select>
+          <div class="t-rows" id="teacherHistoryList"></div>
+        </div>
       </div>
     </section>
 
@@ -4113,28 +4126,44 @@ async function copySalarySummary(){
   window.__salaryCopyMsgTimer = setTimeout(() => { msgEl.textContent = ''; }, 4000);
 }
 
-function renderTeacherHistoryList(){
-  const all = window.__lessonsList || [];
-  const past = all.filter(l => isLessonPast(l)).sort((a,b) => new Date(b.lesson_date) - new Date(a.lesson_date));
-  const container = document.getElementById('teacherHistoryList');
-  if (!container) return;
+let historyOwner, historyCollapsed = false;
+function toggleLessonHistory(){
+  historyCollapsed = !historyCollapsed;
+  try { localStorage.setItem('york.history.collapsed.' + historyOwner, String(historyCollapsed)); } catch {}
+  renderTeacherHistoryList();
+}
 
-  const sel = document.getElementById('histMonth');
-  const monthKey = l => fmtDateKey(l.lesson_date).slice(0, 7);
-  if (sel){
-    const keys = [...new Set(past.map(monthKey))];
-    const cur = window.__histMonth || 'all';
-    sel.innerHTML = '<option value="all">Все месяцы</option>' + keys.map(k => {
-      const [y, m] = k.split('-');
-      return `<option value="${k}">${MONTH_NAMES[Number(m) - 1]} ${y}</option>`;
-    }).join('');
-    sel.value = keys.includes(cur) ? cur : 'all';
-    window.__histMonth = sel.value;
+function historyStart(today, period){
+  const date = new Date(today + 'T00:00:00Z');
+  if (period === '1' || period === '2'){
+    const day = date.getUTCDate();
+    date.setUTCMonth(date.getUTCMonth() - Number(period) + 1, 0);
+    date.setUTCDate(Math.min(day, date.getUTCDate()));
+  } else date.setUTCDate(date.getUTCDate() - 13);
+  return date.toISOString().slice(0,10);
+}
+
+function renderTeacherHistoryList(){
+  const container = document.getElementById('teacherHistoryList');
+  const period = document.getElementById('historyPeriod');
+  if (!container || !currentUser) return;
+  if (historyOwner !== currentUser.id){
+    historyOwner = currentUser.id;
+    period.value = '14';
+    historyCollapsed = false;
+    try { historyCollapsed = localStorage.getItem('york.history.collapsed.' + historyOwner) === 'true'; } catch {}
   }
-  const shown = (window.__histMonth && window.__histMonth !== 'all') ? past.filter(l => monthKey(l) === window.__histMonth) : past;
+  const toggle = document.getElementById('historyToggle');
+  toggle.textContent = historyCollapsed ? 'Показать историю' : 'Скрыть историю';
+  toggle.setAttribute('aria-expanded', String(!historyCollapsed));
+  document.getElementById('historyBody').hidden = historyCollapsed;
+  if (historyCollapsed) return;
+  const from = historyStart(fmtDateKey(new Date()), period.value);
+  const shown = (window.__lessonsList || []).filter(l => isLessonPast(l) && fmtDateKey(l.lesson_date) >= from)
+    .sort((a,b) => new Date(b.lesson_date) - new Date(a.lesson_date));
 
   if (!shown.length){
-    container.innerHTML = '<div class="t-empty"><b>Пока не было ни одного урока</b></div>';
+    container.innerHTML = '<div class="t-empty"><b>За выбранный период занятий нет</b></div>';
     return;
   }
   container.innerHTML = shown.map(l => {
