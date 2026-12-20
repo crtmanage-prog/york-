@@ -2837,6 +2837,13 @@ function homeworkState(h){
   return hwDueLabel(h).late ? 'now' : 'soon';
 }
 
+function homeworkEditBadge(h){
+  const date = new Date(h.assignment_edited_at);
+  if(!h.assignment_edited_at || !Number.isFinite(date.getTime())) return '';
+  const label = date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'});
+  return `<span style="display:inline-flex;align-items:center;gap:6px;background:#f6f9df;color:#485414;border:1px solid #e3ed99;border-radius:20px;font:500 12px 'Golos Text',Arial;padding:6px 10px;white-space:normal"><i style="width:7px;height:7px;border-radius:50%;background:#b1cc16"></i>Обновлено · ${label} МСК</span>`;
+}
+
 function renderHomeworkItem(h){
   const dl = hwDueLabel(h);
   const due = h.status === 'assigned';
@@ -2884,7 +2891,7 @@ function renderHomeworkItem(h){
   }
 
   return `<article class="hwc${due ? ' due' : ''}" id="hwc-${h.id}" data-st="${due ? 'todo' : 'done'}">
-    <div class="hwc-top">${top}</div>
+    <div class="hwc-top">${top}${homeworkEditBadge(h)}</div>
     <h4>${esc2(h.title)}</h4>
     ${h.description ? `<p class="hwc-d">${esc2(h.description)}</p>` : ''}
     ${mats.length ? `<div class="mts">${mats.join('')}</div>` : ''}
@@ -4698,7 +4705,7 @@ document.getElementById('referralCopyCode')?.addEventListener('click', async () 
   function hwCardM(h){
     var dl = hwDueLabel(h);
     if (h.status === 'assigned'){
-      return '<article class="hwc due mhw"><div class="hwc-top"><span class="st-due">К сдаче</span><span class="st-dl">' + S(ICO.clock, 14) + esc2(dl.text) + '</span></div><h4>' + esc2(h.title) + '</h4>' + (h.description ? '<p class="hwc-d">' + esc2(h.description) + '</p>' : '') + hwMats(h)
+      return '<article class="hwc due mhw"><div class="hwc-top"><span class="st-due">К сдаче</span><span class="st-dl">' + S(ICO.clock, 14) + esc2(dl.text) + '</span>' + homeworkEditBadge(h) + '</div><h4>' + esc2(h.title) + '</h4>' + (h.description ? '<p class="hwc-d">' + esc2(h.description) + '</p>' : '') + hwMats(h)
         + '<div class="hwc-sub2"><textarea id="mtext-' + h.id + '" rows="2" placeholder="Ответ текстом или ссылка на работу"></textarea><div class="hwc-sub2-a"><label class="btn soft sm" style="cursor:pointer">' + S(ICO.clip, 14) + '<span id="mfname-' + h.id + '">Файлы</span><input type="file" id="mfile-' + h.id + '" hidden multiple onchange="mHwFile(\'' + h.id + '\')"></label><button class="btn glassb sm" id="msubmit-' + h.id + '" type="button" data-msubmit="' + h.id + '">' + S(ICO.up, 14) + 'Сдать</button></div><div class="hw-fl" id="mhwfl-' + h.id + '"></div><p class="hw-hint">' + HW_FILE_HINT + '</p></div></article>';
     }
     var chip = h.status === 'submitted' ? '<span class="chip due">На проверке</span>' : '<span class="chip ok">Проверено</span>';
@@ -4708,7 +4715,7 @@ document.getElementById('referralCopyCode')?.addEventListener('click', async () 
       var fb = h.teacher_feedback || 'Проверено.', long = fb.length > 140 && !/data-hw-feedback-path/.test(fb);
       body += '<div class="fbk' + (/data-hw-feedback-path/.test(fb) ? ' open' : '') + '" id="mfbk-' + h.id + '"><span class="av">' + esc2(teacherName().charAt(0).toUpperCase()) + '</span><div><small>' + esc2(teacherName()) + '</small><div class="fb-t">' + formatTeacherFeedback(fb, h) + '</div>' + (long ? '<button class="fb-more" type="button" data-mfb="' + h.id + '">Показать полностью</button>' : '') + '</div></div>';
     } else body += '<p class="hwc-d" style="margin:0">Сдано — ожидает проверки преподавателем.</p>';
-    return '<article class="hwc mhw acc2"><div class="hx-h" data-macc>' + '<div class="hx-t">' + chip + '<b>' + esc2(h.title) + '</b><small>' + esc2(dl.short) + '</small></div>' + grd + '<span class="chv">' + S(P.chv, 15) + '</span></div><div class="acc2-b">' + body + '</div></article>';
+    return '<article class="hwc mhw acc2"><div class="hx-h" data-macc>' + '<div class="hx-t">' + chip + '<b>' + esc2(h.title) + '</b><small>' + esc2(dl.short) + '</small>' + homeworkEditBadge(h) + '</div>' + grd + '<span class="chv">' + S(P.chv, 15) + '</span></div><div class="acc2-b">' + body + '</div></article>';
   }
 
   /* ---------- Практика ---------- */

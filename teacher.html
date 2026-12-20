@@ -1517,6 +1517,7 @@ function getCaptchaToken(box){
 <style>.msk-note{background:#F3F8DC;border:1.5px solid #D2E739;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4;color:#1C1C1C}</style>
 <link rel="stylesheet" href="assets/homework-feedback-stickers.css">
 <script src="assets/homework-feedback-stickers.js"></script>
+<script src="assets/homework-edit.js"></script>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -4287,7 +4288,7 @@ function renderHomework(){
   wl.innerHTML = waiting.length ? waiting.map(h => {
     const late = hwDaysLate(h.due_date);
     const pill = late ? `<span class="t-pill red">просрочено на ${late} ${ovPlural(late, 'день', 'дня', 'дней')}</span>` : `<span class="t-pill">${h.due_date ? 'до ' + fmtDate(h.due_date) : 'без срока'}</span>`;
-    return `<div class="hw-card${late ? ' late' : ''}">${hwHead(h, pill)}${h.description ? `<div class="hw-answer">${attrEsc(h.description)}</div>` : ''}</div>`;
+    return `<div class="hw-card${late ? ' late' : ''}">${hwHead(h, pill + homeworkPencil(h))}${h.description ? `<div class="hw-answer">${attrEsc(h.description)}</div>` : ''}</div>`;
   }).join('') + '<p class="t-hint" style="margin:6px 2px 0">Здесь задания, которые ученик ещё не сдал, включая задания без срока.</p>'
     : hwEmpty(HW_ICO_DOC, 'Пока пусто', 'Когда вы зададите домашку, она появится здесь до сдачи.');
 
@@ -4967,7 +4968,7 @@ async function gzSave(id){
       return '<div class="m-list">' + list.map(function(h){
         var nm = hwStudentName(h);
         return '<div class="m-li' + (tap ? ' tap' : '') + '"' + (tap ? ' onclick="M.review(\'' + h.id + '\')"' : '') + '><span class="m-av">' + esc(ovInitials(nm)) + '</span>'
-          + '<div class="m-m"><b>' + esc(h.title) + '</b><small>' + esc(nm) + ' · ' + (h.due_date ? 'срок ' + esc(fmtDay(h.due_date + 'T12:00:00')) : 'без срока') + '</small></div>' + pillFn(h) + (tap ? '<span class="m-chev">' + I.chev + '</span>' : '') + '</div>';
+          + '<div class="m-m"><b>' + esc(h.title) + '</b><small>' + esc(nm) + ' · ' + (h.due_date ? 'срок ' + esc(fmtDay(h.due_date + 'T12:00:00')) : 'без срока') + '</small></div>' + pillFn(h) + homeworkPencil(h) + (tap ? '<span class="m-chev">' + I.chev + '</span>' : '') + '</div>';
       }).join('') + '</div>';
     };
     var empty = function(t, s){ return '<div class="m-empty"><span class="e">' + I.check + '</span><b>' + t + '</b><span>' + s + '</span></div>'; };
@@ -5242,7 +5243,7 @@ async function gzSave(id){
       var hwHtml = hws.length ? '<div class="m-sec">Домашка</div><div class="m-list">' + hws.map(function(h){
         var late = h.status === 'assigned' && hwDaysLate(h.due_date);
         var pill = h.status === 'submitted' ? '<span class="m-pill amber">на проверке</span>' : h.status === 'reviewed' ? '<span class="m-pill ok">проверено' + (h.grade ? ' · ' + esc(h.grade) : '') + '</span>' : late ? '<span class="m-pill red">просрочено</span>' : '<span class="m-pill">ждёт</span>';
-        return '<div class="m-li"><div class="m-m"><b>' + esc(h.title) + '</b><small>' + (h.due_date ? 'срок ' + esc(fmtDay(h.due_date + 'T12:00:00')) : 'без срока') + '</small></div>' + pill + '</div>';
+        return '<div class="m-li"><div class="m-m"><b>' + esc(h.title) + '</b><small>' + (h.due_date ? 'срок ' + esc(fmtDay(h.due_date + 'T12:00:00')) : 'без срока') + '</small></div>' + pill + homeworkPencil(h) + '</div>';
       }).join('') + '</div>' : '';
       openFull('<div class="m-fh"><button class="m-back-btn" type="button" onclick="M.closeFull()" aria-label="Назад">' + I.back + '</button><div class="grow"><small>' + (s.format === 'CREW' ? 'CREW' : 'SOLO') + esc(since) + '</small><h2>' + esc(s.full_name || '—') + '</h2></div>' + (s.level ? '<span class="m-pill lime" id="mStLvl">' + esc(s.level) + '</span>' : '') + '</div>'
         + '<div class="m-acts3"><button type="button" class="l" onclick="M.closeFull();M.addHw(\'' + id + '\')"><i>' + I.plus + '</i>ДЗ</button>'
