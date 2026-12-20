@@ -4336,11 +4336,10 @@ function renderHomework(){
   const pick = st => all.filter(h => h.status === st && (!flt || h.student_id === flt));
   const newestFirst = field => (a,b) => homeworkActivityTime(b,field) - homeworkActivityTime(a,field);
   const review = pick('submitted').sort(newestFirst('submitted_at')), waiting = pick('assigned').sort(newestFirst('created_at')), done = pick('reviewed').sort(newestFirst('reviewed_at'));
-  const lateCount = all.filter(h => h.status === 'assigned' && hwDaysLate(h.due_date)).length;
   document.getElementById('hwNReview').textContent = review.length;
   document.getElementById('hwNWaiting').textContent = waiting.length;
   document.getElementById('hwNDone').textContent = done.length;
-  updateNewSubmissionsBadge(all.filter(h => h.status === 'submitted').length + lateCount);
+  updateNewSubmissionsBadge(all.filter(h => h.status === 'submitted').length);
 
   box.innerHTML = review.length ? review.map(h => {
     const hasAns = h.submission_text || h.submission_file_url || h.submission_links;
@@ -4965,7 +4964,7 @@ async function gzSave(id){
   function hwList(){ return window.__myHomeworkList || []; }
   function hwBadgeCount(){
     var all = hwList();
-    return all.filter(function(h){ return h.status === 'submitted'; }).length + all.filter(function(h){ return h.status === 'assigned' && hwDaysLate(h.due_date); }).length;
+    return all.filter(function(h){ return h.status === 'submitted'; }).length;
   }
   function dayLabel(key, withToday){
     var d = new Date(key + 'T12:00:00');
@@ -4984,7 +4983,7 @@ async function gzSave(id){
     return g('day') + ' ' + g('month') + ', ' + g('weekday') + ' · МСК';
   }
   function subtitle(tab){
-    if (tab === 'check'){ var late = hwList().filter(function(h){ return h.status === 'assigned' && hwDaysLate(h.due_date); }).length; if (late) return late + ' ' + ovPlural(late, 'просрочено', 'просрочено', 'просрочено'); }
+    if (tab === 'check') return hwBadgeCount() ? 'На проверке: ' + hwBadgeCount() : 'Всё проверено';
     if (tab === 'lessons'){ var n = lessonsUpcoming().filter(function(l){ return l.status !== 'cancelled'; }).length; if (n) return n + ' ' + ovPlural(n, 'урок', 'урока', 'уроков') + ' впереди'; }
     if (tab === 'students'){ var s = (myStudents || []).length; return s + ' ' + ovPlural(s, 'ученик', 'ученика', 'учеников'); }
     if (tab === 'salary') return 'начисляется после урока';
