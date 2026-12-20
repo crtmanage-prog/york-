@@ -1,13 +1,17 @@
 (() => {
   const opener = document.getElementById('openStudentMonth');
-  const dialog = document.createElement('dialog');
-  dialog.className = 'student-month';
-  dialog.setAttribute('aria-labelledby', 'student-month-title');
-  dialog.innerHTML = '<header><button type="button" data-step="-1" aria-label="Предыдущий месяц">‹</button><h2 id="student-month-title"></h2><button type="button" data-step="1" aria-label="Следующий месяц">›</button><form method="dialog"><button aria-label="Закрыть календарь">×</button></form></header><div class="student-month-grid"></div><section class="student-month-detail" aria-live="polite"></section>';
-  document.body.append(dialog);
+  const calendar = document.createElement('section');
+  calendar.className = 'student-month';
+  calendar.setAttribute('aria-labelledby', 'student-month-title');
+  calendar.innerHTML = '<header><button type="button" data-step="-1" aria-label="Предыдущий месяц">‹</button><h2 id="student-month-title"></h2><button type="button" data-step="1" aria-label="Следующий месяц">›</button></header><div class="student-month-grid"></div><section class="student-month-detail" aria-live="polite"></section>';
+  calendar.id = 'student-month-calendar';
+  calendar.hidden = true;
+  opener.setAttribute('aria-controls', calendar.id);
+  opener.setAttribute('aria-expanded', 'false');
+  opener.after(calendar);
 
   let month, selected;
-  const detail = dialog.querySelector('.student-month-detail');
+  const detail = calendar.querySelector('.student-month-detail');
   const isHoliday = key => key >= '2026-12-31' && key <= '2027-01-10';
   const lessons = () => (window.__scheduleList || []).filter(l => l.status !== 'cancelled');
 
@@ -22,8 +26,8 @@
       if (!byDay.has(key)) byDay.set(key, []);
       byDay.get(key).push(lesson);
     }
-    dialog.querySelector('h2').textContent = month.toLocaleDateString('ru-RU', { month:'long', year:'numeric' });
-    const grid = dialog.querySelector('.student-month-grid');
+    calendar.querySelector('h2').textContent = month.toLocaleDateString('ru-RU', { month:'long', year:'numeric' });
+    const grid = calendar.querySelector('.student-month-grid');
     grid.innerHTML = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d => '<span>'+d+'</span>').join('') + '<span></span>'.repeat(offset);
     for (let day = 1; day <= max; day++) {
       const key = fmtLocalKey(new Date(year, index, day, 12));
@@ -45,12 +49,17 @@
     detail.prepend(heading);
   }
   opener.addEventListener('click', () => {
+    const expanded = calendar.hidden;
+    calendar.hidden = !expanded;
+    opener.closest('#panel-schedule').classList.toggle('student-month-expanded', expanded);
+    opener.setAttribute('aria-expanded', String(expanded));
+    opener.textContent = expanded ? 'Свернуть календарь' : 'Развернуть календарь';
+    if (!expanded) return;
     selected = window.__selectedDate || fmtDateKey(new Date());
     month = new Date(selected.slice(0,7)+'-01T12:00');
     render();
-    dialog.showModal();
   });
-  dialog.addEventListener('click', event => {
+  calendar.addEventListener('click', event => {
     const step = event.target.closest('[data-step]');
     const day = event.target.closest('[data-month-day]');
     if (step) {
@@ -59,6 +68,6 @@
     } else if (day) selected = day.dataset.monthDay;
     else return;
     render();
-    if (day) dialog.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    if (day) calendar.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
   });
 })();
