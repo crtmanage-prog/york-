@@ -1,13 +1,27 @@
 (function(){
   function decorate(panel,count,lesson){
     if(!panel || panel.querySelector('.winter-wire')) return;
-    const bulbs=Array.from({length:count},(_,i)=>{
-      const x=24+i*552/(count-1);
-      const y=8+12*Math.sin(x*Math.PI/600);
-      const color=['#f4d57d','#d7ec60','#e3f3df'][i%3];
-      return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(count===6?5:2.6)+'" ry="2.5" fill="'+color+'"/>';
-    }).join('');
-    panel.insertAdjacentHTML('afterbegin','<svg class="winter-wire" viewBox="0 0 600 37" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7Q300 32 600 7" stroke="#8ca99a" stroke-opacity=".46" fill="none"/><g class="winter-bulbs">'+bulbs+'</g></svg>');
+    const colors=['#fff5c5','#d7ef36','#fffadf'];
+    function garland(vertical){
+      const length=vertical?370:600;
+      const bulbs=vertical?12:Math.max(count,lesson?20:9);
+      const points=Array.from({length:bulbs},(_,i)=>{
+        const along=length*i/(bulbs-1);
+        const wave=12+8*Math.sin(i*1.3)+3*Math.cos(i*.62);
+        return vertical?[23-wave*.55,along]:[along,wave];
+      });
+      const path=points.map(([x,y],i)=>{
+        if(!i)return 'M'+x+' '+y;
+        const [px,py]=points[i-1];
+        return vertical?'Q'+px+' '+((py+y)/2)+' '+x+' '+y:'Q'+((px+x)/2)+' '+py+' '+x+' '+y;
+      }).join(' ');
+      const lights=points.slice(1,-1).map(([x,y],i)=>{
+        const color=colors[i%colors.length];
+        return '<circle cx="'+x+'" cy="'+y+'" r="2" fill="'+color+'" style="filter:drop-shadow(0 0 2px '+color+') drop-shadow(0 0 4px '+color+')"/>';
+      }).join('');
+      return '<svg class="winter-wire'+(vertical?' winter-wire-side':'')+'" viewBox="'+(vertical?'0 0 26 370':'0 0 600 30')+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+path+'" stroke="#baa962" stroke-width=".75" stroke-opacity=".7" fill="none"/><g class="winter-bulbs">'+lights+'</g></svg>';
+    }
+    panel.insertAdjacentHTML('afterbegin',garland(false)+(lesson?'':garland(true)));
     if(!lesson) return;
     const snow=document.createElement('div');
     snow.className='winter-lesson-snow';
