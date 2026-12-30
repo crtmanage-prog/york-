@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png"><meta charset="utf-8"><title>YORK! Admin Command Center — Группы</title><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+
+    header button.lime-badge {
+      background: #1C1C1C !important;
+      background-image: none !important;
+      border-color: #1C1C1C !important;
+      color: #FFFFFF !important;
+    }
+    header button.lime-badge > span:first-child {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+    }
+  </style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{brand:{lime:"#d2e739",limeHover:"#c1d62c",limeSoft:"#f5fbc8",carbon:"#18181b",dark:"#121214",surface:"#f3f4f7",card:"#ffffff",border:"rgba(226,232,240,0.85)",subtle:"#8e8e93"},"surface":"#f9f9f9","surface-container-low":"#f3f3f4","on-surface-variant":"#464834","inverse-primary":"#bdd120","surface-container-high":"#e8e8e8","on-tertiary-fixed":"#1a1c17","on-primary-fixed-variant":"#434b00","on-secondary-fixed-variant":"#474746","tertiary-fixed":"#e2e3da","on-tertiary-container":"#5e615a","on-secondary-fixed":"#1b1b1b","background":"#f9f9f9","inverse-on-surface":"#f0f1f1","surface-container-highest":"#e2e2e2","tertiary":"#5d5f58","primary-fixed":"#d9ee40","surface-container-lowest":"#ffffff","on-secondary-container":"#636262","error-container":"#ffdad6","on-surface":"#1a1c1c","inverse-surface":"#2f3131","on-tertiary":"#ffffff","surface-container":"#eeeeee","secondary":"#5f5e5e","on-background":"#1a1c1c","tertiary-fixed-dim":"#c6c7bf","error":"#ba1a1a","primary-container":"#d2e739","secondary-fixed":"#e5e2e1","on-tertiary-fixed-variant":"#454841","on-primary":"#ffffff","on-secondary":"#ffffff","error-red":"#D14B3F","outline-variant":"#c7c8ae","tertiary-container":"#dbdcd3","olive-cream":"#F7F8EF","surface-variant":"#e2e2e2","neon-lime":"#D2E739","surface-dim":"#dadada","surface-bright":"#f9f9f9","success-green":"#3B7A1E","on-primary-fixed":"#1a1e00","on-error":"#ffffff","on-primary-container":"#5b6600","on-error-container":"#93000a","carbon-ink":"#1C1C1C","primary":"#596400","secondary-fixed-dim":"#c8c6c5","primary-fixed-dim":"#bdd120","secondary-container":"#e2dfde","outline":"#777962","surface-tint":"#596400"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"section-padding-lg":"76px","section-padding-sm":"52px","compact-width":"520px","max-width":"1120px","margin-desktop":"24px","unit":"4px","margin-mobile":"20px","gutter":"24px"},fontFamily:{sans:["Golos Text","system-ui","-apple-system","Segoe UI","Roboto","sans-serif"],display:["Unbounded","sans-serif"],"label-lg":["Unbounded"],"headline-lg":["Unbounded"],"display-xl-mobile":["Unbounded"],"label-sm":["Unbounded"],"body-lg":["Golos Text"],"body-md":["Golos Text"],"display-xl":["Unbounded"],"headline-md":["Unbounded"],"display-2xl":["Unbounded"]},fontSize:{"label-lg":["15px",{"lineHeight":"1.2","letterSpacing":"0.01em","fontWeight":"700"}],"headline-lg":["24px",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"700"}],"display-xl-mobile":["24px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"900"}],"label-sm":["12px",{"lineHeight":"1.2","letterSpacing":"0.12em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"display-xl":["24px",{"lineHeight":"1.15","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"1.3","letterSpacing":"0","fontWeight":"700"}],"display-2xl":["24px",{"lineHeight":"1.08","letterSpacing":"-0.03em","fontWeight":"900"}]}}}};</script><style id="york-heading-typography">
+h1, h2, h3, h4, h5, h6 { font-family: "Unbounded", sans-serif !important; font-weight: 700 !important; }
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+
+  pointer-events: none;}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+<style>html.groups-live-pending main{visibility:hidden}</style>
+<script>document.documentElement.classList.add('groups-live-pending')</script>
+</head><body class="bg-[#f3f4f7] font-sans text-on-surface antialiased min-h-screen p-2 md:p-4 flex flex-col justify-start">
+<!-- Full-height Glass Outer Shell -->
+<div class="w-full min-h-[calc(100vh-2rem)] rounded-3xl lg:rounded-[2.25rem] bg-[#f6f7fa]/90 backdrop-blur-2xl border border-white/80 shadow-[0_10px_35px_rgba(0,0,0,0.06)] flex overflow-hidden relative">
+<!-- Expandable Dock Sidebar -->
+<script src="admin-preview-sidebar.js"></script>
+<!-- Main Body Area -->
+<div class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scroll">
+<!-- Floating Refined Glass Header -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по учителям, ставкам, созвонам..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">crm@york-school.ru</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="w-full px-4 lg:px-8 pb-10 pt-3 max-w-[1360px] mx-auto space-y-6">
+<!-- Breadcrumbs, Title and Quick Top Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-[13px] font-medium text-secondary mb-1.5">
+  <a href="admin-overview-redesign-preview.html" class="text-secondary hover:text-carbon-ink transition-colors">Главная</a>
+  <span class="text-secondary/50">/</span>
+  <span  class="text-secondary hover:text-carbon-ink transition-colors">Команда школы</span>
+  <span class="text-secondary/50">/</span>
+  <span class="text-carbon-ink font-medium">Все группы</span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="font-display text-[24px] md:text-[24px] font-extrabold text-carbon-ink tracking-tight">Все группы</h1>
+<span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-200/80 text-neutral-600"><span id="groups-live-dot" class="w-2 h-2 rounded-full inline-block flex-shrink-0 bg-neutral-400"></span><span id="groups-live-label" class="text-[13px] font-semibold tracking-normal">Подключение к CRM…</span></span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap"><a data-york-action="quick" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-surface-container text-carbon-ink text-[13px] font-medium tracking-normal transition-all border border-neutral-200/80 shadow-xs whitespace-nowrap" href="#schedule-group-lesson"><span class="material-symbols-outlined text-[17px] text-secondary">tune</span><span>Назначить урок всей группе</span></a><a data-york-action="quick-lime" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neon-lime text-carbon-ink york-neon-button text-[13px] font-semibold tracking-normal transition-all shadow-xs whitespace-nowrap" href="#create-new-group"><span class="material-symbols-outlined text-[17px] font-bold">add</span><span>Создать группу</span></a></div>
+</div>
+<p id="group-preview-feedback" class="hidden rounded-2xl bg-neutral-100 px-4 py-3 text-[13px] text-neutral-600" role="status" aria-live="polite"></p>
+<!-- 4 Key Metric Cards (Refined Glass) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"><!-- Card 1 -->
+<div class="p-5 rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-medium text-[12px] uppercase text-secondary font-bold tracking-wider" style="color: rgb(142, 142, 147); font-family: Golos Text, sans-serif;">ВСЕГО ГРУПП</span>
+<div class="font-display text-[24px] font-black text-carbon-ink mt-1 tracking-tight leading-tight">—</div>
+<div class="flex items-center gap-1.5 mt-1" style="color: rgb(42, 127, 98);"><span class="material-symbols-outlined text-[16px] font-bold" style="color: #2a7f62;">trending_up</span><span class="text-[13px] font-bold tracking-tight" style="color: #2a7f62; font-family: Golos Text, sans-serif;">Ожидает загрузки CRM</span></div>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-white/90 border border-neutral-100 flex items-center justify-center text-carbon-ink shadow-xs">
+<span class="material-symbols-outlined text-[22px]">diversity_3</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-5 rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-medium text-[12px] uppercase text-secondary font-bold tracking-wider" style="color: rgb(142, 142, 147); font-family: Golos Text, sans-serif;">АКТИВНАЯ НАГРУЗКА</span>
+<div class="font-display text-[24px] font-black text-carbon-ink mt-1 tracking-tight leading-tight">—</div>
+<div class="text-secondary text-[13px] mt-1">Показатель появится после загрузки CRM</div>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-white/90 border border-neutral-100 flex items-center justify-center text-carbon-ink shadow-xs">
+<span class="material-symbols-outlined text-[22px]">group</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-5 rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-medium text-[12px] uppercase text-secondary font-bold tracking-wider" style="color: rgb(142, 142, 147); font-family: Golos Text, sans-serif;">СРЕДНИЙ РАЗМЕР ГРУППЫ</span>
+<div class="font-display text-[24px] font-black text-carbon-ink mt-1 tracking-tight leading-tight">—</div>
+<div class="text-secondary text-[13px] mt-1">Показатель появится после загрузки CRM</div>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-white/90 border border-neutral-100 flex items-center justify-center text-carbon-ink shadow-xs">
+<span class="material-symbols-outlined text-[22px]">pie_chart</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-5 rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-medium text-[12px] uppercase text-secondary font-bold tracking-wider" style="color: rgb(142, 142, 147); font-family: Golos Text, sans-serif;">СВЯЗЬ ДЛЯ УРОКОВ</span>
+<div class="font-display text-[24px] font-black text-carbon-ink mt-1 tracking-tight leading-tight">—</div>
+<div class="text-[12px] text-emerald-700 font-semibold flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">info</span> Ожидает загрузки CRM
+</div>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-white/90 border border-neutral-100 flex items-center justify-center text-carbon-ink shadow-xs">
+<span class="material-symbols-outlined text-[22px]">videocam</span>
+</div>
+</div></div>
+<!-- Group Registry Table Card (Glassmorphic) -->
+<section class="rounded-3xl bg-white/80 backdrop-blur-2xl p-6 md:p-7 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] border border-white/80">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-surface-container">
+<div class="flex items-center gap-3">
+<h2 class="font-display text-xl font-bold text-carbon-ink">Реестр групп CREW</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-carbon-ink font-sans text-[13px] font-semibold">— в базе</span>
+</div>
+<div class="flex items-center gap-2 text-secondary font-sans text-[13px]">
+<span class="material-symbols-outlined text-[16px]">sort</span>
+<span>Сортировка: по числу учеников</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-secondary font-sans text-[12px] uppercase tracking-wider border-b border-surface-container">
+<th class="py-3.5 px-4 font-bold">ИМЯ ГРУППЫ</th>
+<th class="py-3.5 px-4 font-bold text-center">УЧЕНИКОВ</th>
+<th class="py-3.5 px-4 font-bold">ПРЕПОДАВАТЕЛЬ</th>
+<th class="py-3.5 px-4 font-bold">ССЫЛКА НА СОЗВОН</th>
+<th class="py-3.5 px-4 font-bold">ЗАПАСНАЯ ССЫЛКА УЧИТЕЛЯ</th>
+<th class="py-3.5 px-4 font-bold text-right">ДЕЙСТВИЯ</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container/60 text-body-md text-[13px]">
+</tbody>
+</table>
+</div>
+</section>
+<!-- Group Management Form Cards (Glassmorphism layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Card A (Create Group) & Card B (Add Student) -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<!-- Card A: Создать новую группу -->
+<div class="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] border border-white/80" id="create-new-group">
+<div class="flex items-center justify-between pb-4 border-b border-surface-container">
+<div>
+<h3 class="font-display text-[16px] font-bold text-carbon-ink">Создать новую группу</h3>
+<p class="text-secondary text-[13px] mt-0.5">Назначьте ведущего преподавателя и ссылки на онлайн-уроки</p>
+</div>
+<span class="w-7 h-7 rounded-full bg-neon-lime text-carbon-ink font-bold text-[13px] flex items-center justify-center shadow-xs">1</span>
+</div>
+<form class="space-y-4 mt-4" id="createGroupForm" onsubmit="event.preventDefault();">
+<div>
+<label class="block font-sans text-[13px] uppercase text-secondary font-bold mb-1" for="newGroupName">Название группы *</label>
+<input class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink placeholder:text-secondary/60 focus:outline-none focus:ring-2 focus:ring-neon-lime text-[13px] font-semibold shadow-xs" id="newGroupName" placeholder="Например: Разговорный клуб A2-B1" required="" type="text">
+</div>
+<div>
+<label class="block font-sans text-[13px] uppercase text-secondary font-bold mb-1" for="newGroupTeacher">Преподаватель *</label>
+<select class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink focus:outline-none focus:ring-2 focus:ring-neon-lime text-[13px] font-semibold shadow-xs cursor-pointer" id="newGroupTeacher" required=""><option value="">Загрузка преподавателей…</option></select>
+</div>
+<div>
+<label class="block font-sans text-[12px] uppercase text-secondary font-bold mb-1" for="newGroupSaluteLink">Основная ссылка группы</label>
+<input class="w-full px-3.5 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink text-[13px] focus:ring-2 focus:ring-neon-lime shadow-xs" id="newGroupSaluteLink" placeholder="https://jazz.sber.ru/..." type="url">
+<p class="text-secondary text-[12px] mt-1">Запасная ссылка берётся из профиля преподавателя.</p>
+</div>
+<button data-york-action="lime" class="px-6 py-2.5 rounded-full bg-carbon-ink text-white font-sans text-[13px] uppercase font-bold tracking-wider hover:bg-black transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap" type="submit">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Создать группу</span>
+</button>
+</form>
+</div>
+<!-- Card B: Добавить ученика в группу -->
+<div class="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] border border-white/80" id="add-student-to-group">
+<div class="flex items-center justify-between pb-4 border-b border-surface-container">
+<div>
+<h3 class="font-display text-[16px] font-bold text-carbon-ink">Добавить ученика в группу</h3>
+<p class="text-secondary text-[13px] mt-0.5">Включение студента в CREW для совместных занятий</p>
+</div>
+<span class="w-7 h-7 rounded-full bg-surface-container-high text-carbon-ink font-bold text-[13px] flex items-center justify-center shadow-xs">2</span>
+</div>
+<form class="space-y-4 mt-4" id="addStudentForm" onsubmit="event.preventDefault();">
+<div>
+<label class="block font-sans text-[13px] uppercase text-secondary font-bold mb-1" for="targetStudentSelect">Ученик *</label>
+<select class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink focus:outline-none focus:ring-2 focus:ring-neon-lime text-[13px] font-semibold shadow-xs cursor-pointer" id="targetStudentSelect" required=""><option value="">Загрузка учеников…</option></select>
+</div>
+<div>
+<label class="block font-sans text-[13px] uppercase text-secondary font-bold mb-1" for="targetGroupSelect">Группа CREW *</label>
+<select class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink focus:outline-none focus:ring-2 focus:ring-neon-lime text-[13px] font-semibold shadow-xs cursor-pointer" id="targetGroupSelect" required=""><option value="">Загрузка групп…</option></select>
+</div>
+<button data-york-action="ink" class="px-6 py-2.5 rounded-full bg-carbon-ink text-white font-sans text-[13px] uppercase font-bold tracking-wider hover:bg-black transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap" type="submit">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Добавить в группу</span>
+</button>
+</form>
+</div>
+</div>
+<!-- Right Column: Card C (Schedule Lesson) -->
+<div class="lg:col-span-6">
+<div class="bg-white/80 backdrop-blur-2xl rounded-3xl p-6 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] border border-white/80" id="schedule-group-lesson">
+<div class="flex items-center justify-between pb-4 border-b border-surface-container">
+<div>
+<h3 class="font-display text-[16px] font-bold text-carbon-ink">Назначить урок всей группе</h3>
+<p class="text-secondary text-[13px] mt-0.5">Создает синхронный слот в расписании каждого ученика</p>
+</div>
+<span class="w-7 h-7 rounded-full bg-neon-lime text-carbon-ink font-bold text-[13px] flex items-center justify-center shadow-xs">3</span>
+</div>
+<form class="space-y-4 mt-4" id="scheduleLessonForm" onsubmit="event.preventDefault();">
+<div>
+<label class="block font-sans text-[13px] uppercase text-secondary font-bold mb-1" for="lessonGroupSelect">Группа *</label>
+<select class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink focus:outline-none focus:ring-2 focus:ring-neon-lime text-[13px] font-semibold shadow-xs cursor-pointer" id="lessonGroupSelect" required=""><option value="">Выберите группу</option></select>
+</div>
+<div>
+<label class="block font-sans text-[13px] uppercase text-secondary font-bold mb-1" for="lessonTopic">Тема занятия *</label>
+<input class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink placeholder:text-secondary/60 focus:outline-none focus:ring-2 focus:ring-neon-lime text-[13px] font-semibold shadow-xs" id="lessonTopic" placeholder="Например: Past Simple vs Present Perfect" required="" type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block font-sans text-[13px] uppercase text-secondary font-bold mb-1" for="lessonDateTime">Дата и время *</label>
+<input class="w-full px-3.5 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink text-[13px] focus:ring-2 focus:ring-neon-lime shadow-xs" id="lessonDateTime" required="" type="datetime-local">
+</div>
+<div>
+<label class="block font-sans text-[13px] uppercase text-secondary font-bold mb-1" for="lessonDuration">Длительность, мин</label>
+<input class="w-full px-3.5 py-2.5 rounded-2xl bg-white/90 border border-neutral-200/80 text-carbon-ink text-[13px] focus:ring-2 focus:ring-neon-lime shadow-xs" id="lessonDuration" max="180" min="30" step="15" type="number" value="60">
+</div>
+</div>
+<div class="p-3 rounded-2xl bg-white/60 border border-neutral-100 flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">schedule</span>
+<span class="text-[13px] text-secondary font-medium">Урок добавится в расписание каждого участника. Для Talk Club — по МСК.</span>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low/70 border border-white/60">
+<div class="flex items-center justify-between text-[13px] mb-2">
+<span class="text-secondary uppercase font-bold text-[12px] tracking-wider">Ученики группы:</span>
+<span id="lessonMemberCount" class="font-bold text-carbon-ink">Выберите группу</span>
+</div>
+<div id="lessonMembers" class="flex flex-wrap gap-1.5"><span class="text-[13px] text-secondary">Список участников появится после выбора группы.</span></div>
+</div>
+<button data-york-action="ink" class="w-full py-3 rounded-full bg-carbon-ink text-white font-sans text-[13px] uppercase font-bold tracking-wider hover:bg-black transition-all shadow-md flex items-center justify-center gap-2 whitespace-nowrap" type="submit">
+<span class="material-symbols-outlined text-[18px]">event_available</span>
+<span>Назначить урок всей группе</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script src="assets/admin-groups-data.js?v=20261217-crew-teacher-link-1"></script>
+<script src="assets/admin-redesign-session.js"></script>
+<script src="assets/admin-groups-live.js"></script>
+</body></html>

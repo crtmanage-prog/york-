@@ -1,0 +1,206 @@
+/* Shared by the current YORK admin drafts. Controls keep their own layout and behaviour. */
+body { font-family: Golos Text, sans-serif; font-size: 13px; color: #1c1c1c; }
+h1,h2,h3,h4,h5,h6 { font-family: Unbounded,sans-serif !important; font-weight: 700 !important; }
+html body [data-york-action] {
+  --action-bg: #fff;
+  --action-text: #353535;
+  --action-border: #e9e9e9;
+  background: var(--action-bg) !important;
+  color: var(--action-text) !important;
+  border: 1px solid var(--action-border) !important;
+  border-radius: 999px !important;
+  font: 500 13px/1.25 Golos Text,sans-serif !important;
+  padding: 7px 14px !important;
+  box-shadow: none !important;
+}
+html body [data-york-action^="quick"] { min-height: 38px; padding-inline: 18px !important; font-weight: 600 !important; --action-border: #f5f5f5; }
+html body [data-york-action="quick-lime"] { --action-bg: linear-gradient(105deg,#e4f53b,#c1d526); --action-border: transparent; --action-text: #1c1c1c; }
+html body [data-york-action="lime"],html body [data-york-action="ink"] { min-height: 38px; font-weight: 700 !important; --action-border: transparent; --action-bg: #d2e739; --action-text: #1c1c1c; }
+html body [data-york-action="ink"] { --action-bg: #1c1c1c; --action-text: white; }
+html body [data-york-action] > span { color: inherit !important; }
+[data-york-action]:hover:not(:disabled) { filter: brightness(.96); }
+[data-york-action]:focus-visible { outline: 2px solid #505d00; outline-offset: 3px; }
+[data-york-action]:disabled { opacity: .5; }
+.york-draft-sidebar { box-sizing:border-box; width:80px; flex:0 0 auto; align-self:stretch; min-height:0; overflow:auto hidden; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; padding:24px 12px; background:rgba(255,255,255,.64); backdrop-filter:blur(22px); border-right:1px solid #ffffffaa; color:#555; font:600 13px/1.4 Golos Text,sans-serif; transition:width .18s; }
+.york-draft-sidebar:is(:hover,:focus-within){width:min(256px,70vw)}
+.york-draft-sidebar nav{display:grid;gap:5px;margin-top:24px}
+.york-draft-sidebar nav+nav{border-top:1px solid #ddd;padding-top:16px}
+.york-draft-sidebar a,.york-side-brand{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.york-draft-sidebar a{padding:10px 14px;border-radius:15px;color:inherit;text-decoration:none}
+.york-draft-sidebar a:is(:hover,:focus-visible,[aria-current]){background:white;color:#191919;box-shadow:0 1px 3px #0001}
+.york-draft-sidebar a .material-symbols-outlined{font-size:20px}
+.york-side-brand{padding-left:6px;font-family:Unbounded,sans-serif;color:#181818}
+.york-side-brand b{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:15px;background:#181818;color:white;font-size:15px}
+.york-side-brand small{display:block;font:500 12px Golos Text,sans-serif;color:#777}
+.york-draft-sidebar:not(:hover):not(:focus-within) :is(a,.york-side-brand)>span:last-child{opacity:0}
+@media(min-width:1200px){
+
+  #york-admin-header{flex-shrink:0}
+  #york-admin-header > div:nth-child(2){flex:0 0 384px}
+}
+@media(prefers-reduced-motion:reduce){.york-draft-sidebar{transition:none}}
+
+/* Center each dashboard in the space available beside the navigation rail. */
+html body main {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 1024px) {
+  html body main { padding-inline: 32px; }
+}
+
+/* Fixed control dimensions across the admin previews. */
+#york-admin-header { height:80px; padding-inline:32px; gap:12px; font:500 13px/1.25 Golos Text,sans-serif; }
+#york-admin-header > .glass-pill { flex:none; }
+#york-admin-header > .glass-pill button { box-sizing:border-box; height:34px; width:76px; padding:0 !important; display:inline-flex; align-items:center; justify-content:center; font:500 13px/1 Golos Text,sans-serif !important; }
+#york-admin-header > .glass-pill button[aria-pressed="true"] { background:#000 !important; border-color:#000 !important; color:white !important; font-weight:700 !important; }
+#york-admin-header > div:nth-child(2) { flex:0 1 384px; min-width:0; }
+#york-admin-header input { box-sizing:border-box; width:100%; height:38px; font:500 13px/1.2 Golos Text,sans-serif !important; }
+#york-admin-header > div:last-child { flex:none; gap:12px; }
+#york-admin-header > div:last-child > button { width:40px; height:40px; }
+#york-admin-header .pl-2 { box-sizing:border-box; width:184px; height:52px; justify-content:space-between; }
+#york-admin-header .pl-2 .lime-badge { flex:none; width:40px; height:40px; }
+@media(max-width:767px){
+  #york-admin-header { gap:6px; }
+  #york-admin-header > div:last-child { gap:4px; }
+  #york-admin-header .pl-2 { width:42px; height:42px; padding:0 !important; }
+  #york-admin-header .pl-2 .text-right { display:none; }
+  #york-admin-header > .glass-pill button { width:clamp(44px,10vw,76px); }
+}
+@media(max-width:480px){#york-admin-header {padding-inline:4px !important;} }
+
+/* Page background from Reports and Analytics. */
+html body {
+  background: #f3f4f7 !important;
+}
+body > div:has(> .york-draft-sidebar),
+body > div:has(> script[src="admin-preview-sidebar.js"]) {
+  background: linear-gradient(135deg, rgba(255,255,255,.65), rgba(246,247,250,.5)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+/* Match the frame inset and navigation geometry across the draft screens. */
+html body:has(.york-draft-sidebar) { padding:16px !important; }
+.york-draft-sidebar nav a { box-sizing:border-box; height:40px; font:600 13px/20px Golos Text,sans-serif; }
+.york-draft-sidebar nav a .material-symbols-outlined,
+#york-admin-header button .material-symbols-outlined {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; font-size:20px; line-height:1; flex:none;
+}
+#york-admin-header, #york-admin-header * { box-sizing:border-box; }
+#york-admin-header .pl-2 .text-right span:first-child { font:700 13px/17px Golos Text,sans-serif; }
+#york-admin-header .pl-2 .text-right span:last-child { font:400 12px/14px Golos Text,sans-serif; }
+@media(max-width:767px){html body:has(.york-draft-sidebar){padding:8px !important}}
+.york-draft-sidebar { position:sticky; top:0; align-self:flex-start; height:calc(100dvh - 34px); }
+.york-draft-sidebar nav { grid-template-columns:minmax(0,1fr); }
+@media(max-width:767px){.york-draft-sidebar{height:calc(100dvh - 18px)}}
+
+/* Pages scroll either at the viewport, the content column, or main. */
+:is(html, body, main, .york-draft-sidebar, div:has(> #york-admin-header)) {
+  scrollbar-width: none;
+}
+:is(html, body, main, .york-draft-sidebar, div:has(> #york-admin-header))::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep unstyled captions and typographic annotations legible too. */
+:where(small, sub, sup) { font-size: 12px; }
+
+/* Typography for the current admin drafts. */
+html body { font-family: "Golos Text", sans-serif; }
+html body :is(h1,h2,h3,h4,h5,h6,.font-display,.font-heading,.font-unbounded) {
+  font-family: Unbounded, sans-serif !important;
+}
+html body main h1 { font-size:24px !important; }
+html body main h2 { font-size:20px !important; }
+html body main h3 { font-size:16px !important; }
+
+#york-admin-header .pl-2 .lime-badge {
+  background: #111 !important;
+  color: #fff !important;
+  border-color: #111 !important;
+}
+@media (min-width: 768px) {
+  #york-admin-header .pl-2 {
+    width: max-content;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  #york-admin-header .pl-2 .text-right {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    flex: none;
+  }
+}
+
+.york-draft-sidebar nav[aria-label="Разделы админки"] a:not([aria-current]):not(:hover):not(:focus-visible) > span:last-child {
+  color: #868686;
+}
+
+/* One segmented control for the three cabinet modes. */
+#york-admin-header > .glass-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px !important;
+  gap: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(232, 235, 240, .65) !important;
+  backdrop-filter: blur(16px);
+}
+#york-admin-header > .glass-pill > button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #686868 !important;
+}
+#york-admin-header > .glass-pill > button[aria-pressed="true"] {
+  background: #000 !important;
+  color: #fff !important;
+}
+#york-admin-header > .glass-pill > button[aria-pressed="true"] > span:first-child:empty {
+  display: none;
+}
+
+/* Secondary controls outside the shared action styles keep their border widths. */
+html body :is(button, [role="button"], a[class~="border"]):not([data-york-action]):not([aria-pressed="true"]):not([aria-selected="true"]):not(.active) {
+  border-color: #edefF2 !important;
+}
+#york-admin-header > div:last-child > button {
+  border-color: rgba(231,234,238,.5) !important;
+}
+
+#task-filter-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; padding:4px; background:#f4f5f7; border-radius:999px; }
+#task-filter-tabs button { min-width:0; padding:5px 2px; border:0; border-radius:999px; font:500 12px/16px "Golos Text",sans-serif; color:#686868; background:transparent; transform:none; }
+#task-filter-tabs button[aria-pressed="true"] { color:#1c1c1c; background:white; font-weight:700; }
+
+/* Quiet actions inside cards, tables and forms. */
+html body [data-york-action="secondary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 6px 14px !important;
+  --action-bg: #fff;
+  --action-text: #404040;
+  --action-border: #e9e9e9;
+  text-decoration: none;
+  text-transform: none;
+}
+
+/* In registry rows, only personal names carry emphasis. */
+html body :is(tbody, [data-record-list]) :where(td, div, span, p, a, b, strong, small, dt, dd, button):not(.york-person-name, .font-display, .material-symbols-outlined),
+html body :is(tbody, [data-record-list]) [data-york-action] {
+  font-weight: 400 !important;
+}
+html body strong.york-person-name {
+  font-weight: 700 !important;
+}

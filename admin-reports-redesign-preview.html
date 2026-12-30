@@ -1,0 +1,408 @@
+<!DOCTYPE html><html class="h-full bg-[#f3f4f7] antialiased" lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>YORK! CRM — Отчёты и аналитика</title>
+<!-- Google Fonts: Unbounded & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#d2e739',
+              limeHover: '#c1d62c',
+              limeSoft: '#f5fbc8',
+              carbon: '#18181b',
+              dark: '#121214',
+              surface: '#f3f4f7',
+              card: '#ffffff',
+              border: 'rgba(226, 232, 240, 0.85)',
+              subtle: '#8e8e93'
+            }
+          },
+          fontFamily: {
+            sans: ['Golos Text', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Unbounded', 'sans-serif'],
+          },
+          boxShadow: {
+            'finexy': '0 4px 24px -2px rgba(18, 18, 20, 0.04), 0 2px 6px -1px rgba(18, 18, 20, 0.02)',
+            'pill': '0 2px 10px rgba(0, 0, 0, 0.06)',
+            'glow-lime': '0 4px 18px rgba(210, 231, 57, 0.35)',
+            'card-glass': '0 20px 45px -12px rgba(0, 0, 0, 0.06), inset 0 1px 2px rgba(255, 255, 255, 0.95)'
+          },
+          borderRadius: {
+            '2xl': '1.25rem',
+            '3xl': '1.75rem',
+            '4xl': '2.25rem'
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #cbd5e1;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 22;
+      vertical-align: middle;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 22;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+<style id="borderless-frosted-glass-style">
+/* Completely remove all borders, dividing lines, rings, and outlines across all elements */
+*, *::before, *::after {
+  border: none !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none;
+}
+
+/* Soft, elegant organic elevation for elevated cards, dock, and header without any border lines */
+.rounded-2xl, .rounded-3xl, [data-purpose*="level-"] > div > div, #monthly-summary-stats, #schedule-focus-card > div, #daily-tasks-block > div, .lg\:col-span-6 {
+  box-shadow: 0 8px 24px -4px rgba(18, 18, 20, 0.04), 0 2px 6px -1px rgba(18, 18, 20, 0.02) !important;
+}
+
+header, aside {
+  box-shadow: 0 8px 25px -3px rgba(0, 0, 0, 0.035) !important;
+}
+
+button, select, input, .task-item, [data-purpose="mode-role-switcher"] {
+  border: 0 !important;
+  border-color: transparent !important;
+}
+
+.shadow-xs, .shadow-sm {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+}
+
+[class*="ring-"] {
+  --tw-ring-width: 0px !important;
+  --tw-ring-color: transparent !important;
+}
+
+hr, .divide-y > * + *, .divide-slate-100 > * + * {
+  border-top-width: 0 !important;
+  border-color: transparent !important;
+}
+
+aside * {
+  box-shadow: none !important;
+}
+</style><style id="sidebar-clean-icons-style">aside button, aside [data-purpose] {
+  box-shadow: none !important;
+  border: none !important;
+}
+.nav-item {
+  position: relative;
+  border-radius: 1rem;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(210, 231, 57, 0.16) 100%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  box-shadow: 0 4px 18px -2px rgba(210, 231, 57, 0.42), 0 0 10px 1px rgba(210, 231, 57, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(210, 231, 57, 0.4) !important;
+}
+.nav-item.active .nav-icon {
+  color: #18181b !important;
+  font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 22 !important;
+}
+.nav-item:not(.active) .nav-icon {
+  color: #71717a !important;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 22 !important;
+}
+.nav-item .active-pip {
+  display: none;
+}
+.nav-item.active .active-pip {
+  display: block;
+}
+.nav-item.active .nav-title {
+  color: #18181b !important;
+  font-weight: 700 !important;
+}
+.nav-item:not(.active) .nav-title {
+  color: #52525b !important;
+  font-weight: 500 !important;
+}</style><meta content="web_dashboard" name="shell-type"><style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<style id="reports-search-glass">
+header[data-purpose="top-header"] [data-search-control] { padding: 4px 12px !important; background: rgba(255,255,255,.34) !important; border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important; backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%); }
+header[data-purpose="top-header"] [data-search-control] input { padding: 3px 0 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+header[data-purpose="top-header"] [data-search-control] kbd { display: none !important; }</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+</head>
+<body class="h-full bg-[#f3f4f7] text-neutral-900 font-sans p-2.5 lg:p-4 flex overflow-hidden antialiased select-none" style="background: rgb(243, 244, 247);">
+<!-- OUTER WRAPPER (Rounded Canvas Inspired by Finexy UI) -->
+<div class="w-full h-full bg-[#f6f7fa] rounded-3xl lg:rounded-[2.25rem] border border-white/60 shadow-[0_10px_35px_rgba(0,0,0,0.06)] flex overflow-hidden" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(246, 247, 250, 0.5) 100%); backdrop-filter: blur(28px) saturate(180%); border: none; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.03);">
+<!-- 1. SLIM ICON DOCK SIDEBAR -->
+<script src="assets/lesson-pay.js"></script>
+<script src="admin-preview-sidebar.js"></script>
+<!-- 2. MAIN WORKSPACE / CONTENT DASHBOARD -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TOP HEADER BAR -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по CRM и отчетам..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">crm@york-school.ru</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- DASHBOARD MAIN SCROLL CONTAINER -->
+<main class="flex-1 overflow-y-auto px-5 lg:px-8 pb-10 space-y-6"><div class="flex flex-col w-full space-y-6"><div class="flex flex-wrap items-center justify-between gap-3"><nav aria-label="Хлебные крошки" class="flex items-center gap-2 font-label-sm text-xs text-neutral-400"><span class="hover:text-neutral-900 cursor-pointer transition-colors">Главная</span><span class="material-symbols-outlined text-[13px] text-neutral-300">chevron_right</span><span class="hover:text-neutral-900 cursor-pointer transition-colors">Аналитика</span><span class="material-symbols-outlined text-[13px] text-neutral-300">chevron_right</span><span class="text-neutral-800 font-medium">Отчеты и срезы</span></nav><div class="flex items-center gap-2"><div class="flex items-center gap-2 px-3 py-1 bg-white/70 backdrop-blur-md rounded-full shadow-xs"><span class="w-1.5 h-1.5 rounded-full bg-[#d2e739]"></span><span class="text-[12px] tracking-wide text-neutral-600 font-medium whitespace-nowrap" data-reports-period-badge>Загрузка…</span></div></div></div><div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4"><div><h1 class="font-display text-[24px] md:text-[24px] font-bold text-neutral-900 tracking-tight">Отчеты и аналитика</h1><p class="text-xs text-neutral-400 mt-1">Оплаты и занятия за период по Москве. Состав школы на сегодня.</p><div data-reports-live-status role="status" class="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-[12px] text-amber-800"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Проверяем доступ…</div></div><div class="flex flex-wrap items-center gap-2"><div class="flex items-center p-1 bg-white/70 backdrop-blur-md rounded-full shadow-xs"><button data-report-period="loading" class="px-3.5 py-1.5 rounded-full bg-neutral-900 text-white text-xs whitespace-nowrap font-medium transition-all" type="button">…</button><button data-report-period="loading" class="px-3.5 py-1.5 rounded-full text-neutral-500 hover:text-neutral-800 text-xs whitespace-nowrap transition-colors" type="button">…</button><button data-report-period="loading" class="px-3.5 py-1.5 rounded-full text-neutral-500 hover:text-neutral-800 text-xs whitespace-nowrap transition-colors" type="button">…</button><button data-report-period="loading" class="px-3.5 py-1.5 rounded-full text-neutral-500 hover:text-neutral-800 text-xs whitespace-nowrap transition-colors" type="button">…</button></div><button data-york-action="quick" disabled onclick="openExportModal('sheets')" class="px-4 py-2 bg-white/70 hover:bg-white text-neutral-800 rounded-full shadow-xs text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition-all active:scale-95 border-0" type="button"><span class="material-symbols-outlined text-[17px] text-emerald-700">table_view</span><span>Google Таблицы</span></button><button data-york-action="quick" disabled onclick="openExportModal('pdf')" class="px-4 py-2 bg-white/70 hover:bg-white text-neutral-700 rounded-full shadow-xs text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition-all active:scale-95 border-0" type="button"><span class="material-symbols-outlined text-[16px] text-neutral-400">picture_as_pdf</span><span>PDF</span></button><button data-york-action="quick-lime" disabled onclick="openExportModal('xlsx')" class="px-4 py-2 bg-[#d2e739] hover:brightness-105 text-neutral-950 rounded-full shadow-xs text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all active:scale-95 border-0" type="button"><span class="material-symbols-outlined text-[17px]">download</span><span>Экспорт отчёта .XLSX</span></button></div></div><div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"><div class="p-5 rounded-3xl bg-white/70 backdrop-blur-xl shadow-xs flex items-center justify-between transition-all hover:bg-white/85"><div class="min-w-0 pr-2"><span class="text-[12px] uppercase text-neutral-400 font-semibold tracking-wider font-sans block mb-1.5">Выручка школы</span><div class="font-display text-[24px] font-bold text-neutral-900 leading-tight tracking-tight">—</div><div class="mt-2 text-xs text-neutral-500"></div></div><div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-neutral-600 flex-shrink-0"><span class="material-symbols-outlined text-[20px]">payments</span></div></div><div class="p-5 rounded-3xl bg-white/70 backdrop-blur-xl shadow-xs flex items-center justify-between transition-all hover:bg-white/85"><div class="min-w-0 pr-2"><span class="text-[12px] uppercase text-neutral-400 font-semibold tracking-wider font-sans block mb-1.5">Чистая прибыль</span><div class="font-display text-[24px] font-bold text-neutral-900 leading-tight tracking-tight">—</div><div class="mt-2 text-xs text-neutral-500"></div></div><div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-neutral-600 flex-shrink-0"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span></div></div><div class="p-5 rounded-3xl bg-white/70 backdrop-blur-xl shadow-xs flex items-center justify-between transition-all hover:bg-white/85"><div class="min-w-0 pr-2"><span class="text-[12px] uppercase text-neutral-400 font-semibold tracking-wider font-sans block mb-1.5">Занятия</span><div class="font-display text-[24px] font-bold text-neutral-900 leading-tight tracking-tight">—</div><div class="mt-2 text-xs text-neutral-500"></div></div><div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-neutral-600 flex-shrink-0"><span class="material-symbols-outlined text-[20px]">sync_alt</span></div></div><div class="p-5 rounded-3xl bg-white/70 backdrop-blur-xl shadow-xs flex items-center justify-between transition-all hover:bg-white/85"><div class="min-w-0 pr-2"><span class="text-[12px] uppercase text-neutral-400 font-semibold tracking-wider font-sans block mb-1.5">Активные ученики</span><div class="font-display text-[24px] font-bold text-neutral-900 leading-tight tracking-tight">—</div><div class="mt-2 text-xs text-neutral-500"></div></div><div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-neutral-600 flex-shrink-0"><span class="material-symbols-outlined text-[20px]">ads_click</span></div></div></div>
+<section class="rounded-3xl bg-white/70 p-6 shadow-xs">
+  <h2 class="font-display font-bold text-[16px]">Занятия и конверсия пробных</h2>
+  <dl id="reports-breakdown" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-[13px]"></dl>
+  <p class="mt-4 text-[12px] text-neutral-500">Групповое занятие учитывается один раз. Оплачиваемые отмены входят в выплаты и исключены из проведённых уроков и конверсии.</p>
+</section>
+</div></main>
+</div>
+</div>
+<script id="sidebar-tab-handler">
+window.selectSidebarTab = function(e, element) {
+  if (element.getAttribute('href') === '#' || element.getAttribute('href').startsWith('#')) {
+    e.preventDefault();
+    var targetId = element.getAttribute('href').slice(1);
+    if (targetId) {
+      var targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }
+  var navItems = document.querySelectorAll('nav[data-purpose="slim-navigation"] .nav-item');
+  navItems.forEach(function(item) {
+    item.classList.remove('active');
+    item.removeAttribute('style');
+    var icon = item.querySelector('.nav-icon');
+    if (icon) {
+      icon.classList.remove('text-neutral-900');
+      icon.classList.add('text-neutral-500');
+    }
+    var title = item.querySelector('.nav-title');
+    if (title) {
+      title.classList.remove('text-neutral-900');
+      title.classList.add('text-neutral-600');
+    }
+  });
+  element.classList.add('active');
+  element.setAttribute('style', 'background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(210, 231, 57, 0.16) 100%); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 4px 18px -2px rgba(210, 231, 57, 0.42), 0 0 10px 1px rgba(210, 231, 57, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 0.85); border: 1px solid rgba(210, 231, 57, 0.4);');
+  var activeIcon = element.querySelector('.nav-icon');
+  if (activeIcon) {
+    activeIcon.classList.add('text-neutral-900');
+    activeIcon.classList.remove('text-neutral-500');
+  }
+  var activeTitle = element.querySelector('.nav-title');
+  if (activeTitle) {
+    activeTitle.classList.add('text-neutral-900');
+    activeTitle.classList.remove('text-neutral-600');
+  }
+};
+</script>
+
+
+<div id="exportModal" onclick="if(event.target === this) closeExportModal()" class="fixed inset-0 z-50 items-center justify-center p-4 bg-neutral-900/40 backdrop-blur-md transition-all duration-200 hidden" aria-hidden="true"><div class="bg-white/95 backdrop-blur-2xl border border-white/80 rounded-3xl p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-3xl w-full max-h-[90vh] overflow-y-auto transform transition-all duration-200 flex flex-col gap-5"><div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-100"><div class="flex items-start gap-3.5"><div id="exportModalIconContainer" class="w-11 h-11 rounded-2xl bg-[#d2e739] text-neutral-950 flex items-center justify-center font-display text-xs font-bold flex-shrink-0 shadow-xs"><span id="exportModalFormatIcon" class="material-symbols-outlined text-[22px]">table_view</span></div><div class="space-y-0.5"><div class="flex flex-wrap items-center gap-2"><h3 class="font-display font-bold text-[16px] text-neutral-900 tracking-tight">Экспорт отчёта школы</h3><span class="text-[12px] font-bold text-neutral-900 bg-[#d2e739] px-2 py-0.5 rounded-full">Школа YORK!</span></div><p class="text-xs text-neutral-400">Выберите формат и разделы. Период задаётся на странице отчётов.</p></div></div><button onclick="closeExportModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-neutral-500 hover:text-neutral-800 flex items-center justify-center transition-all flex-shrink-0 border-0" title="Закрыть"><span class="material-symbols-outlined text-[18px]">close</span></button></div><div class="space-y-2"><label class="text-[12px] uppercase text-neutral-400 font-semibold tracking-wider font-sans block">Формат выгрузки</label><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:grid-cols-3"><div id="formatCardSheets" onclick="selectExportFormat('sheets')" class="p-3.5 rounded-2xl cursor-pointer transition-all border border-[#d2e739] bg-[#d2e739]/15 shadow-xs flex items-start gap-3"><div class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-emerald-700 flex-shrink-0 shadow-xs"><span class="material-symbols-outlined text-lg">table_view</span></div><div class="min-w-0 flex-1"><div class="flex items-center justify-between"><span class="font-display font-bold text-xs text-neutral-900">Google Таблицы</span><span id="checkSheets" class="material-symbols-outlined text-xs text-neutral-900 font-bold">check_circle</span></div><p class="text-[12px] text-neutral-500 mt-0.5 leading-snug">Подключим после настройки проверенного источника данных.</p></div></div><div id="formatCardXlsx" onclick="selectExportFormat('xlsx')" class="p-3.5 rounded-2xl cursor-pointer transition-all border border-transparent bg-slate-50/70 hover:bg-white/80 shadow-xs flex items-start gap-3"><div class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-neutral-900 flex-shrink-0 shadow-xs"><span class="material-symbols-outlined text-lg">table_chart</span></div><div class="min-w-0 flex-1"><div class="flex items-center justify-between"><span class="font-display font-semibold text-xs text-neutral-900">Таблица Excel (.XLSX)</span><span id="checkXlsx" class="material-symbols-outlined text-xs text-transparent font-bold">check_circle</span></div><p class="text-[12px] text-neutral-500 mt-0.5 leading-snug">Подробные сырые данные, реестр уроков, финансы, ставки, конверсии методистов, формулы расчёта</p></div></div><div id="formatCardPdf" onclick="selectExportFormat('pdf')" class="p-3.5 rounded-2xl cursor-pointer transition-all border border-transparent bg-slate-50/70 hover:bg-white/80 shadow-xs flex items-start gap-3"><div class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-neutral-600 flex-shrink-0 shadow-xs"><span class="material-symbols-outlined text-lg">picture_as_pdf</span></div><div class="min-w-0 flex-1"><div class="flex items-center justify-between"><span class="font-display font-semibold text-xs text-neutral-800">PDF Презентация (.PDF)</span><span id="checkPdf" class="material-symbols-outlined text-xs text-transparent font-bold">check_circle</span></div><p class="text-[12px] text-neutral-500 mt-0.5 leading-snug">Презентационный срез с графиками, инфографикой, прайм-тайм анализом и KPI для руководства</p></div></div></div></div><div class="space-y-2"><div class="flex items-center justify-between"><label class="text-[12px] uppercase text-neutral-400 font-semibold tracking-wider font-sans block">Отчётный период</label><span id="export-period-label"></span></div></div><div class="space-y-2"><label class="text-[12px] uppercase text-neutral-400 font-semibold tracking-wider font-sans block">Состав выгружаемых разделов</label><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:grid-cols-3"><label class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50/70 hover:bg-white cursor-pointer transition-colors"><input type="checkbox" checked="" onchange="updateCalculatedMeta()" class="w-4 h-4 rounded text-neutral-900 focus:ring-0 accent-neutral-900"><span class="text-neutral-800 font-medium text-[12px]">Финансовый отчёт и юнит-экономика</span></label><label class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50/70 hover:bg-white cursor-pointer transition-colors"><input type="checkbox" checked="" onchange="updateCalculatedMeta()" class="w-4 h-4 rounded text-neutral-900 focus:ring-0 accent-neutral-900"><span class="text-neutral-800 font-medium text-[12px]">Ведомость начислений и ставок преподавателей</span></label><label class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50/70 hover:bg-white cursor-pointer transition-colors"><input type="checkbox" checked="" onchange="updateCalculatedMeta()" class="w-4 h-4 rounded text-neutral-900 focus:ring-0 accent-neutral-900"><span class="text-neutral-800 font-medium text-[12px]">Загрузка слотов, дисциплина и посещаемость</span></label><label class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50/70 hover:bg-white cursor-pointer transition-colors"><input type="checkbox" checked="" onchange="updateCalculatedMeta()" class="w-4 h-4 rounded text-neutral-900 focus:ring-0 accent-neutral-900"><span class="text-neutral-800 font-medium text-[12px]">Конверсия пробных уроков (Trial-to-Paid)</span></label><label class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50/70 hover:bg-white cursor-pointer transition-colors"><input type="checkbox" checked="" onchange="updateCalculatedMeta()" class="w-4 h-4 rounded text-neutral-900 focus:ring-0 accent-neutral-900"><span class="text-neutral-800 font-medium text-[12px]">Реестр учеников и движение абонементов</span></label><label class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50/70 hover:bg-white cursor-pointer transition-colors"><input type="checkbox" checked="" onchange="updateCalculatedMeta()" class="w-4 h-4 rounded text-neutral-900 focus:ring-0 accent-neutral-900"><span class="text-neutral-800 font-medium text-[12px]">Каналы трафика, лиды и окупаемость ROMI</span></label></div></div><div id="googleSheetsSettings" class="flex p-3.5 rounded-2xl bg-slate-50/70 border border-slate-100 flex-col gap-3 text-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-700 text-lg">cloud_sync</span><span class="font-display font-semibold text-xs text-neutral-900">Параметры Google Sheets</span></div><div class="flex items-center gap-2"><span class="text-[12px] text-neutral-500 font-sans bg-white px-2 py-0.5 rounded-full shadow-xs">Подключение не настроено</span><span class="text-[12px] text-neutral-400 font-sans">Экспорт отключён в превью</span></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><div class="space-y-1"><label class="text-[12px] uppercase text-neutral-400 font-semibold">Режим выгрузки</label><select disabled aria-disabled="true" title="Интеграция Google Sheets ещё не подключена" id="sheetsModeSelect" class="w-full text-xs bg-white rounded-xl py-2 px-3 text-neutral-800 shadow-xs border-0"><option value="new">Создать новую таблицу «YORK! Analytics»</option><option value="update">Обновить существующую мастер-таблицу школы</option></select></div><div class="space-y-1"><label class="text-[12px] uppercase text-neutral-400 font-semibold">Папка Google Диска</label><select disabled aria-disabled="true" title="Интеграция Google Sheets ещё не подключена" class="w-full text-xs bg-white rounded-xl py-2 px-3 text-neutral-800 shadow-xs border-0"><option>📁 YORK Management / Reports 2026</option><option>📁 YORK Management / Finance</option><option>📁 Мой Диск (Корень)</option></select></div></div></div><div class="p-3.5 rounded-2xl bg-slate-50/60 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-neutral-700 shadow-xs flex-shrink-0"><span id="fileMetaIcon" class="material-symbols-outlined text-[18px]">draft</span></div><div class="min-w-0"><div id="fileMetaName" class="font-sans font-semibold text-neutral-900 truncate text-[12px]">YORK! Analytics Live (Google Sheets)</div><div id="fileMetaDetails" class="text-neutral-400 text-[12px] mt-0.5">Появится после подключения экспорта и данных.</div></div></div><div class="flex items-center gap-2 flex-shrink-0"><label class="flex items-center gap-1.5 text-[12px] text-neutral-600 cursor-pointer select-none"><input type="checkbox" checked="" class="w-3.5 h-3.5 rounded accent-neutral-900"><span id="optionChartsLabel">Графики и диаграммы</span></label><label class="flex items-center gap-1.5 text-[12px] text-neutral-600 cursor-pointer select-none"><input type="checkbox" checked="" class="w-3.5 h-3.5 rounded accent-neutral-900"><span>Заметки методиста</span></label></div></div><div class="flex items-center justify-between pt-2 border-t border-slate-100"><button data-york-action="secondary" onclick="closeExportModal()" class="px-5 py-2 bg-slate-100 hover:bg-slate-200 text-neutral-700 rounded-full text-xs font-semibold whitespace-nowrap transition-all active:scale-95 border-0" type="button">Отмена</button><button data-york-action="secondary" id="btnConfirmExport" onclick="executeExportDownload()" class="px-6 py-2.5 bg-[#d2e739] hover:brightness-105 text-neutral-950 font-bold rounded-full text-xs shadow-xs flex items-center gap-2 whitespace-nowrap transition-all active:scale-95 border-0" type="button"><span id="btnConfirmExportIcon" class="material-symbols-outlined text-[18px]">table_view</span><span id="btnConfirmExportText">Открыть в Google Sheets</span></button></div></div></div><div id="exportToast" class="fixed bottom-5 right-5 z-50 bg-neutral-900 text-white px-4 py-3 rounded-2xl shadow-[0_20px_45px_-10px_rgba(0,0,0,0.3)] flex items-center gap-3 transition-all duration-300 transform translate-y-24 opacity-0 max-w-md pointer-events-none"><div class="w-8 h-8 rounded-xl bg-[#d2e739] text-neutral-950 flex items-center justify-center font-bold flex-shrink-0"><span id="toastIcon" class="material-symbols-outlined text-[18px]">task_alt</span></div><div class="min-w-0 flex-1"><div id="toastTitle" class="font-display font-semibold text-xs tracking-tight text-white">Отчёт сформирован</div><div id="toastMessage" class="text-[12px] text-neutral-300 truncate mt-0.5">Файл успешно сформирован и загружен</div></div><button onclick="hideExportToast()" class="text-neutral-400 hover:text-white pointer-events-auto border-0 bg-transparent flex items-center"><span class="material-symbols-outlined text-sm">close</span></button></div><script id="export-system-script">
+window.currentExportFormat = 'xlsx';
+window.currentExportPeriod = '';
+window.openExportModal = function (format) {
+  const modal = document.getElementById('exportModal');
+  if (!modal) return;
+  window.selectExportFormat(format || 'xlsx');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  modal.setAttribute('aria-hidden', 'false');
+};
+window.closeExportModal = function () {
+  const modal = document.getElementById('exportModal');
+  if (!modal) return;
+  modal.classList.remove('flex');
+  modal.classList.add('hidden');
+  modal.setAttribute('aria-hidden', 'true');
+};
+window.showExportToast = function (title, message) {
+  const toast = document.getElementById('exportToast');
+  if (!toast) return;
+  const titleNode = document.getElementById('toastTitle');
+  const messageNode = document.getElementById('toastMessage');
+  if (titleNode) titleNode.textContent = title;
+  if (messageNode) messageNode.textContent = message;
+  toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+  toast.classList.add('translate-y-0', 'opacity-100');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(window.hideExportToast, 4000);
+};
+window.hideExportToast = function () {
+  const toast = document.getElementById('exportToast');
+  if (!toast) return;
+  toast.classList.remove('translate-y-0', 'opacity-100');
+  toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+};
+</script>
+<script src="assets/admin-redesign-session.js"></script>
+<script src="assets/admin-reports-data.js?v=20261227-summary"></script>
+<script src="assets/admin-reports-export.js?v=20261227"></script>
+<script src="assets/admin-reports-live.js?v=20261227-summary"></script>
+</body></html>

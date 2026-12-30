@@ -1,0 +1,869 @@
+<!DOCTYPE html><html class="h-full" lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>YORK! Admin Command Center — Учителя</title>
+<!-- Google Fonts: Unbounded & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Golos Text', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Unbounded', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              lime: '#d2e739',
+              limeLight: '#e3f742',
+              limeDark: '#b4cc1e',
+              carbon: '#17181a',
+              cardBg: 'rgba(255, 255, 255, 0.72)',
+              glassBorder: 'rgba(255, 255, 255, 0.65)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom CSS for Liquid Glass and Micro-interactions -->
+<style data-purpose="custom-glass-effects">
+    .glass-canvas {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(246, 247, 250, 0.65) 100%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    header button.lime-badge {
+      background: #1C1C1C !important;
+      background-image: none !important;
+      border-color: #1C1C1C !important;
+      color: #FFFFFF !important;
+    }
+    header button.lime-badge > span:first-child {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+    }
+  </style>
+<style id="york-heading-typography">
+h1, h2, h3, h4, h5, h6 { font-family: "Unbounded", sans-serif !important; font-weight: 700 !important; }
+</style>
+<style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+
+  pointer-events: none;}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+</head>
+<body class="bg-[#f0f2f5] text-[#17181a] font-sans antialiased select-none h-screen w-screen overflow-hidden p-3 md:p-5 flex">
+<!-- BEGIN: MainContainerCanvas -->
+<div class="glass-canvas w-full h-full rounded-3xl lg:rounded-[2.25rem] border border-white/80 shadow-[0_12px_45px_rgba(0,0,0,0.06)] flex overflow-hidden relative" data-purpose="crm-main-viewport">
+<!-- BEGIN: LeftDockSidebar -->
+<script src="admin-preview-sidebar.js"></script>
+<!-- END: LeftDockSidebar -->
+<!-- BEGIN: ContentArea -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- BEGIN: FloatingHeader -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по учителям, ставкам, созвонам..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">crm@york-school.ru</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- END: FloatingHeader -->
+<!-- BEGIN: ScrollableWorkspace -->
+<main class="flex-1 overflow-y-auto space-y-6 w-full max-w-[1360px] mx-auto px-4 lg:px-8 pt-3 pb-10" data-purpose="teachers-content-scroll">
+<!-- Breadcrumbs & Section Title Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-[12px] font-semibold text-neutral-400 mb-1">
+<a class="hover:text-neutral-700 transition-colors" href="admin-overview-redesign-preview.html">Главная</a>
+<span>/</span>
+<span class="hover:text-neutral-700 transition-colors" >Команда школы</span>
+<span>/</span>
+<span class="text-neutral-600">Все учителя</span>
+</div>
+<div class="flex items-center gap-3">
+<h1 class="font-display font-extrabold text-[24px] md:text-[24px] text-brand-carbon tracking-tight">Все учителя</h1>
+<span id="teachers-live-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-neutral-100 text-neutral-600 border border-neutral-200/80">
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
+                Демо-макет · данные не подключены
+              </span>
+</div>
+</div>
+<!-- Top Action Buttons -->
+<div class="flex items-center gap-2.5 shrink-0">
+<button id="teachers-rates-info" data-york-action="quick" class="px-4 py-2.5 rounded-2xl glass-pill text-[13px] font-semibold text-neutral-700 hover:bg-white hover:text-brand-carbon transition-all flex items-center gap-2 shadow-sm whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">tune</span><span>Ставки и регламент</span></button>
+<button id="teachers-add-button" data-york-action="quick-lime" class="lime-badge text-brand-carbon px-4 py-2.5 rounded-2xl font-semibold text-[13px] flex items-center gap-2 shadow-sm hover:brightness-105 transition-all" onclick="openAddTeacherModal()">
+<span class="material-symbols-outlined text-[18px] font-bold">add</span>
+<span>Добавить учителя</span>
+</button>
+</div>
+</div>
+<!-- BEGIN: BentoKPIWidgets -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-purpose="teachers-kpi-summary">
+<!-- KPI 1 -->
+<div class="glass-card p-6 min-h-[128px] rounded-3xl flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<div class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider">Всего преподавателей</div>
+<div id="teachers-kpi-total" class="font-display text-[24px] font-extrabold text-brand-carbon tracking-tight leading-none mt-1">—</div>
+<div class="text-[12px] text-emerald-700 font-semibold flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> Из базы CRM
+              </div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-[#f4f4ef] flex items-center justify-center text-brand-carbon">
+<span class="material-symbols-outlined text-[22px]">co_present</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="glass-card p-6 min-h-[128px] rounded-3xl flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<div class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider">Активная нагрузка</div>
+<div id="teachers-kpi-students" class="font-display text-[24px] font-extrabold text-brand-carbon tracking-tight leading-none mt-1">—</div>
+<div id="teachers-kpi-load" class="text-[12px] text-neutral-500 font-medium mt-2">Активные ученики</div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-[#f4f4ef] flex items-center justify-center text-brand-carbon">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="glass-card p-6 min-h-[128px] rounded-3xl flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<div class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider">Ставки за уроки</div>
+<div id="teachers-kpi-rates" class="font-display text-[24px] font-extrabold text-brand-carbon tracking-tight leading-none mt-1">—</div>
+<div id="teachers-kpi-rates-note" class="text-[12px] text-neutral-500 font-medium mt-2">Индивидуальные ставки</div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-[#f4f4ef] flex items-center justify-center text-brand-carbon">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="glass-card p-6 min-h-[128px] rounded-3xl flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<div class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider">Связь для уроков</div>
+<div id="teachers-kpi-online" class="font-display text-[24px] font-extrabold text-brand-carbon tracking-tight leading-none mt-1">—</div>
+<div class="text-[12px] text-emerald-700 font-semibold flex items-center gap-1 mt-2">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> <span id="teachers-kpi-links-note">Ссылки на созвон</span>
+              </div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-[#f4f4ef] flex items-center justify-center text-brand-carbon">
+<span class="material-symbols-outlined text-[22px]">videocam</span>
+</div>
+</div>
+</section>
+<!-- END: BentoKPIWidgets -->
+<!-- BEGIN: TeachersTableCard -->
+<section class="glass-card rounded-3xl border border-white/90 overflow-hidden shadow-sm" data-purpose="teachers-table-section">
+<div class="px-6 py-4 border-b border-white/60 flex items-center justify-between bg-white/40">
+<div class="flex items-center gap-3">
+<span class="font-display font-bold text-base text-brand-carbon">Реестр преподавателей</span>
+<span id="teachers-table-count" class="text-[13px] px-2.5 py-0.5 rounded-full bg-neutral-200/80 font-bold text-neutral-700">— в базе</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[13px] text-neutral-500 font-medium">Сортировка: по нагрузке</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="teachers-table">
+<thead>
+<tr class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider border-b border-neutral-100/90 bg-neutral-50/50">
+<th class="py-3.5 pl-6 pr-4" scope="col">Имя преподавателя</th>
+<th class="py-3.5 px-4 text-center" scope="col">Учеников</th>
+<th class="py-3.5 px-4" scope="col">Ссылка на созвон</th>
+<th class="py-3.5 px-4" scope="col">Запасная (VK Звонки)</th>
+<th class="py-3.5 px-4" scope="col">Ставка (SOLO/CREW)</th>
+<th class="py-3.5 pr-6 pl-4 text-right" scope="col">Действия</th>
+</tr>
+</thead>
+<tbody id="teachers-live-list" class="divide-y divide-neutral-100/80 text-[13px]">
+<!-- Row 1: Дарья Павлова -->
+<tr class="hover:bg-white/70 transition-colors group">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 font-display font-bold text-[13px] flex items-center justify-center shrink-0 border border-amber-200">
+                        ДП
+                      </div>
+<div>
+<div class="font-bold text-[13px] text-brand-carbon group-hover:text-black"><strong class="york-person-name">Дарья Павлова</strong></div>
+<div class="text-[12px] text-neutral-400">Преподаватель General English</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-xl bg-neutral-100 text-brand-carbon font-bold text-[13px]">
+                      2
+                    </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<a class="text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon transition-all whitespace-nowrap font-normal" href="https://salutejazz.ru/calls/dp-york" target="_blank">
+                        ссылка
+                      </a>
+<button class="text-neutral-400 hover:text-neutral-800 p-1 rounded-md hover:bg-neutral-100 transition-colors" onclick="copyToClipboard('https://salutejazz.ru/calls/dp-york')" title="Копировать ссылку">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-4 px-4">
+<a class="text-neutral-900 font-medium underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon whitespace-nowrap font-normal" href="https://vk.com/call/join/dp-york-reserve" target="_blank">
+                      запасная
+                    </a>
+</td>
+<td class="py-4 px-4">
+<span class="text-neutral-600 font-medium whitespace-nowrap">500 ₽ / 600 ₽</span>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<div class="flex items-center justify-end gap-2 whitespace-nowrap">
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-800 hover:bg-neutral-900 hover:text-white font-medium text-[13px] text-neutral-800 transition-all" onclick="openEditTeacherModal('Дарья Павлова', 'https://salutejazz.ru/calls/dp-york', 'https://vk.com/call/join/dp-york-reserve', '500', '600', true)">
+                        Изменить
+                      </button>
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-rose-400 hover:bg-rose-50 text-neutral-700 hover:text-rose-600 font-medium text-[13px] transition-all" onclick="previewDeleteUnavailable('Дарья Павлова')">
+                        Удалить
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Дарья Пархамович -->
+<tr class="hover:bg-white/70 transition-colors group">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 font-display font-bold text-[13px] flex items-center justify-center shrink-0 border border-purple-200">
+                        ДП
+                      </div>
+<div>
+<div class="font-bold text-[13px] text-brand-carbon group-hover:text-black"><strong class="york-person-name">Дарья Пархамович</strong></div>
+<div class="text-[12px] text-neutral-400">Преподаватель (набор открыт)</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-xl bg-neutral-100 text-neutral-500 font-bold text-[13px]">
+                      0
+                    </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<a class="text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon whitespace-nowrap font-normal" href="https://salutejazz.ru/calls/dparkh-york" target="_blank">
+                        ссылка
+                      </a>
+<button class="text-neutral-400 hover:text-neutral-800 p-1 rounded-md hover:bg-neutral-100 transition-colors" onclick="copyToClipboard('https://salutejazz.ru/calls/dparkh-york')" title="Копировать ссылку">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-4 px-4">
+<a class="text-neutral-900 font-medium underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon whitespace-nowrap font-normal" href="https://vk.com/call/join/dparkh-reserve" target="_blank">
+                      запасная
+                    </a>
+</td>
+<td class="py-4 px-4">
+<span class="text-neutral-600 font-medium whitespace-nowrap">500 ₽ / 600 ₽</span>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<div class="flex items-center justify-end gap-2 whitespace-nowrap">
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-800 hover:bg-neutral-900 hover:text-white font-medium text-[13px] text-neutral-800 transition-all" onclick="openEditTeacherModal('Дарья Пархамович', 'https://salutejazz.ru/calls/dparkh-york', 'https://vk.com/call/join/dparkh-reserve', '500', '600', true)">
+                        Изменить
+                      </button>
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-rose-400 hover:bg-rose-50 text-neutral-700 hover:text-rose-600 font-medium text-[13px] transition-all" onclick="previewDeleteUnavailable('Дарья Пархамович')">
+                        Удалить
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Софья Кравцова -->
+<tr class="hover:bg-white/70 transition-colors group">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-lime-200 text-neutral-900 font-display font-bold text-[13px] flex items-center justify-center shrink-0 border border-lime-300">
+                        СК
+                      </div>
+<div>
+<div class="font-bold text-[13px] text-brand-carbon group-hover:text-black flex items-center gap-1.5">
+                          <strong class="york-person-name">Софья Кравцова</strong>
+                          <span class="text-[12px] px-1.5 py-0.5 rounded-md bg-neutral-200/80 font-semibold text-neutral-700">Топ-методист</span>
+</div>
+<div class="text-[12px] text-neutral-400">Старший методист • рейтинг 4.95</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-xl bg-lime-100 text-neutral-900 font-bold text-[13px]">
+                      4
+                    </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<a class="text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon whitespace-nowrap font-normal" href="https://salutejazz.ru/calls/sofia-york" target="_blank">
+                        ссылка
+                      </a>
+<button class="text-neutral-400 hover:text-neutral-800 p-1 rounded-md hover:bg-neutral-100 transition-colors" onclick="copyToClipboard('https://salutejazz.ru/calls/sofia-york')" title="Копировать ссылку">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-4 px-4">
+<a class="text-neutral-900 font-medium underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon whitespace-nowrap font-normal" href="https://vk.com/call/join/sofia-reserve" target="_blank">
+                      запасная
+                    </a>
+</td>
+<td class="py-4 px-4">
+<span class="text-neutral-600 font-medium whitespace-nowrap">500 ₽ / 600 ₽</span>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<div class="flex items-center justify-end gap-2 whitespace-nowrap">
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-800 hover:bg-neutral-900 hover:text-white font-medium text-[13px] text-neutral-800 transition-all" onclick="openEditTeacherModal('Софья Кравцова', 'https://salutejazz.ru/calls/sofia-york', 'https://vk.com/call/join/sofia-reserve', '500', '600', true)">
+                        Изменить
+                      </button>
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-rose-400 hover:bg-rose-50 text-neutral-700 hover:text-rose-600 font-medium text-[13px] transition-all" onclick="previewDeleteUnavailable('Софья Кравцова')">
+                        Удалить
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Софья Демо -->
+<tr class="hover:bg-white/70 transition-colors group">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-800 font-display font-bold text-[13px] flex items-center justify-center shrink-0 border border-orange-200">
+                        СД
+                      </div>
+<div>
+<div class="font-bold text-[13px] text-brand-carbon group-hover:text-black"><strong class="york-person-name">Софья Демо</strong></div>
+<div class="text-[12px] text-neutral-400">Вводные уроки &amp; Demo-сессии</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-xl bg-neutral-100 text-brand-carbon font-bold text-[13px]">
+                      1
+                    </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<a class="text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon whitespace-nowrap font-normal" href="https://salutejazz.ru/calls/demo-york" target="_blank">
+                        ссылка
+                      </a>
+<button class="text-neutral-400 hover:text-neutral-800 p-1 rounded-md hover:bg-neutral-100 transition-colors" onclick="copyToClipboard('https://salutejazz.ru/calls/demo-york')" title="Копировать ссылку">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 text-rose-500 font-medium text-[12px] bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200/60 whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> не задана
+                    </span>
+</td>
+<td class="py-4 px-4">
+<span class="text-neutral-600 font-medium whitespace-nowrap">450 ₽ / 550 ₽</span>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<div class="flex items-center justify-end gap-2 whitespace-nowrap">
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-800 hover:bg-neutral-900 hover:text-white font-medium text-[13px] text-neutral-800 transition-all" onclick="openEditTeacherModal('Софья Демо', 'https://salutejazz.ru/calls/demo-york', '', '450', '550', true)">
+                        Изменить
+                      </button>
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-rose-400 hover:bg-rose-50 text-neutral-700 hover:text-rose-600 font-medium text-[13px] transition-all" onclick="previewDeleteUnavailable('Софья Демо')">
+                        Удалить
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Михаил Белов -->
+<tr class="hover:bg-white/70 transition-colors group">
+<td class="py-4 pl-6 pr-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-display font-bold text-[13px] flex items-center justify-center shrink-0 border border-sky-200">
+                        МБ
+                      </div>
+<div>
+<div class="font-bold text-[13px] text-brand-carbon group-hover:text-black"><strong class="york-person-name">Михаил Белов</strong></div>
+<div class="text-[12px] text-neutral-400">Ведущий Talk Club • Разговорные сессии</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-xl bg-neutral-100 text-brand-carbon font-bold text-[13px]">
+                      6
+                    </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-1.5">
+<a class="text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon whitespace-nowrap font-normal" href="https://salutejazz.ru/calls/belov-york" target="_blank">
+                        ссылка
+                      </a>
+<button class="text-neutral-400 hover:text-neutral-800 p-1 rounded-md hover:bg-neutral-100 transition-colors" onclick="copyToClipboard('https://salutejazz.ru/calls/belov-york')" title="Копировать ссылку">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-4 px-4">
+<a class="text-neutral-900 font-medium underline underline-offset-4 decoration-neutral-300 hover:decoration-brand-carbon whitespace-nowrap font-normal" href="https://vk.com/call/join/belov-reserve" target="_blank">
+                      запасная
+                    </a>
+</td>
+<td class="py-4 px-4">
+<span class="text-neutral-600 font-medium whitespace-nowrap">600 ₽ / 700 ₽</span>
+</td>
+<td class="py-4 pr-6 pl-4 text-right">
+<div class="flex items-center justify-end gap-2 whitespace-nowrap">
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-800 hover:bg-neutral-900 hover:text-white font-medium text-[13px] text-neutral-800 transition-all" onclick="openEditTeacherModal('Михаил Белов', 'https://salutejazz.ru/calls/belov-york', 'https://vk.com/call/join/belov-reserve', '600', '700', true)">
+                        Изменить
+                      </button>
+<button data-york-action="secondary" class="px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-rose-400 hover:bg-rose-50 text-neutral-700 hover:text-rose-600 font-medium text-[13px] transition-all" onclick="previewDeleteUnavailable('Михаил Белов')">
+                        Удалить
+                      </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: TeachersTableCard -->
+<!-- BEGIN: EditTeacherSection -->
+
+<!-- END: EditTeacherSection -->
+</main>
+<!-- END: ScrollableWorkspace -->
+</div>
+<!-- END: ContentArea -->
+</div>
+<!-- END: MainContainerCanvas -->
+<!-- BEGIN: ToastNotification -->
+<!-- BEGIN: AddTeacherModal -->
+<div class="fixed inset-0 z-50 items-center justify-center p-4 bg-neutral-900/40 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-200 hidden" id="addTeacherModal" onclick="if(event.target === this) closeAddTeacherModal()">
+  <div class="glass-card bg-white/90 backdrop-blur-2xl border border-white/80 rounded-3xl p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-lg w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-all duration-200" id="addTeacherModalContainer">
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-4 pb-4 border-b border-neutral-100/90">
+      <div>
+        <h3 class="font-display font-bold text-xl text-brand-carbon tracking-tight">Добавить нового учителя</h3>
+        <p class="text-[13px] text-neutral-500 mt-1 leading-normal">Внесение преподавателя в штат, настройка ставок и ссылок на видеосвязь</p>
+      </div>
+      <button type="button" onclick="closeAddTeacherModal()" class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-neutral-400 hover:text-brand-carbon hover:bg-white transition-all shrink-0" title="Закрыть">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form class="mt-5 space-y-4" id="addTeacherForm" onsubmit="handleAddTeacherSubmit(event)">
+      <!-- ФИО -->
+      <div class="space-y-1.5">
+        <label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherName">ФИО преподавателя *</label>
+        <input required="" id="newTeacherName" type="text" placeholder="Например: Анна Смирнова" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-[13px] text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all">
+      </div>
+
+      <!-- Специализация -->
+      <div class="space-y-1.5">
+        <label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherSpecialty">Специализация / Направление</label>
+        <div class="relative">
+          <select id="newTeacherSpecialty" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-[13px] font-medium text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm appearance-none cursor-pointer pr-10 transition-all">
+            <option value="General English">General English</option>
+            <option value="Kids &amp; Teens">Kids &amp; Teens</option>
+            <option value="Talk Club / Speaking">Talk Club / Speaking</option>
+            <option value="Вводные &amp; Demo уроки">Вводные &amp; Demo уроки</option>
+          </select>
+          <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-500 text-[20px]">expand_more</span>
+        </div>
+      </div>
+
+      <!-- Контакты: Telegram & Телефон -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherTelegram">Telegram</label>
+          <input id="newTeacherTelegram" type="text" placeholder="@anna_eng" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-[13px] text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all">
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherPhone">Телефон</label>
+          <input id="newTeacherPhone" type="tel" placeholder="+7 (999) 000-00-00" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-[13px] text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all">
+        </div>
+      </div>
+
+      <!-- Основная ссылка на созвон -->
+      <div class="space-y-1.5">
+        <label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherCallLink">Основная ссылка на созвон (SaluteJazz) *</label>
+        <input required="" id="newTeacherCallLink" type="url" placeholder="https://salutejazz.ru/calls/..." class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-[13px] text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all">
+      </div>
+
+      <!-- Запасная ссылка -->
+      <div class="space-y-1.5">
+        <label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherBackupLink">Запасная ссылка (VK Звонки)</label>
+        <input id="newTeacherBackupLink" type="url" placeholder="https://vk.com/call/join/..." class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-[13px] text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all">
+        <p class="text-[12px] text-neutral-400 flex items-center gap-1 pt-0.5">
+          <span class="material-symbols-outlined text-[13px]">info</span>
+          Показывается ученикам при сбое основной связи
+        </p>
+      </div>
+
+      <!-- Ставки SOLO и CREW -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherRateSolo">Ставка SOLO, ₽/ч</label>
+          <div class="relative">
+            <input id="newTeacherRateSolo" type="number" value="600" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm transition-all pr-12">
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽ / ч</span>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherRateCrew">Ставка CREW, ₽/ч</label>
+          <div class="relative">
+            <input id="newTeacherRateCrew" type="number" value="500" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm transition-all pr-12">
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽ / ч</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Статус готовности к набору -->
+      <div class="flex items-center gap-3 pt-1">
+        <input checked="" id="newTeacherActive" type="checkbox" class="w-4 h-4 rounded text-brand-carbon focus:ring-0 border-neutral-300 cursor-pointer">
+        <label for="newTeacherActive" class="text-[13px] text-neutral-600 font-medium cursor-pointer select-none">
+          Открыт к новым ученикам (отображать в реестре распределения)
+        </label>
+      </div>
+
+      <!-- Modal Actions -->
+      <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-neutral-100/90">
+        <button data-york-action="secondary" type="button" onclick="closeAddTeacherModal()" class="px-4 py-2.5 rounded-full border border-neutral-300 hover:border-neutral-800 text-[13px] font-semibold text-neutral-700 hover:text-neutral-900 transition-all glass-pill">
+          Отмена
+        </button>
+        <button data-york-action="lime" type="submit" class="lime-badge text-brand-carbon font-bold text-[13px] px-5 py-2.5 rounded-full shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+          <span>Сохранить преподавателя</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div><div class="fixed inset-0 z-50 items-center justify-center p-4 bg-neutral-900/40 backdrop-blur-md transition-all duration-200 hidden" id="editTeacherModal" onclick="if(event.target === this) closeEditTeacherModal()" aria-hidden="true"><div class="glass-card bg-white/90 backdrop-blur-2xl border border-white/80 rounded-3xl p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-lg w-full max-h-[90vh] overflow-y-auto transform transition-all duration-200" id="editTeacherModalContainer"><div class="flex items-start justify-between gap-4 pb-4 border-b border-neutral-100/90"><div><h3 class="font-display font-bold text-xl text-brand-carbon tracking-tight">Редактировать учителя</h3><p class="text-[13px] text-neutral-500 mt-1 leading-normal">Управление ссылками на онлайн-комнаты, запасными каналами и ставками оплаты</p></div><button type="button" onclick="closeEditTeacherModal()" class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-neutral-400 hover:text-brand-carbon hover:bg-white transition-all shrink-0" title="Закрыть"><span class="material-symbols-outlined text-[18px]">close</span></button></div><form class="mt-5 space-y-4" id="modalEditTeacherForm" onsubmit="handleEditTeacherSubmit(event)"><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalTeacherName">Преподаватель</label><input required="" id="modalTeacherName" type="text" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-[13px] text-brand-carbon font-semibold focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" value="Дарья Павлова"></div><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalCallLink">Основная ссылка на созвон (SaluteJazz)</label><div class="relative flex items-center"><input required="" id="modalCallLink" type="url" placeholder="https://salutejazz.ru/calls/..." class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl pl-4 pr-11 py-2.5 text-[13px] font-medium text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" value="https://salutejazz.ru/calls/pavlova-room-48"><button type="button" onclick="copyToClipboard(document.getElementById('modalCallLink').value)" class="absolute right-3 text-neutral-400 hover:text-brand-carbon p-1" title="Копировать"><span class="material-symbols-outlined text-[18px]">content_copy</span></button></div></div><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalBackupLink">Запасная ссылка (VK Звонки)</label><div class="relative flex items-center"><input id="modalBackupLink" type="url" placeholder="https://vk.com/call/join/..." class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl pl-4 pr-11 py-2.5 text-[13px] font-medium text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" value="https://vk.com/call/join/daria-reserve-backup"><button type="button" onclick="copyToClipboard(document.getElementById('modalBackupLink').value)" class="absolute right-3 text-neutral-400 hover:text-brand-carbon p-1" title="Копировать"><span class="material-symbols-outlined text-[18px]">content_copy</span></button></div><p class="text-[12px] text-neutral-400 flex items-center gap-1 pt-0.5"><span class="material-symbols-outlined text-[13px]">info</span>Показывается преподавателю и ученикам при сбое связи</p></div><div class="grid grid-cols-2 gap-3"><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalRateSolo">Ставка SOLO, ₽/ч</label><div class="relative"><input id="modalRateSolo" type="number" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm transition-all pr-12" value="600"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽ / ч</span></div></div><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalRateCrew">Ставка CREW, ₽/ч</label><div class="relative"><input id="modalRateCrew" type="number" class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm transition-all pr-12" value="500"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽ / ч</span></div></div></div><div class="flex items-center gap-3 pt-1"><input checked="" id="modalTeacherActive" type="checkbox" class="w-4 h-4 rounded text-brand-carbon focus:ring-0 border-neutral-300 cursor-pointer"><label for="modalTeacherActive" class="text-[13px] text-neutral-600 font-medium cursor-pointer select-none">Применить ставки ко всем запланированным урокам</label></div><div class="flex items-center justify-end gap-2.5 pt-4 border-t border-neutral-100/90"><button data-york-action="secondary" type="button" onclick="closeEditTeacherModal()" class="px-4 py-2.5 rounded-full border border-neutral-300 hover:border-neutral-800 text-[13px] font-semibold text-neutral-700 hover:text-neutral-900 transition-all glass-pill whitespace-nowrap">Отмена</button><button data-york-action="lime" type="submit" class="lime-badge text-brand-carbon font-bold text-[13px] px-5 py-2.5 rounded-full shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 whitespace-nowrap"><span class="material-symbols-outlined text-[16px] font-bold">check</span><span>Сохранить изменения</span></button></div></form></div></div>
+<!-- END: AddTeacherModal --><div id="ratesRegulationModal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-neutral-900/40 backdrop-blur-md transition-all duration-200 hidden" onclick="if(event.target === this) closeRatesRegulationModal()" aria-hidden="true"><div class="glass-card bg-white/95 backdrop-blur-2xl border border-white/80 rounded-3xl p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-2xl w-full max-h-[90vh] overflow-y-auto transform transition-all duration-200"><div class="flex items-start justify-between gap-4 pb-4 border-b border-neutral-100/90"><div><div class="flex items-center gap-2 mb-1"><span class="w-7 h-7 rounded-xl bg-neutral-100 flex items-center justify-center text-brand-carbon"><span class="material-symbols-outlined text-[18px]">payments</span></span><h3 class="font-display font-extrabold text-xl text-brand-carbon tracking-tight">Ставки и регламент школы</h3></div><p class="text-[13px] text-neutral-500 leading-normal">Базовые тарифы оплаты занятий, правила расчёта и регламент проведения уроков</p></div><button type="button" onclick="closeRatesRegulationModal()" class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-neutral-400 hover:text-brand-carbon hover:bg-white transition-all shrink-0" title="Закрыть"><span class="material-symbols-outlined text-[18px]">close</span></button></div><div class="mt-5 space-y-6"><div class="space-y-3"><div class="flex items-center justify-between"><span class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Базовые ставки за академический час (60 мин)</span><span class="text-[12px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/80 whitespace-nowrap">Действует с 01.09.2024</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"><div class="p-4 rounded-2xl bg-neutral-50/50 border border-neutral-200/80 relative space-y-2"><div class="flex items-center justify-between"><span class="font-display font-bold text-[13px] text-brand-carbon">Тариф SOLO</span><span class="text-[12px] font-semibold text-neutral-400">1-на-1</span></div><p class="text-[12px] text-neutral-500 leading-normal">Индивидуальные уроки (General, Teens, Business)</p><div class="flex items-center gap-2 pt-1"><div class="relative flex-1"><input type="number" id="defaultRateSolo" value="600" class="w-full bg-white border border-neutral-200/90 rounded-xl px-3 py-2 text-[13px] font-bold text-brand-carbon focus:border-brand-carbon focus:ring-0 pr-10"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽/ч</span></div></div></div><div class="p-4 rounded-2xl bg-neutral-50/50 border border-neutral-200/80 relative space-y-2"><div class="flex items-center justify-between"><span class="font-display font-bold text-[13px] text-brand-carbon">Тариф CREW</span><span class="text-[12px] font-semibold text-neutral-400">Группы 3+</span></div><p class="text-[12px] text-neutral-500 leading-normal">Групповые занятия и встречи разговорных клубов Talk Club</p><div class="flex items-center gap-2 pt-1"><div class="relative flex-1"><input type="number" id="defaultRateCrew" value="500" class="w-full bg-white border border-neutral-200/90 rounded-xl px-3 py-2 text-[13px] font-bold text-brand-carbon focus:border-brand-carbon focus:ring-0 pr-10"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽/ч</span></div></div></div></div></div><div class="space-y-3"><span class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Повышающие коэффициенты и надбавки</span><div class="space-y-2 text-[13px]"><div class="p-3 rounded-2xl border border-neutral-200/70 bg-white/60 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><div><span class="font-semibold text-brand-carbon">Старший методист / Ментор направления</span><p class="text-[12px] text-neutral-400">Курирование программы, ввод в строй новых преподавателей</p></div></div><span class="px-2.5 py-1 rounded-xl bg-neutral-100 font-bold text-brand-carbon text-[12px] whitespace-nowrap">+100 ₽ / ч</span></div><div class="p-3 rounded-2xl border border-neutral-200/70 bg-white/60 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><div><span class="font-semibold text-brand-carbon">Demo &amp; Пробные вводные уроки</span><p class="text-[12px] text-neutral-400">При конверсии в абонемент выше 60% по итогам месяца</p></div></div><span class="px-2.5 py-1 rounded-xl bg-lime-100 text-neutral-900 font-bold text-[12px] whitespace-nowrap">+200 ₽ / студент</span></div></div></div><div class="space-y-3"><span class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Регламент проведения онлайн-уроков</span><div class="p-4 rounded-2xl bg-neutral-50/50 border border-neutral-200/80 space-y-2.5 text-[13px] text-neutral-700"><div class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[16px] text-neutral-500 shrink-0 mt-0.5">videocam</span><span><strong>Подключение к занятию:</strong> вход в SaluteJazz за 2-3 минуты до старта. При сбое сети — мгновенный переход в запасную комнату VK Звонков.</span></div><div class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[16px] text-neutral-500 shrink-0 mt-0.5">fact_check</span><span><strong>Отметка в журнале CRM:</strong> статус проведенного урока необходимо проставить в течение 30 минут для начисления в ведомость.</span></div><div class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[16px] text-neutral-500 shrink-0 mt-0.5">schedule</span><span><strong>Перенос или отмена:</strong> допустимы не позднее чем за 3 часа до урока по согласованию со студентом и куратором.</span></div></div></div><div class="p-3.5 rounded-2xl bg-amber-100/60 border border-amber-200 text-amber-800 text-[13px] flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] shrink-0">event_repeat</span><span><strong>Памятка по выплатам:</strong> расчётные периоды — 1-е и 16-е число каждого месяца на основании подтвержденных журналов занятий.</span></div></div><div class="flex items-center justify-end gap-2.5 pt-4 mt-6 border-t border-neutral-100/90"><button data-york-action="secondary" type="button" onclick="closeRatesRegulationModal()" class="px-4 py-2.5 rounded-full border border-neutral-300 hover:border-neutral-800 text-[13px] font-semibold text-neutral-700 hover:text-neutral-900 transition-all glass-pill whitespace-nowrap">Отмена / Закрыть</button><button data-york-action="lime" type="button" onclick="saveRatesRegulation()" class="lime-badge text-brand-carbon font-bold text-[13px] px-5 py-2.5 rounded-full shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 whitespace-nowrap"><span class="material-symbols-outlined text-[16px] font-bold">check</span><span>Сохранить регламент</span></button></div></div></div><div class="fixed bottom-6 right-8 bg-brand-carbon text-white text-[13px] font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none" id="toastNotification">
+<span class="material-symbols-outlined text-[18px] text-brand-lime">check_circle</span>
+<span id="toastMessage">Изменения сохранены!</span>
+</div>
+<!-- END: ToastNotification -->
+<!-- BEGIN: LogicScript -->
+<script data-purpose="teachers-page-interactivity">
+    // Mock Data Store for Teachers
+    const teachersData = {
+      "Дарья Павлова": {
+        name: "Дарья Павлова",
+        callLink: "https://salutejazz.ru/calls/dp-york",
+        backupLink: "https://vk.com/call/join/dp-york-reserve",
+        rateSolo: "600",
+        rateCrew: "500"
+      },
+      "Дарья Пархамович": {
+        name: "Дарья Пархамович",
+        callLink: "https://salutejazz.ru/calls/dparkh-york",
+        backupLink: "https://vk.com/call/join/dparkh-reserve",
+        rateSolo: "600",
+        rateCrew: "500"
+      },
+      "Софья Кравцова": {
+        name: "Софья Кравцова",
+        callLink: "https://salutejazz.ru/calls/sofia-york",
+        backupLink: "https://vk.com/call/join/sofia-reserve",
+        rateSolo: "600",
+        rateCrew: "500"
+      },
+      "Софья Демо": {
+        name: "Софья Демо",
+        callLink: "https://salutejazz.ru/calls/demo-york",
+        backupLink: "",
+        rateSolo: "600",
+        rateCrew: "500"
+      },
+      "Михаил Белов": {
+        name: "Михаил Белов",
+        callLink: "https://salutejazz.ru/calls/belov-york",
+        backupLink: "https://vk.com/call/join/belov-reserve",
+        rateSolo: "600",
+        rateCrew: "500"
+      }
+    };
+
+    function setPreviewModal(id, open) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.toggle('hidden', !open);
+      modal.classList.toggle('flex', open);
+      modal.setAttribute('aria-hidden', String(!open));
+      if (id === 'addTeacherModal') {
+        modal.classList.toggle('opacity-0', !open);
+        modal.classList.toggle('pointer-events-none', !open);
+        document.getElementById('addTeacherModalContainer')?.classList.toggle('scale-95', !open);
+      }
+    }
+
+    function openAddTeacherModal() { setPreviewModal('addTeacherModal', true); }
+    function closeAddTeacherModal() { setPreviewModal('addTeacherModal', false); }
+    function openRatesRegulationModal() { setPreviewModal('ratesRegulationModal', true); }
+    function closeRatesRegulationModal() { setPreviewModal('ratesRegulationModal', false); }
+    function openEditTeacherModal(name, callLink, backupLink, rateSolo, rateCrew, active) {
+      const fields = {
+        modalTeacherName: name,
+        modalCallLink: callLink,
+        modalBackupLink: backupLink,
+        modalRateSolo: rateSolo,
+        modalRateCrew: rateCrew
+      };
+      Object.entries(fields).forEach(([id, value]) => {
+        const input = document.getElementById(id);
+        if (input) input.value = value || '';
+      });
+      const activeInput = document.getElementById('modalTeacherActive');
+      if (activeInput) activeInput.checked = active !== false;
+      setPreviewModal('editTeacherModal', true);
+    }
+    function closeEditTeacherModal() { setPreviewModal('editTeacherModal', false); }
+    function previewSaveUnavailable(event, action) {
+      event?.preventDefault();
+      showToast(`${action} не сохранено: страница пока работает как демо-превью.`);
+    }
+    function handleAddTeacherSubmit(event) { previewSaveUnavailable(event, 'Добавление учителя'); }
+    function handleEditTeacherSubmit(event) { previewSaveUnavailable(event, 'Изменение учителя'); }
+    function saveRatesRegulation() { showToast('Ставки не сохранены: CRM не подключена к этому превью.'); }
+    function previewDeleteUnavailable(name) { showToast(`Удаление ${name} недоступно: CRM не подключена, запись не удалена.`); }
+
+    function populateForm(name, callLink, backupLink, rateSolo, rateCrew) {
+      document.getElementById('teacherSelect').value = name;
+      document.getElementById('teacherNameInput').value = name;
+      document.getElementById('callLinkInput').value = callLink;
+      document.getElementById('backupLinkInput').value = backupLink;
+      document.getElementById('rateSoloInput').value = rateSolo;
+      document.getElementById('rateCrewInput').value = rateCrew;
+
+      // Scroll smoothly to form
+      document.querySelector('[data-purpose="edit-teacher-form-container"]').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    function handleTeacherSelect(selectedName) {
+      const data = teachersData[selectedName];
+      if (data) {
+        populateForm(data.name, data.callLink, data.backupLink, data.rateSolo, data.rateCrew);
+      }
+    }
+
+    function copyToClipboard(text) {
+      if (!text) {
+        showToast('Ссылка еще не задана');
+        return;
+      }
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Ссылка скопирована в буфер')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      field.remove();
+      showToast(copied ? 'Ссылка скопирована в буфер' : 'Не удалось скопировать ссылку');
+    }
+
+    function testCall() {
+      const value = document.getElementById('callLinkInput').value.trim();
+      try {
+        const url = new URL(value);
+        if (['https:', 'http:'].includes(url.protocol)) {
+          window.open(url.href, '_blank', 'noopener,noreferrer');
+          return;
+        }
+      } catch {}
+      if (!value) {
+        showToast('Укажите ссылку на созвон');
+      } else {
+        showToast('Используйте корректную ссылку, начинающуюся с http:// или https://');
+      }
+    }
+
+    function showSavedToast() { showToast('Изменения не сохранены: CRM не подключена к этому превью.'); }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.innerText = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+  </script>
+<!-- END: LogicScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script><script src="assets/admin-redesign-session.js"></script><script src="assets/admin-teachers-data.js?v=20261226-roster"></script><script src="assets/admin-teachers-live.js?v=20261226-profile"></script>
+</body></html>

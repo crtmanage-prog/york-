@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png"><meta charset="utf-8"><title>YORK! CRM — Оплата и абонементы</title><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+
+    header button.lime-badge {
+      background: #1C1C1C !important;
+      background-image: none !important;
+      border-color: #1C1C1C !important;
+      color: #FFFFFF !important;
+    }
+    header button.lime-badge > span:first-child {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+    }
+  </style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{brand:{lime:"#d2e739",limeHover:"#c1d62c",limeSoft:"#f5fbc8",carbon:"#18181b",dark:"#121214",surface:"#f3f4f7",card:"#ffffff",border:"rgba(226,232,240,0.85)",subtle:"#8e8e93"},"surface":"#f9f9f9","surface-container-low":"#f3f3f4","on-surface-variant":"#464834","inverse-primary":"#bdd120","surface-container-high":"#e8e8e8","on-tertiary-fixed":"#1a1c17","on-primary-fixed-variant":"#434b00","on-secondary-fixed-variant":"#474746","tertiary-fixed":"#e2e3da","on-tertiary-container":"#5e615a","on-secondary-fixed":"#1b1b1b","background":"#f9f9f9","inverse-on-surface":"#f0f1f1","surface-container-highest":"#e2e2e2","tertiary":"#5d5f58","primary-fixed":"#d9ee40","surface-container-lowest":"#ffffff","on-secondary-container":"#636262","error-container":"#ffdad6","on-surface":"#1a1c1c","inverse-surface":"#2f3131","on-tertiary":"#ffffff","surface-container":"#eeeeee","secondary":"#5f5e5e","on-background":"#1a1c1c","tertiary-fixed-dim":"#c6c7bf","error":"#ba1a1a","primary-container":"#d2e739","secondary-fixed":"#e5e2e1","on-tertiary-fixed-variant":"#454841","on-primary":"#ffffff","on-secondary":"#ffffff","error-red":"#D14B3F","outline-variant":"#c7c8ae","tertiary-container":"#dbdcd3","olive-cream":"#F7F8EF","surface-variant":"#e2e2e2","neon-lime":"#D2E739","surface-dim":"#dadada","surface-bright":"#f9f9f9","success-green":"#3B7A1E","on-primary-fixed":"#1a1e00","on-error":"#ffffff","on-primary-container":"#5b6600","on-error-container":"#93000a","carbon-ink":"#1C1C1C","primary":"#596400","secondary-fixed-dim":"#c8c6c5","primary-fixed-dim":"#bdd120","secondary-container":"#e2dfde","outline":"#777962","surface-tint":"#596400"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"section-padding-lg":"76px","section-padding-sm":"52px","compact-width":"520px","max-width":"1120px","margin-desktop":"24px","unit":"4px","margin-mobile":"20px","gutter":"24px"},fontFamily:{sans:["Golos Text","system-ui","-apple-system","Segoe UI","Roboto","sans-serif"],display:["Unbounded","sans-serif"],"label-lg":["Unbounded"],"headline-lg":["Unbounded"],"display-xl-mobile":["Unbounded"],"label-sm":["Unbounded"],"body-lg":["Golos Text"],"body-md":["Golos Text"],"display-xl":["Unbounded"],"headline-md":["Unbounded"],"display-2xl":["Unbounded"]},fontSize:{"label-lg":["15px",{"lineHeight":"1.2","letterSpacing":"0.01em","fontWeight":"700"}],"headline-lg":["24px",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"700"}],"display-xl-mobile":["24px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"900"}],"label-sm":["12px",{"lineHeight":"1.2","letterSpacing":"0.12em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"display-xl":["24px",{"lineHeight":"1.15","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"1.3","letterSpacing":"0","fontWeight":"700"}],"display-2xl":["24px",{"lineHeight":"1.08","letterSpacing":"-0.03em","fontWeight":"900"}]}}}};</script><style id="york-heading-typography">
+h1, h2, h3, h4, h5, h6 { font-family: "Unbounded", sans-serif !important; font-weight: 700 !important; }
+</style>
+<style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+
+  pointer-events: none;}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+<style>
+#subscription-registry [data-york-action] { font-weight: 400 !important; }
+</style>
+<style>
+</style>
+</head><body class="bg-[#f3f4f7] font-sans text-on-surface antialiased min-h-screen p-2 md:p-4 flex flex-col justify-start">
+<!-- Full-height Glass Outer Shell -->
+<div class="w-full min-h-[calc(100vh-2rem)] rounded-3xl lg:rounded-[2.25rem] bg-[#f6f7fa]/90 backdrop-blur-2xl border border-white/80 shadow-[0_10px_35px_rgba(0,0,0,0.06)] flex overflow-hidden relative">
+<!-- Expandable Dock Sidebar -->
+<script src="admin-preview-sidebar.js"></script>
+<!-- Main Body Area -->
+<div class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scroll">
+<!-- Floating Refined Glass Header -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по абонементам, ученикам, оплатам..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">Кабинет администратора</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="w-full px-4 lg:px-8 pb-10 pt-3 max-w-[1360px] mx-auto space-y-6">
+<div class="finance-demo space-y-6">
+<div id="finance-environment" class="rounded-full bg-neutral-100 text-neutral-600 px-3 py-1 text-[12px] w-fit">Вход в CRM…</div>
+
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4"><div><div class="flex items-center gap-2 text-[13px] font-medium text-secondary mb-1.5 flex-wrap"><a href="admin-overview-redesign-preview.html">Главная</a><span>/</span><span>Финансы и продажи</span><span>/</span><span class="text-carbon-ink">Оплата и абонементы</span></div><div class="flex flex-wrap items-center gap-3"><h1 class="font-display font-bold text-[24px] sm:text-[24px] tracking-tight text-carbon-ink">Оплата и абонементы</h1><span class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-100"><i class="w-2 h-2 rounded-full bg-emerald-500"></i>—</span></div><p class="text-[13px] text-secondary mt-1.5">Одна строка на ученика. Прошлые покупки и оплаты — в истории пакетов.</p></div><div class="flex flex-wrap items-center gap-2.5 shrink-0"><button data-york-action="quick" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-neutral-200/80 text-carbon-ink text-[13px] font-medium shadow-sm" onclick="document.getElementById('tariffDialog').showModal()" type="button"><span class="material-symbols-outlined text-[18px]">tune</span>Ставки преподавателей</button><button data-york-action="quick-lime" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neon-lime text-carbon-ink text-[13px] font-bold shadow-sm" onclick="openPaymentDialog()" type="button"><span class="material-symbols-outlined text-[18px]">add</span>Добавить абонемент</button></div></div>
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Сводка по оплатам и абонементам">
+<article class="bg-white/90 rounded-3xl p-5 border border-white shadow-sm flex items-center justify-between"><div><div class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Активные абонементы</div><div class="font-display font-bold text-[24px] mt-1" data-summary="active">—</div><div class="text-[12px] text-emerald-700 font-semibold mt-1">—</div></div><span class="w-11 h-11 rounded-2xl bg-neutral-100 text-neutral-600 flex items-center justify-center"><span class="material-symbols-outlined">groups</span></span></article>
+<article class="bg-white/90 rounded-3xl p-5 border border-white shadow-sm flex items-center justify-between"><div><div class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Скоро закончатся</div><div class="font-display font-bold text-[24px] mt-1" data-summary="soon">—</div><div class="text-[12px] text-amber-700 font-semibold mt-1">Остаток — 1 занятие</div></div><span class="w-11 h-11 rounded-2xl bg-neutral-100 text-neutral-600 flex items-center justify-center"><span class="material-symbols-outlined">hourglass_top</span></span></article>
+<article class="bg-white/90 rounded-3xl p-5 border border-rose-100 shadow-sm flex items-center justify-between"><div><div class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Нужно продлить</div><div class="font-display font-bold text-[24px] mt-1" data-summary="renew">—</div><div class="text-[12px] text-rose-700 font-semibold mt-1">Нулевой остаток</div></div><span class="w-11 h-11 rounded-2xl bg-neutral-100 text-neutral-600 flex items-center justify-center"><span class="material-symbols-outlined">priority_high</span></span></article>
+<article class="bg-white/90 rounded-3xl p-5 border border-white shadow-sm flex items-center justify-between"><div><div class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Выручка за месяц</div><div class="font-display font-bold text-[24px] mt-1" data-summary="revenue">—</div><div class="text-[12px] text-neutral-500 font-normal mt-1">Оплачено в текущем месяце</div></div><span class="w-11 h-11 rounded-2xl bg-neutral-100 text-neutral-600 flex items-center justify-center"><span class="material-symbols-outlined">account_balance_wallet</span></span></article>
+</section>
+<section class="flex flex-col xl:flex-row xl:items-center justify-between gap-3" aria-label="Поиск и фильтры"><label class="relative w-full xl:max-w-md"><span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[19px] text-neutral-500">search</span><input id="subscriptionSearch" oninput="filterRows()" class="w-full bg-white rounded-full pl-11 pr-4 py-3 text-[16px] md:text-[13px] border border-neutral-200/80 shadow-sm focus:ring-2 focus:ring-neon-lime" placeholder="Поиск по имени ученика, тарифу или статусу" type="search"></label><div class="flex items-center gap-1 bg-white p-1 rounded-full border border-neutral-200/80 shadow-sm overflow-x-auto" id="filters"><button class="filter-pill rounded-full px-4 py-2 text-[13px] bg-carbon-ink text-white font-semibold whitespace-nowrap" data-filter="all" onclick="setFilter(this)">Все <span class="text-[12px]" data-filter-count="all">—</span></button><button class="filter-pill rounded-full px-4 py-2 text-[13px] text-secondary whitespace-nowrap" data-filter="active" onclick="setFilter(this)">Активные <span class="text-[12px]" data-filter-count="active">—</span></button><button class="filter-pill rounded-full px-4 py-2 text-[13px] text-secondary whitespace-nowrap" data-filter="renew" onclick="setFilter(this)">Продлить <span class="text-[12px] text-rose-600" data-filter-count="renew">—</span></button><button class="filter-pill rounded-full px-4 py-2 text-[13px] text-secondary whitespace-nowrap" data-filter="expired" onclick="setFilter(this)">Истекли <span class="text-[12px]" data-filter-count="expired">—</span></button></div></section>
+<section id="subscription-registry" class="rounded-3xl bg-white/90 border border-white shadow-[0_8px_32px_rgba(0,0,0,0.035)] overflow-hidden" aria-label="Реестр абонементов"><div class="px-5 md:px-6 py-4 border-b border-neutral-100 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2.5"><h2 class="font-display font-bold text-[20px]">Реестр абонементов</h2><span class="px-2.5 py-1 rounded-full bg-neutral-100 text-[12px] text-neutral-600 font-normal" data-summary="total">—</span></div><span class="text-[12px] text-secondary">Сортировка: по срочности продления</span></div><div class="overflow-x-auto"><table class="w-full min-w-[980px] text-left border-collapse"><thead class="bg-neutral-50/80 border-b border-neutral-100 text-[12px] uppercase tracking-wider text-neutral-500"><tr><th class="px-5 py-3.5">Ученик</th><th class="px-4 py-3.5">Остаток</th><th class="px-4 py-3.5">Последний абонемент</th><th class="px-4 py-3.5">Статус</th><th class="px-5 py-3.5 text-right">Действия</th></tr></thead><tbody class="divide-y divide-neutral-100 text-[13px]">
+</tbody></table></div></section>
+<details class="group rounded-3xl bg-white/90 border border-white shadow-sm overflow-hidden"><summary class="list-none cursor-pointer px-5 md:px-6 py-4 flex flex-wrap items-center justify-between gap-3"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-neutral-500">schedule</span><span class="font-display font-bold text-[16px]">Ожидают оплаты</span><span id="pending-count" class="rounded-full bg-neutral-100 text-neutral-600 text-[12px] px-2.5 py-1">0</span></span><span class="text-[12px] text-secondary">Показать список　⌄</span></summary><div id="pending-list" class="border-t border-neutral-100 divide-y divide-neutral-100"></div></details>
+<aside class="rounded-3xl bg-lime-50/80 border border-lime-200/70 px-5 py-4 flex items-start gap-3"><span class="w-8 h-8 rounded-full bg-neon-lime flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">info</span></span><p class="text-[13px] leading-relaxed"><strong>Продлить — значит добавить новый абонемент тому же ученику.</strong> Предыдущие покупки и связанные с ними уроки остаются в истории.</p></aside><div id="finance-storage-footnote" class="text-center text-[12px] text-neutral-400">—</div>
+<dialog id="paymentDialog" class="w-[min(680px,calc(100%-24px))] max-h-[90vh] overflow-y-auto rounded-3xl p-0 border border-neutral-200 shadow-2xl backdrop:bg-carbon-ink/30"><form class="p-5 md:p-7 space-y-4" onsubmit="event.preventDefault(); savePayment(this)"><div class="flex justify-between gap-4"><div><h2 class="font-display font-bold text-[20px]">Добавить абонемент</h2><p class="text-[13px] text-secondary mt-1">Новая покупка появится в истории ученика вместе с договором.</p></div><button class="w-9 h-9 rounded-full bg-neutral-100" onclick="this.closest('dialog').close()" type="button" aria-label="Закрыть">×</button></div><label class="block text-[13px] font-semibold">Ученик<select name="student" id="paymentStudent" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px] font-normal"><option value="">Выберите ученика</option></select></label><div class="grid sm:grid-cols-2 gap-3"><label class="text-[13px] font-semibold">Формат<select name="format" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px] font-normal"><option value="SOLO">SOLO</option><option value="CREW">CREW</option><option value="TALK_CLUB">Talk Club</option></select></label><label class="text-[13px] font-semibold">Пакет занятий<select name="pack" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px] font-normal"><option value="4">4 занятия</option><option value="8" selected>8 занятий</option><option value="12">12 занятий</option></select></label></div><div class="grid sm:grid-cols-2 gap-3"><label class="text-[13px] font-semibold">Сумма, ₽<input class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px] font-normal" name="amount" required min="0" step="1" placeholder="5 780" type="number"></label><label class="text-[13px] font-semibold">Статус оплаты<select name="paymentStatus" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px] font-normal"><option value="pending">Ожидает оплаты</option><option value="paid">Оплачен</option></select></label></div><section class="rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4 space-y-3"><div><h3 class="font-display font-bold text-[13px]">Договор</h3><p class="text-[12px] text-secondary mt-1">Новый номер подставляется автоматически. Файл можно прикрепить сейчас или позже.</p></div><div class="grid sm:grid-cols-2 gap-3"><label class="text-[13px] font-semibold">Номер договора<input name="contractNumber" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px] font-normal" required pattern="[0-9]{4}-[0-9]{3,}" placeholder="2026-001" title="Формат: год и порядковый номер, например 2026-041"></label><label class="text-[13px] font-semibold">Дата договора<input name="contractDate" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px] font-normal" required type="date"></label></div><label class="block text-[13px] font-semibold"><span class="mb-2 flex flex-wrap items-center justify-between gap-2"><span>Файл договора</span><span class="rounded-full bg-white border border-neutral-200 px-3 py-1 text-[12px] font-normal text-secondary">PDF, PNG, JPG или WEBP · до 10 МБ</span></span><input name="contractFile" class="block w-full rounded-xl text-[13px] font-normal" accept="application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp" type="file"></label><p id="contract-file-feedback" class="text-[12px] text-secondary">Файл сохранится в приватном хранилище CRM.</p></section><div class="flex justify-end gap-2 pt-2"><button data-york-action="secondary" class="px-4 py-2.5 rounded-full border text-[13px]" onclick="this.closest('dialog').close()" type="button">Отмена</button><button data-york-action="lime" class="px-5 py-2.5 rounded-full bg-carbon-ink text-white text-[13px] font-bold" type="submit">Сохранить абонемент</button></div></form></dialog>
+<dialog id="tariffDialog" class="w-[min(620px,calc(100%-24px))] max-h-[90vh] overflow-y-auto rounded-3xl p-0 border border-neutral-200 shadow-2xl backdrop:bg-carbon-ink/30"><form class="p-5 md:p-7 space-y-4" onsubmit="event.preventDefault(); saveFinancePricing(this)"><div class="flex justify-between gap-4"><div><h2 class="font-display font-bold text-[20px]">Ставки преподавателей</h2><p class="text-[13px] text-secondary mt-1">Резервные почасовые ставки для расчёта выплат, если у преподавателя не задан индивидуальный тариф.</p></div><button class="w-9 h-9 rounded-full bg-neutral-100" onclick="this.closest('dialog').close()" type="button" aria-label="Закрыть">×</button></div><div class="grid sm:grid-cols-2 gap-3"><label class="block text-[13px] font-semibold">SOLO, ₽/час<input name="rate_solo" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px]" type="number" min="0" step="1" value="600" required></label><label class="block text-[13px] font-semibold">CREW, ₽/час<input name="rate_crew" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px]" type="number" min="0" step="1" value="500" required></label></div><p class="text-[12px] text-secondary">Talk Club считается по ставке CREW. Индивидуальная ставка преподавателя имеет приоритет.</p><div class="flex justify-end gap-2"><button data-york-action="secondary" class="px-4 py-2.5 rounded-full border text-[13px]" onclick="this.closest('dialog').close()" type="button">Закрыть</button><button data-york-action="lime" class="px-5 py-2.5 rounded-full bg-carbon-ink text-white text-[13px] font-bold" type="submit">Сохранить ставки</button></div></form></dialog>
+<div id="financeToast" role="status" class="fixed bottom-6 right-6 bg-carbon-ink text-white px-4 py-3 rounded-2xl text-[13px] shadow-xl opacity-0 pointer-events-none transition-all z-[100]">—</div>
+<dialog id="contractViewerDialog" class="w-[min(1000px,calc(100%-24px))] max-h-[92vh] h-[88vh] rounded-3xl border border-neutral-200 p-0 shadow-2xl backdrop:bg-carbon-ink/50">
+  <div class="flex h-full min-h-0 flex-col bg-white p-4 md:p-6">
+    <header class="mb-4 flex items-start justify-between gap-4 border-b border-neutral-100 pb-4">
+      <div class="min-w-0"><h2 id="contractViewerTitle" class="font-display text-[20px] font-bold">Договор</h2><p id="contractViewerInfo" class="mt-1 truncate text-[13px] text-secondary"></p></div>
+      <div class="flex shrink-0 items-center gap-2"><button id="contractViewerDownload" type="button" data-york-action="secondary" class="rounded-full border border-neutral-200 px-4 py-2 text-[13px]">Скачать</button><button id="contractViewerClose" type="button" data-york-action="secondary" class="rounded-full border border-neutral-200 px-4 py-2 text-[13px]">Закрыть</button></div>
+    </header>
+    <iframe id="contractViewerFrame" title="Предпросмотр договора" class="min-h-0 w-full flex-1 rounded-2xl border border-neutral-200 bg-neutral-50" referrerpolicy="no-referrer"></iframe>
+  </div>
+</dialog>
+<script src="assets/admin-redesign-session.js"></script>
+<script src="assets/admin-finances-data.js?v=20261217-package-format"></script>
+<script src="assets/admin-pdf-preview.js?v=20261217-pdf-image-2"></script>
+<script>
+
+const financeStudents = [];
+const financeParams = new URLSearchParams(location.search);
+const financeEnvironment = financeParams.get('db') === 'test' ? 'test' : 'production';
+const financeLabel = financeEnvironment === 'test' ? 'Тестовая CRM' : 'Рабочая CRM';
+let financeRepository = null, financeSnapshot = null, financeLiveReady = false;
+const paymentRows = new Map();
+const money = amount => Number(amount).toLocaleString('ru-RU') + ' ₽';
+function schoolDateKey(date=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}
+function localToday(){return schoolDateKey()}
+function suggestContractNumber(date,purchases=readPurchases()){
+  const year=String(date||localToday()).slice(0,4),prefix=year+'-';
+  const max=purchases.filter(p=>String(p.contractNumber||'').startsWith(prefix)).map(p=>Number(String(p.contractNumber).slice(prefix.length))).filter(Number.isFinite).reduce((a,b)=>Math.max(a,b),0);
+  return prefix+String(max+1).padStart(3,'0');
+}
+function contractButton(purchase){const wrap=document.createElement('span');wrap.className='inline-flex flex-wrap items-center gap-2';const makeButton=(action,label)=>{const button=document.createElement('button');button.type='button';button.dataset.yorkAction='secondary';button.dataset.contractPaymentId=purchase.id;button.dataset.contractAction=action;button.className='rounded-full border border-neutral-200 px-3 py-1.5 text-[12px]';button.textContent=label;return button};if(purchase.contractFileName){wrap.append(makeButton('preview','Открыть договор'),makeButton('download','Скачать'),makeButton('attach','Заменить файл'),makeButton('remove','Удалить файл'))}else wrap.append(makeButton('attach','Прикрепить файл'));return wrap}
+async function removeContractFile(purchase){if(!window.confirm('Удалить файл договора? Номер и дата договора останутся в абонементе.'))return;try{await financeRepository.deletePaymentContract(purchase.id);await refreshFinance();showFinanceToast('Файл договора удалён. Номер и дата сохранены.')}catch(error){showFinanceToast('Не удалось удалить файл договора: '+(error?.message||error))}}
+let activeContractPurchase=null,activeContractObjectUrl=null;
+async function openContractFile(purchase,download=false){try{let url,mimeType=purchase.contractContentType||'';url=await financeRepository.getPaymentContractUrl(purchase.id,300,download);if(download){const link=document.createElement('a');link.href=url;link.rel='noopener';document.body.append(link);link.click();link.remove();showFinanceToast('Скачивание договора началось.');return}activeContractPurchase=purchase;document.getElementById('contractViewerTitle').textContent='Договор № '+(purchase.contractNumber||'без номера');document.getElementById('contractViewerInfo').textContent=purchase.contractFileName||'Файл договора';document.getElementById('contractViewerDialog').showModal();YORK_PDF_PREVIEW.open('contractViewerFrame',url,mimeType)}catch(error){showFinanceToast('Не удалось открыть договор: '+(error?.message||'Проверьте подключение к хранилищу.'))}}
+document.getElementById('contractViewerClose').addEventListener('click',()=>document.getElementById('contractViewerDialog').close());
+document.getElementById('contractViewerDialog').addEventListener('close',()=>{YORK_PDF_PREVIEW.close('contractViewerFrame');activeContractPurchase=null;if(activeContractObjectUrl){URL.revokeObjectURL(activeContractObjectUrl);activeContractObjectUrl=null}});
+document.getElementById('contractViewerDownload').addEventListener('click',()=>{if(activeContractPurchase)openContractFile(activeContractPurchase,true)});function chooseContractFile(purchaseId){
+  const input=document.createElement('input');input.type='file';input.accept='application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp';input.className='hidden';document.body.append(input);
+  input.onchange=async()=>{try{const file=input.files?.[0];if(!file)return;const extension=file.name.split('.').pop().toLowerCase(),allowedTypes={'pdf':'application/pdf','png':'image/png','jpg':'image/jpeg','jpeg':'image/jpeg','webp':'image/webp'};if(file.size>10*1024*1024){alert('Файл больше 10 МБ. Выберите файл меньшего размера.');return}if(!allowedTypes[extension]||(file.type&&file.type!==allowedTypes[extension])){alert('Прикрепите договор в формате PDF, PNG, JPG или WEBP.');return}try{await financeRepository.uploadPaymentContract(purchaseId,file);await refreshFinance();showFinanceToast('Договор сохранён в приватном хранилище CRM.')}catch(error){showFinanceToast('Не удалось прикрепить договор: '+(error?.message||error))}}finally{input.remove()}};
+  input.addEventListener('cancel',()=>input.remove(),{once:true});input.click();
+}function readPurchases(){
+  return financeLiveReady ? financeSnapshot.payments : [];
+}
+function showFinanceToast(message){const toast=document.getElementById('financeToast');if(!toast)return;toast.textContent=message;toast.classList.remove('opacity-0','pointer-events-none');toast.classList.add('opacity-100');clearTimeout(showFinanceToast.timer);showFinanceToast.timer=setTimeout(()=>{toast.classList.add('opacity-0','pointer-events-none');toast.classList.remove('opacity-100')},3200)}
+
+async function saveFinancePricing(form){if(!financeLiveReady){showFinanceToast('Дождитесь подключения к CRM.');return}const values=Object.fromEntries(new FormData(form));try{await financeRepository.savePricing({rate_solo:Number(values.rate_solo),rate_crew:Number(values.rate_crew)});await refreshFinance();form.closest('dialog').close();showFinanceToast(`Ставки SOLO ${Number(values.rate_solo).toLocaleString('ru-RU')} ₽/ч и CREW ${Number(values.rate_crew).toLocaleString('ru-RU')} ₽/ч сохранены в CRM.`)}catch(error){showFinanceToast('Не удалось сохранить ставки: '+(error?.message||error))}}
+function getStudentPurchases(studentId,purchases=readPurchases()){
+  return purchases.filter(p=>p.studentId===studentId).sort((a,b)=>String(a.createdAt||a.date).localeCompare(String(b.createdAt||b.date)));
+}
+function getStudentState(student,purchases=readPurchases()){
+  const history=getStudentPurchases(student.id,purchases);
+  const paid=history.filter(p=>p.paid);
+  const current=paid.filter(p=>p.status==='active' && Number(p.used||0)<p.count).at(-1)||paid.at(-1)||null;
+  const latest=history.at(-1)||null;
+  const used=current ? Number(current.used||0) : 0;
+  const remaining=current ? Math.max(0,current.count-used) : 0;
+  const expired=current?.status==='expired' && remaining===0;
+  const status=!history.length?'none':latest&&!latest.paid?'pending':expired?'expired':!current||remaining===0?'renew':remaining===1?'soon':'active';
+  const activeCurrent=Boolean(current&&!expired&&remaining>0);
+  return {history,current,latest,remaining,status,activeCurrent};
+}
+function badgeClass(status){
+  return {none:'bg-neutral-100 text-neutral-600',active:'bg-emerald-50 text-emerald-800',soon:'bg-amber-50 text-amber-800',renew:'bg-rose-50 text-rose-700',expired:'bg-neutral-100 text-neutral-600',pending:'bg-amber-50 text-amber-800'}[status];
+}
+function statusLabel(status){
+  return {none:'Без абонемента',active:'Активен',soon:'Скоро закончится',renew:'Нужно продлить',expired:'Истёк',pending:'Ожидает оплаты'}[status];
+}
+function renderStudentRow(student,purchases){
+  const state=getStudentState(student,purchases), row=document.createElement('tr');
+  row.className='subscription-row hover:bg-neutral-50/70';
+  row.dataset.studentId=student.id;
+  row.dataset.name=[student.name,student.format,student.level,student.teacher].join(' ').toLocaleLowerCase('ru');
+  row.dataset.status=state.status;
+  row.dataset.hasActive=String(state.activeCurrent);
+  const identity=row.insertCell();
+  identity.className='px-5 py-4';
+  identity.innerHTML='<div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full '+student.tone+' flex items-center justify-center font-normal">'+student.initials+'</span><div><div class="font-bold"><strong class="york-person-name"></strong></div><div class="text-[12px] text-secondary mt-0.5"></div></div></div>';
+  identity.querySelector('.york-person-name').textContent=student.name;
+  identity.querySelector('.text-secondary').textContent=(student.format==='CREW'?'Группа':'Индивидуально')+' • '+student.level+' • '+student.teacher;
+  const balance=row.insertCell();balance.className='px-4 py-4 font-normal';
+  balance.textContent=state.current?state.remaining+' из '+state.current.count+' осталось':'—';
+  const packages=state.history.filter(p=>p.status==='active');
+  if(packages.length) {
+    balance.replaceChildren();
+    for(const p of packages) {
+      const line=document.createElement('div');
+      line.textContent=(p.format==='TALK_CLUB'?'Talk Club':p.format)+' · '+Math.max(0,p.count-p.used)+' из '+p.count;
+      balance.append(line);
+    }
+  }
+  const last=row.insertCell();last.className='px-4 py-4';
+  const packageText=document.createElement('div');packageText.className='font-normal';packageText.textContent=state.latest?state.latest.count+' занятий • '+money(state.latest.amount):'Абонемента нет';
+  const dateText=document.createElement('div');dateText.className='text-[12px] text-secondary mt-0.5';dateText.textContent=state.latest?(state.latest.paid?'Оплата ':'Ожидает оплаты · ')+new Date(state.latest.date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):'Покупок пока нет';
+  last.append(packageText,dateText);
+  if(state.latest){const contract=document.createElement('div');contract.className='mt-2 flex flex-wrap items-center gap-2 text-[12px] text-secondary';const number=document.createElement('span');number.textContent='Договор № '+(state.latest.contractNumber||'не указан');contract.append(number,contractButton(state.latest));last.append(contract)}
+  const status=row.insertCell();status.className='px-4 py-4';
+  const badge=document.createElement('span');badge.className='rounded-full px-3 py-1.5 text-[12px] font-normal '+badgeClass(state.status);badge.textContent='● '+statusLabel(state.status);status.append(badge);
+  const actions=row.insertCell();actions.className='px-5 py-4';
+  const actionWrap=document.createElement('div');actionWrap.className='flex justify-end gap-2';
+   const renew=document.createElement('button');renew.type='button';renew.dataset.yorkAction='secondary';renew.className='px-4 py-2 rounded-full border border-neutral-200 text-[13px] font-normal';renew.textContent=state.status==='pending'?'Ожидает оплаты':state.status==='none'?'Добавить':'Продлить';renew.disabled=state.status==='pending';renew.title=state.status==='pending'?'Сначала отметьте текущий абонемент оплаченным или отмените его в списке ожидающих оплаты.':'';renew.onclick=()=>openPaymentDialog(student.id);
+  const historyToggle=document.createElement('button');historyToggle.type='button';historyToggle.dataset.yorkAction='secondary';historyToggle.className='history-toggle px-3.5 py-2 rounded-full border border-neutral-200 text-secondary text-[13px]';historyToggle.textContent='История ('+state.history.length+')';
+  historyToggle.onclick=()=>{const historyRow=row.nextElementSibling;const open=historyRow.classList.contains('hidden');historyRow.classList.toggle('hidden',!open);historyToggle.setAttribute('aria-expanded',String(open))};
+  actionWrap.append(renew,historyToggle);actions.append(actionWrap);
+  const historyRow=document.createElement('tr');historyRow.className='history-row hidden';historyRow.dataset.expanded='false';
+  const cell=historyRow.insertCell();cell.colSpan=5;cell.className='p-4 md:p-5 bg-neutral-50/70';
+  const box=document.createElement('div');box.className='bg-white rounded-2xl border border-neutral-100 p-4 md:p-5';
+  const title=document.createElement('h3');title.className='font-display font-bold text-[13px] border-b border-neutral-100 pb-3';title.textContent='История абонементов · '+student.name;box.append(title);
+  for(const purchase of [...state.history].reverse()){
+    const entry=document.createElement('div');entry.className='py-3 border-b border-neutral-100 text-[13px]';
+    entry.append(document.createTextNode(new Date(purchase.date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+' · '+purchase.format+' · '+purchase.count+' занятий · '+money(purchase.amount)+' · '+(purchase.paid?'Оплачен':'Ожидает оплаты')));
+    const contract=document.createElement('div');contract.className='mt-2 flex flex-wrap items-center gap-2 text-[12px] text-secondary';const contractInfo=document.createElement('span');contractInfo.textContent='Договор № '+(purchase.contractNumber||'не указан')+(purchase.contractDate?' · '+new Date(purchase.contractDate+'T12:00:00').toLocaleDateString('ru-RU'):'');contract.append(contractInfo,contractButton(purchase));entry.append(contract);
+    if(!purchase.paid){const paidButton=document.createElement('button');paidButton.type='button';paidButton.dataset.yorkAction='secondary';paidButton.className='ml-2';paidButton.textContent='Отметить оплаченным';paidButton.onclick=()=>updatePurchase(purchase.id,{paid:true});entry.append(paidButton)}
+    box.append(entry);
+  }
+  historyRow.firstElementChild.append(box);
+  paymentRows.set(student.id,row);
+  return [row,historyRow];
+}
+function renderRegistry(){
+  const purchases=readPurchases(),body=document.querySelector('#subscription-registry tbody');
+  paymentRows.clear();
+  body.replaceChildren(...financeStudents.flatMap(student=>renderStudentRow(student,purchases)));
+  renderPending(purchases);
+  updateSummary(purchases);
+  filterRows();
+}
+function renderPending(purchases){
+  const pending=purchases.filter(p=>!p.paid),list=document.getElementById('pending-list');
+  list.replaceChildren();
+  for(const purchase of pending){
+    const student=financeStudents.find(s=>s.id===purchase.studentId);if(!student)continue;
+    const row=document.createElement('div');row.className='px-5 py-3 flex flex-wrap justify-between gap-2 border-t border-neutral-100';
+    const description=document.createElement('span');description.textContent=student.name+' · '+purchase.format+' · '+purchase.count+' занятий';
+    const amount=document.createElement('span');amount.textContent=money(purchase.amount);
+    const button=document.createElement('button');button.type='button';button.dataset.yorkAction='secondary';button.textContent='Отметить оплаченным';button.onclick=()=>updatePurchase(purchase.id,{paid:true});
+    row.append(description,amount,button);list.append(row);
+  }
+  document.getElementById('pending-count').textContent=pending.length;
+  list.hidden=!pending.length;
+}
+async function updatePurchase(id,changes){
+  if(!financeLiveReady){showFinanceToast('Подключение к CRM ещё не завершено.');return}try{if(changes.paid===true)await financeRepository.confirmPayment(id);else await financeRepository.updatePayment(id,changes);await refreshFinance();showFinanceToast(changes.paid===true?'Оплата отмечена в CRM.':'Изменения сохранены в CRM.')}catch(error){showFinanceToast('Не удалось обновить абонемент: '+(error?.message||error))}
+}
+function openPaymentDialog(studentId=''){
+  if(!financeLiveReady){showFinanceToast('Сначала дождитесь загрузки CRM.');return}
+  const dialog=document.getElementById('paymentDialog'),form=dialog.querySelector('form');
+  form.reset();form.elements.student.value=studentId;form.elements.contractDate.value=localToday();form.elements.contractNumber.value=suggestContractNumber(form.elements.contractDate.value);form.elements.contractNumber.dataset.manual='false';fillPackage(form);
+  const fileFeedback=document.getElementById('contract-file-feedback');fileFeedback.textContent='Файл сохранится в приватном хранилище CRM.';fileFeedback.className='text-[12px] text-secondary';
+  dialog.querySelector('h2').textContent=studentId&&getStudentPurchases(studentId).length?'Продлить абонемент':'Добавить абонемент';dialog.showModal();
+}
+function fillPackage(form){
+  const student=financeStudents.find(item=>item.id===form.elements.student.value);if(!student)return;
+  if(financeLiveReady)form.elements.format.value=student.format;
+  const purchase=getStudentState(student).current;
+  if(!purchase)return;
+  if(!Array.from(form.elements.pack.options).some(option=>Number(option.value)===purchase.count))form.elements.pack.add(new Option(purchase.count+' занятий',String(purchase.count)));
+  form.elements.pack.value=String(purchase.count);form.elements.amount.value=purchase.amount;form.elements.format.value=purchase.format;
+}
+async function savePayment(form){
+  const fields=form.elements,student=financeStudents.find(item=>item.id===fields.student.value),count=Number(fields.pack.value),amount=Number(fields.amount.value);
+  if(!student||!Number.isInteger(count)||count<1||!Number.isInteger(amount)||amount<0){alert('Выберите ученика и пакет, укажите целую сумму в рублях.');return}
+  const purchases=readPurchases(),contractNumber=fields.contractNumber.value.trim(),contractDate=fields.contractDate.value,file=fields.contractFile.files?.[0];
+  if(purchases.some(p=>p.studentId===student.id&&!p.paid)){alert('У этого ученика уже есть абонемент, ожидающий оплаты. Сначала отметьте его оплаченным в истории или списке ожидающих оплат.');return}
+  if(!/^\d{4}-\d{3,}$/.test(contractNumber)){alert('Укажите номер договора в формате ГГГГ-ННН, например 2026-041.');return}
+  if(!contractDate){alert('Укажите дату договора.');return}
+  if(contractNumber.slice(0,4)!==contractDate.slice(0,4)){alert('Год в номере договора должен совпадать с годом даты договора.');return}
+  if(purchases.some(p=>p.contractNumber===contractNumber)){alert('Этот номер договора уже присвоен другому абонементу.');return}
+  if(file&&file.size>10*1024*1024){alert('Файл больше 10 МБ. Выберите файл меньшего размера.');return}
+  if(file&&!['application/pdf','image/png','image/jpeg','image/webp'].includes(file.type)){alert('Прикрепите договор в формате PDF, PNG, JPG или WEBP.');return}
+  if(!financeLiveReady){showFinanceToast('Подождите завершения подключения к CRM.');return}const submit=form.querySelector('[type="submit"]');if(submit)submit.disabled=true;try{const row=await financeRepository.createPayment({student_id:student.id,package_format:fields.format.value,lessons_included:count,lessons_used:0,amount,status:fields.paymentStatus.value==='paid'?'active':'pending',paid_at:fields.paymentStatus.value==='paid'?localToday():null,contract_number:contractNumber,contract_date:contractDate});if(file){try{await financeRepository.uploadPaymentContract(row.id,file)}catch(error){try{await financeRepository.rollbackNewPayment(row.id)}catch(rollbackError){throw new Error('Файл не прикреплён; абонемент создан, но откат не удался: '+(rollbackError.message||rollbackError))}throw error}}await refreshFinance();form.closest('dialog').close();showFinanceToast('Абонемент сохранён в CRM'+(file?' вместе с договором.':'.'))}catch(error){showFinanceToast('Не удалось сохранить абонемент: '+(error?.message||error))}finally{if(submit)submit.disabled=false}
+}
+function ruCount(value,forms){const n=Math.abs(Number(value))%100,last=n%10,index=n>10&&n<20?2:last>1&&last<5?1:last===1?0:2;return Number(value)+' '+forms[index]}
+function updateSummary(purchases=readPurchases()){
+  const states=financeStudents.map(student=>getStudentState(student,purchases));
+  const counts={all:financeStudents.length,active:states.filter(s=>s.activeCurrent).length,renew:states.filter(s=>s.status==='renew').length,expired:states.filter(s=>s.status==='expired').length};
+  for(const[key,value]of Object.entries(counts)){const target=document.querySelector('[data-filter-count="'+key+'"]');if(target)target.textContent=value}
+  const activePackages=purchases.filter(p=>p.status==='active'&&p.used<p.count);
+  const endingPackages=activePackages.filter(p=>p.count-p.used===1);
+  document.querySelector('[data-summary="active"]').textContent=ruCount(activePackages.length,['абонемент','абонемента','абонементов']);
+  document.querySelector('[data-summary="active"]').nextElementSibling.textContent='Всего учеников: '+counts.all;
+  document.querySelector('[data-summary="soon"]').textContent=ruCount(new Set(endingPackages.map(p=>p.studentId)).size,['ученик','ученика','учеников']);
+  document.querySelector('[data-summary="soon"]').nextElementSibling.textContent=endingPackages.length?ruCount(endingPackages.length,['абонемент с остатком 1 занятие','абонемента с остатком 1 занятие','абонементов с остатком 1 занятие']):'Нет абонементов с остатком 1 занятия';
+  document.querySelector('[data-summary="renew"]').textContent=ruCount(counts.renew,['ученик','ученика','учеников']);
+  document.querySelector('[data-summary="renew"]').nextElementSibling.textContent=counts.renew?'Свяжитесь с учениками для продления':'Продление не требуется';
+  document.querySelector('[data-summary="total"]').textContent=counts.all+' в CRM';
+  const heading=document.querySelector('main h1'),badge=heading?.parentElement?.querySelector('span');if(badge)badge.textContent=ruCount(counts.all,['ученик','ученика','учеников'])+' · '+financeLabel;
+  const monthly=purchases.filter(p=>p.paid&&p.date.slice(0,7)===schoolDateKey().slice(0,7)).reduce((sum,p)=>sum+p.amount,0);
+  document.querySelector('[data-summary="revenue"]').textContent=money(monthly);
+}
+function matchesFilter(filter,status,hasActive){return filter==='all'||filter===status||(filter==='active'&&(hasActive||['active','soon'].includes(status)))}
+function filterRows(){
+  const query=document.getElementById('subscriptionSearch').value.trim().toLocaleLowerCase('ru');
+  document.querySelectorAll('.subscription-row').forEach(row=>{
+    const match=matchesFilter(currentFilter,row.dataset.status,row.dataset.hasActive==='true')&&row.dataset.name.includes(query);
+    row.classList.toggle('hidden',!match);const history=row.nextElementSibling;if(history?.classList.contains('history-row'))history.classList.toggle('hidden',!match||history.dataset.expanded!=='true');
+  });
+}
+function toggleHistory(button){
+  const row=button?.closest('.subscription-row');
+  const history=row?.nextElementSibling;
+  if(!history?.classList.contains('history-row')){showFinanceToast('История абонементов недоступна для этой строки.');return}
+  const expanded=history.classList.toggle('hidden')===false;
+  history.dataset.expanded=String(expanded);
+  button.setAttribute('aria-expanded',String(expanded));
+  const icon=button.querySelector('.material-symbols-outlined');
+  if(icon)icon.textContent=expanded?'expand_less':'expand_more';
+}
+let currentFilter='all';
+function setFilter(button){currentFilter=button.dataset.filter;document.querySelectorAll('.filter-pill').forEach(item=>{item.classList.remove('bg-carbon-ink','text-white','font-semibold');item.classList.add('text-secondary')});button.classList.add('bg-carbon-ink','text-white','font-semibold');button.classList.remove('text-secondary');filterRows()}
+document.querySelector('#paymentStudent').addEventListener('change',event=>fillPackage(event.target.form));
+document.querySelector('#subscription-registry').addEventListener('click',async event=>{const contractButton=event.target.closest('button[data-contract-payment-id]');if(contractButton){const purchase=readPurchases().find(item=>item.id===contractButton.dataset.contractPaymentId);if(!purchase){showFinanceToast('Не найдена запись оплаты для этого договора. Обновите страницу и попробуйте снова.');return}const action=contractButton.dataset.contractAction;if(action==='attach')chooseContractFile(purchase.id);else if(action==='remove')await removeContractFile(purchase);else await openContractFile(purchase,action==='download');return}});
+const paymentForm=document.querySelector('#paymentDialog form');
+paymentForm.elements.contractNumber.addEventListener('input',event=>{event.target.dataset.manual='true'});
+paymentForm.elements.contractDate.addEventListener('change',event=>{if(paymentForm.elements.contractNumber.dataset.manual!=='true')paymentForm.elements.contractNumber.value=suggestContractNumber(event.target.value)});
+paymentForm.elements.contractFile.addEventListener('change',event=>{const file=event.target.files?.[0],feedback=document.getElementById('contract-file-feedback');if(!file){feedback.textContent='Файл сохранится в приватном хранилище CRM.';feedback.className='text-[12px] text-secondary';return}if(file.size>10*1024*1024||!['application/pdf','image/png','image/jpeg','image/webp'].includes(file.type)){feedback.textContent=file.size>10*1024*1024?'Файл больше 10 МБ — выберите файл поменьше.':'Поддерживаются только PDF, PNG, JPG и WEBP.';feedback.className='text-[12px] text-rose-700';event.target.value='';return}feedback.textContent='Выбран файл: '+file.name;feedback.className='text-[12px] text-secondary'});
+function applyFinanceSnapshot(snapshot){
+  const teachers=new Map((snapshot.teachers||[]).map(row=>[row.id,row.full_name||'Без имени']));
+  const students=(snapshot.students||[]).map(row=>{const rawFormat=String(row.format||'').toUpperCase(),format=rawFormat.includes('CREW')?'CREW':rawFormat.includes('SOLO')?'SOLO':row.group_id?'CREW':'SOLO';const name=row.full_name||'Без имени';return{id:row.id,name,initials:name.split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toLocaleUpperCase('ru'),tone:'bg-neutral-100 text-neutral-700',format,level:row.level||'Уровень не указан',teacher:teachers.get(row.teacher_id)||'Не назначен',count:0,used:0,amount:0,date:'',fromTrial:false}});
+  const studentById=new Map(students.map(row=>[row.id,row]));
+  const payments=(snapshot.payments||[]).filter(row=>studentById.has(row.student_id)).map(row=>{const student=studentById.get(row.student_id),count=Number(row.lessons_included||0),remaining=Math.max(0,Number(row.remaining_lessons??(count-Number(row.lessons_used||0))));return{id:row.id,studentId:row.student_id,count,used:Math.max(0,count-remaining),amount:Number(row.amount||0),format:row.package_format||student.format,paid:['active','expired'].includes(row.status),status:row.status,date:String(row.paid_at||row.created_at||localToday()).slice(0,10),contractNumber:row.contract_number||'',contractDate:row.contract_date||'',validUntil:row.valid_until||'',contractFileName:row.contract?.file_name||'',contractContentType:row.contract?.content_type||'',createdAt:String(row.created_at||row.paid_at||''),trialLeadId:null,trialTeacher:''}});
+  financeStudents.splice(0,financeStudents.length,...students);
+  financeSnapshot={...snapshot,students,payments};financeLiveReady=true;
+  const tariffForm=document.querySelector('#tariffDialog form');if(tariffForm&&snapshot.pricing){tariffForm.elements.rate_solo.value=snapshot.pricing.rate_solo??600;tariffForm.elements.rate_crew.value=snapshot.pricing.rate_crew??500}
+  const select=document.getElementById('paymentStudent');select.replaceChildren(new Option('Выберите ученика',''),...students.map(student=>new Option(student.name,student.id)));
+  const contractFeedback=document.getElementById('contract-file-feedback');if(contractFeedback)contractFeedback.textContent='Файл сохранится в приватном хранилище CRM.';
+}
+async function refreshFinance(){const snapshot=await financeRepository.loadSnapshot();applyFinanceSnapshot(snapshot);renderRegistry()}
+async function connectFinance(){
+  const note=document.getElementById('finance-storage-footnote');
+  const label=document.getElementById('finance-environment');
+  const buttons=document.querySelectorAll('main button[onclick], #paymentDialog [type="submit"], #tariffDialog [type="submit"]');
+  buttons.forEach(button=>button.disabled=true);
+  label.textContent=financeLabel;
+  note.textContent='Подключение к CRM…';
+  try{
+    const session=await window.YORK_ADMIN_SESSION.requireAdmin();
+    if(session.environment!==financeEnvironment)throw new Error('Среда входа не совпадает с выбранной базой.');
+    financeRepository=window.createYorkFinanceRepository(session.client);
+    await refreshFinance();
+    const student=financeStudents.find(item=>item.id===financeParams.get('student'));
+    if(student){
+      document.getElementById('subscriptionSearch').value=student.name;
+      renderRegistry();
+    }
+    note.textContent=financeLabel+' • изменения сохраняются в выбранной базе';
+    buttons.forEach(button=>button.disabled=false);
+  }catch(error){
+    financeLiveReady=false;
+    financeRepository=null;
+    financeStudents.length=0;
+    document.querySelector('#subscription-registry tbody').replaceChildren();
+    note.textContent=financeLabel+' • запись заблокирована';
+    showFinanceToast('Не удалось подключиться к CRM. '+(error?.message||error));
+  }
+}
+connectFinance();
+</script>
+</div>
+</main>
+</div>
+</div>
+
+
+</body></html>

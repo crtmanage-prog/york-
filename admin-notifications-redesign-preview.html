@@ -1,0 +1,425 @@
+<!DOCTYPE html><html class="h-full" lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>YORK! CRM — Все рассылки</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@300;400;500;600;700&amp;family=Unbounded:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "brand-lime": "#D2E739",
+            "brand-lime-light": "#EAF860",
+            "brand-carbon": "#17181A",
+            "brand-gray": "#787B86",
+            "neon-lime": "#D2E739",
+            "carbon-ink": "#17181A",
+            "olive-cream": "#F6F7EE",
+            "success-green": "#2E8B57",
+            "error-red": "#E0483E",
+          },
+          fontFamily: {
+            sans: ['Golos Text', 'sans-serif'],
+            display: ['Unbounded', 'sans-serif'],
+            headline: ['Unbounded', 'sans-serif'],
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.04)',
+            'glass-card': '0 12px 40px -8px rgba(0, 0, 0, 0.05)',
+            'glow-lime': '0 0 20px -3px rgba(210, 231, 57, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 123, 134, 0.2);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 123, 134, 0.4);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+      .york-neon-button {
+      background-color: #D2E739 !important;
+      color: #1C1C1C !important;
+      border: 1px solid #D2E739 !important;
+      border-radius: 9999px !important;
+      font-weight: 700 !important;
+      box-shadow: none !important;
+      transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .york-neon-button:hover {
+      background-color: #C1D62C !important;
+      border-color: #C1D62C !important;
+      transform: translateY(-1px);
+    }
+    .york-neon-button:focus-visible {
+      outline: 2px solid #1C1C1C;
+      outline-offset: 3px;
+    }
+    .york-neon-button .material-symbols-outlined { color: #1C1C1C !important; }
+  .lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+
+    header button.lime-badge {
+      background: #1C1C1C !important;
+      background-image: none !important;
+      border-color: #1C1C1C !important;
+      color: #FFFFFF !important;
+    }
+    header button.lime-badge > span:first-child {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+    }
+  </style>
+<style id="york-heading-typography">
+h1, h2, h3, h4, h5, h6 { font-family: "Unbounded", sans-serif !important; font-weight: 700 !important; }
+</style>
+<style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+
+  pointer-events: none;}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+</head>
+<body class="h-full bg-[#f3f4f7] text-neutral-900 font-sans p-2.5 lg:p-4 flex overflow-hidden antialiased select-none">
+<!-- Outer Rounded Canvas Card -->
+<div class="w-full h-full bg-[#f6f7fa] rounded-3xl lg:rounded-[2.25rem] border border-white/60 shadow-[0_10px_35px_rgba(0,0,0,0.06)] flex overflow-hidden relative">
+<!-- Expandable Dock Sidebar -->
+<script src="admin-preview-sidebar.js"></script>
+<!-- Content Wrapper with Floating Header and Scrollable Main Area -->
+<div class="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
+<!-- Top Floating Pill Header -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по рассылкам, ученикам..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">crm@york-school.ru</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto custom-scroll w-full max-w-[1360px] mx-auto px-4 lg:px-8 pt-3 pb-10">
+<div class="w-full flex flex-col gap-6">
+<!-- Breadcrumbs + page title -->
+<div class="flex flex-col gap-3">
+<nav aria-label="Хлебные крошки" class="flex items-center gap-2 text-[12px] text-neutral-400">
+<a class="hover:text-neutral-700" href="admin-overview-redesign-preview.html">Главная</a><span>/</span><span>Коммуникационный хаб</span><span>/</span><span class="font-semibold text-neutral-700">Все рассылки</span>
+</nav>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+<h1 class="font-display font-bold text-[24px] lg:text-[24px] text-neutral-900 tracking-tight">Все рассылки</h1>
+<span id="campaign-summary" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-600 text-[13px] font-semibold"><span class="w-2 h-2 rounded-full bg-neutral-400"></span>Подключение к CRM…</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<button data-york-action="quick-lime" class="york-neon-button inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-semibold shadow-sm" type="button" id="new-campaign" disabled><span class="material-symbols-outlined text-[17px]">add</span>Создать рассылку</button>
+</div>
+</div>
+<p id="notification-preview-status" class="hidden rounded-2xl bg-neutral-100 px-4 py-3 text-[13px] text-neutral-600" role="status" aria-live="polite"></p>
+</div>
+<!-- Campaign delivery overview -->
+<!-- Main 2-Column Interactive Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN: Notification Composer (7 Cols) -->
+<div class="lg:col-span-12 flex flex-col gap-6">
+<div class="rounded-3xl p-6 lg:p-7 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col gap-6" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%); backdrop-filter: blur(24px) saturate(180%);">
+<!-- Step 1: Аудитория сообщения -->
+<div class="flex flex-col gap-3.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full text-neutral-800 text-[13px] font-display font-black flex items-center justify-center shadow-2xs whitespace-nowrap" style="background: linear-gradient(135deg, rgb(241, 245, 249) 0%, rgb(226, 232, 240) 100%); color: rgb(30, 41, 59); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">1</span>
+<h2 class="font-display font-bold text-[13px] text-neutral-900 tracking-tight whitespace-nowrap">Аудитория сообщения</h2>
+</div>
+<span class="text-[12px] font-bold uppercase tracking-wider text-neutral-400 whitespace-nowrap">Шаг 1 из 3</span>
+</div>
+<div id="selected-notification-recipients" class="p-3 rounded-2xl bg-white/50 border border-white/80 flex flex-wrap items-center gap-2 shadow-2xs">
+</div>
+</div>
+<!-- Step 2: Каналы доставки -->
+<div class="flex flex-col gap-3.5 pt-2 border-t border-neutral-200/40">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full text-neutral-800 text-[13px] font-display font-black flex items-center justify-center shadow-2xs whitespace-nowrap" style="background: linear-gradient(135deg, rgb(241, 245, 249) 0%, rgb(226, 232, 240) 100%); color: rgb(30, 41, 59); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">2</span>
+<h2 class="font-display font-bold text-[13px] text-neutral-900 tracking-tight whitespace-nowrap">Каналы доставки</h2>
+</div>
+<span class="text-[12px] font-bold uppercase tracking-wider text-neutral-400 whitespace-nowrap">Шаг 2 из 3</span>
+</div>
+<div id="notification-live-channels" class="text-[13px]">Кабинет ученика · Telegram и email отключены</div>
+</div>
+<!-- Step 3: Шаблон и отправка -->
+<div class="flex flex-col gap-3.5 pt-2 border-t border-neutral-200/40">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full text-neutral-800 text-[13px] font-display font-black flex items-center justify-center shadow-2xs whitespace-nowrap" style="background: linear-gradient(135deg, rgb(241, 245, 249) 0%, rgb(226, 232, 240) 100%); color: rgb(30, 41, 59); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">3</span>
+<h2 class="font-display font-bold text-[13px] text-neutral-900 tracking-tight whitespace-nowrap">Шаблон и отправка</h2>
+</div>
+<span class="text-[12px] font-bold uppercase tracking-wider text-neutral-400 whitespace-nowrap">Шаг 3 из 3</span>
+</div>
+<!-- Quick scenario presets -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap text-brand-carbon shadow-2xs transition-all" style="background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 100%);" type="button">
+                      Перенос урока
+                    </button>
+<button class="px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap bg-white/70 hover:bg-white text-neutral-600 border border-neutral-200/50 transition-all shadow-2xs" type="button">
+                      Напоминание об уроке
+                    </button>
+<button class="px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap bg-white/70 hover:bg-white text-neutral-600 border border-neutral-200/50 transition-all shadow-2xs" type="button">
+                      Окончание абонемента
+                    </button>
+<button class="px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap bg-white/70 hover:bg-white text-neutral-600 border border-neutral-200/50 transition-all shadow-2xs" type="button">
+                      Новое ДЗ
+                    </button>
+<button class="px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap bg-white/70 hover:bg-white text-neutral-600 border border-neutral-200/50 transition-all shadow-2xs" type="button">
+                      Speaking Club
+                    </button>
+</div>
+<!-- Subject Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-[12px] font-bold uppercase tracking-wider text-neutral-500 whitespace-nowrap" for="msg-subject">Тема / Заголовок</label>
+<div class="relative">
+<input class="w-full px-4 py-2.5 rounded-2xl bg-white/80 border border-neutral-200/70 text-[13px] font-semibold text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-lime transition-all" id="msg-subject" type="text" maxlength="180" placeholder="Тема уведомления">
+<span class="material-symbols-outlined text-neutral-400 text-[18px] absolute right-3.5 top-2.5">edit</span>
+</div>
+</div>
+<!-- Body Field -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="text-[12px] font-bold uppercase tracking-wider text-neutral-500 whitespace-nowrap" for="msg-body">Текст оповещения</label>
+<span class="text-[12px] text-neutral-400 font-medium whitespace-nowrap">Обычный текст</span>
+</div>
+<textarea class="w-full p-3.5 rounded-2xl bg-white/80 border border-neutral-200/70 text-[13px] text-neutral-900 leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-lime transition-all resize-none" id="msg-body" maxlength="10000" rows="5" placeholder="Напишите текст сообщения"></textarea>
+</div>
+<!-- Variable Helper Chips -->
+<div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+<span class="text-[12px] font-semibold text-neutral-400 whitespace-nowrap">Перед публикацией замените теги в фигурных скобках на текст.</span>
+<button class="px-2 py-0.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200/70 text-neutral-700 text-[12px] font-sans whitespace-nowrap transition-all shadow-2xs" type="button">+{имя}</button>
+<button class="px-2 py-0.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200/70 text-neutral-700 text-[12px] font-sans whitespace-nowrap transition-all shadow-2xs" type="button">+{время_урока}</button>
+<button class="px-2 py-0.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200/70 text-neutral-700 text-[12px] font-sans whitespace-nowrap transition-all shadow-2xs" type="button">+{преподаватель}</button>
+<button class="px-2 py-0.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200/70 text-neutral-700 text-[12px] font-sans whitespace-nowrap transition-all shadow-2xs" type="button">+{ссылка_на_урок}</button>
+</div>
+<!-- Extra toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<span id="recipient-count" class="text-[12px] font-medium text-neutral-400 whitespace-nowrap">Выбрано: 0</span>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex flex-wrap gap-3"><button id="save-campaign" type="button" data-york-action="secondary" disabled>Сохранить черновик</button><button id="publish-campaign" type="button" data-york-action="ink" class="rounded-full bg-black text-white px-5 py-2" disabled>Опубликовать в кабинете</button></div>
+</div>
+</div>
+</div>
+<!-- BOTTOM SECTION: История и журнал оповещений -->
+<section class="rounded-3xl p-6 lg:p-7 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col gap-5" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%); backdrop-filter: blur(24px) saturate(180%);">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<span class="material-symbols-outlined text-neutral-800 text-[18px]">history</span>
+<h2 class="font-display font-bold text-base text-neutral-900 tracking-tight whitespace-nowrap">История и журнал оповещений</h2>
+</div>
+<p class="text-[13px] text-neutral-500">Последние 50 уведомлений. Публикация не означает прочтение.</p>
+</div>
+</div>
+<div id="notification-live-drafts" class="flex flex-col gap-2"></div>
+</section>
+</div>
+</main>
+</div>
+</div>
+
+
+<script>
+  function showNotificationPreviewStatus(message) {
+    const status = document.getElementById('notification-preview-status');
+    if (!status) return;
+    status.textContent = message;
+    status.classList.remove('hidden');
+  }
+  const notificationTemplates = {
+    'Перенос урока': ['Перенос занятия на {время_урока}', 'Привет, {имя}! Время занятия изменилось. Новое время: {время_урока} (МСК).'],
+    'Напоминание об уроке': ['Напоминание о занятии', 'Привет, {имя}! Напоминаем о занятии с {преподаватель} сегодня в {время_урока} (МСК).'],
+    'Окончание абонемента': ['Заканчиваются занятия по абонементу', 'Привет, {имя}! Проверь остаток занятий и свяжись с нами, чтобы продлить абонемент.'],
+    'Новое ДЗ': ['Новое домашнее задание', 'Привет, {имя}! Для тебя добавлено новое домашнее задание.'],
+    'Speaking Club': ['Приглашение в Speaking Club', 'Привет, {имя}! Приглашаем на ближайшую встречу Speaking Club.']
+  };
+  document.querySelectorAll('button').forEach(button => {
+    const title = button.textContent.trim();
+    if (notificationTemplates[title]) button.addEventListener('click', () => {
+      const [subject, body] = notificationTemplates[title];
+      document.getElementById('msg-subject').value = subject;
+      document.getElementById('msg-body').value = body;
+      showNotificationPreviewStatus(`Выбран шаблон «${title}». Заполните поля в фигурных скобках перед публикацией.`);
+    });
+    if (title.startsWith('+{')) button.addEventListener('click', () => {
+      const field = document.getElementById('msg-body');
+      const token = title.slice(1);
+      const start = field.selectionStart ?? field.value.length;
+      const end = field.selectionEnd ?? start;
+      field.setRangeText(token, start, end, 'end');
+      field.focus();
+    });
+  });
+</script>
+<script src="assets/admin-redesign-session.js?v=20261227-cabinet"></script>
+<script src="assets/admin-notifications-data.js?v=20261227-cabinet"></script>
+<script src="assets/admin-notifications-live.js?v=20261227-cabinet"></script>
+</body></html>

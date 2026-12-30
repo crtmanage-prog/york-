@@ -1,0 +1,361 @@
+<!DOCTYPE html><html class="h-full bg-[#f3f4f7] antialiased" lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>YORK! Admin Command Center — Сводка школы</title>
+<!-- Google Fonts: Unbounded & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#d2e739',
+              limeHover: '#c1d62c',
+              limeSoft: '#f5fbc8',
+              carbon: '#18181b',
+              dark: '#121214',
+              surface: '#f3f4f7',
+              card: '#ffffff',
+              border: 'rgba(226, 232, 240, 0.85)',
+              subtle: '#8e8e93'
+            }
+          },
+          fontFamily: {
+            sans: ['Golos Text', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Unbounded', 'sans-serif'],
+          },
+          boxShadow: {
+            'finexy': '0 4px 24px -2px rgba(18, 18, 20, 0.04), 0 2px 6px -1px rgba(18, 18, 20, 0.02)',
+            'pill': '0 2px 10px rgba(0, 0, 0, 0.06)',
+            'glow-lime': '0 4px 18px rgba(210, 231, 57, 0.35)',
+            'card-glass': '0 20px 45px -12px rgba(0, 0, 0, 0.06), inset 0 1px 2px rgba(255, 255, 255, 0.95)'
+          },
+          borderRadius: {
+            '2xl': '1.25rem',
+            '3xl': '1.75rem',
+            '4xl': '2.25rem'
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #cbd5e1;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 22;
+      vertical-align: middle;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 22;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    #daily-tasks-card { min-height: 0; }
+    #daily-tasks-card.tasks-compact #task-items-container { max-height: 12rem; flex: 0 1 auto; }
+      .york-neon-button {
+      background-color: #D2E739 !important;
+      color: #1C1C1C !important;
+      border: 1px solid #D2E739 !important;
+      border-radius: 9999px !important;
+      font-weight: 700 !important;
+      box-shadow: none !important;
+      transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .york-neon-button:hover {
+      background-color: #C1D62C !important;
+      border-color: #C1D62C !important;
+      transform: translateY(-1px);
+    }
+    .york-neon-button:focus-visible {
+      outline: 2px solid #1C1C1C;
+      outline-offset: 3px;
+    }
+    .york-neon-button .material-symbols-outlined { color: #1C1C1C !important; }
+  .lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+
+    header button.lime-badge {
+      background: #1C1C1C !important;
+      background-image: none !important;
+      border-color: #1C1C1C !important;
+      color: #FFFFFF !important;
+    }
+    header button.lime-badge > span:first-child {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+    }
+  </style>
+<style id="york-heading-typography">
+h1, h2, h3, h4, h5, h6 { font-family: "Unbounded", sans-serif !important; font-weight: 700 !important; }
+</style>
+<style id="overview-reference-layout">
+  body > div:first-of-type {
+    background: #f8f9fb !important;
+    border-color: #e2e5eb !important;
+    box-shadow: 0 12px 36px rgba(16, 24, 40, .08) !important;
+    backdrop-filter: none !important;
+  }
+  aside[data-purpose="expandable-dock-sidebar"] {
+    background: rgba(255, 255, 255, .76) !important;
+    border-color: #eaecf0 !important;
+    backdrop-filter: blur(18px) !important;
+  }
+  header[data-purpose="top-header"] {
+    background: rgba(255, 255, 255, .86) !important;
+    border-color: #eaecf0 !important;
+    backdrop-filter: blur(16px) !important;
+
+  pointer-events: none;}
+  main.flex-1.overflow-y-auto {
+    max-width: 1360px;
+  }
+  main.flex-1.overflow-y-auto > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 16px !important;
+  }
+  [data-purpose="level-1-traffic-lights"] .grid > div {
+    border: 1px solid #eaecf0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .04) !important;
+    backdrop-filter: none !important;
+  }
+  [data-purpose="level-1-traffic-lights"] .grid > div:nth-child(1) {
+    background: #fff2f0 !important;
+    border-color: #f2dcd8 !important;
+  }
+  [data-purpose="level-1-traffic-lights"] .grid > div:nth-child(2) {
+    background: #fff8e8 !important;
+    border-color: #f1e6c9 !important;
+  }
+  [data-purpose="level-1-traffic-lights"] .grid > div:nth-child(3) {
+    background: #f1f8ed !important;
+    border-color: #dcebd4 !important;
+  }
+  [data-purpose="level-1-traffic-lights"] .grid > div > .absolute {
+    display: none !important;
+  }
+  [data-purpose="level-2-key-kpis"] .grid > div,
+  #schedule-focus-card > div,
+  #daily-tasks-card,
+  #monthly-summary-stats,
+  #payroll-and-rates,
+  #expenses-drawer,
+  [data-purpose="level-4-deep-analytics"] > div:last-child > div {
+    background: #fff !important;
+    background-image: none !important;
+    border: 1px solid #eaecf0 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 1px 4px rgba(16, 24, 40, .045) !important;
+    backdrop-filter: none !important;
+  }
+  #monthly-summary-stats > .grid > div {
+    background: #f8f9fb !important;
+    border: 1px solid #eaecf0 !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  [data-purpose="level-4-deep-analytics"] > .grid > div {
+    border-radius: 20px !important;
+  }
+  main :focus-visible {
+    outline: 2px solid #1c1c1c;
+    outline-offset: 2px;
+  }
+  @media (max-width: 767px) {
+    main.flex-1.overflow-y-auto > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 12px !important;
+    }
+  }
+</style>
+<style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+<style>
+#teacher-rate-card { max-width: 640px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+#teacher-rate-form > .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+#teacher-rate-form > .grid > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; min-width: 0; row-gap: 6px; }
+#teacher-rate-form > .grid:first-of-type > div { grid-row: span 3; }
+#teacher-rate-form label { margin: 0; }
+#teacher-rate-form :is(select, input:not([type="hidden"])),
+#teacher-rate-form .flex:has(> input[type="number"]) { background: #fff; }
+#teacher-rate-form input[type=number] { min-width: 0; flex: 1; }
+#teacher-rate-form .flex > span { white-space: nowrap; }
+#teacher-rate-form select, #tr-comment-input, #teacher-rate-form .flex:has(> input[type=number]) { height: 40px; }
+@media (max-width: 520px) { #teacher-rate-form > .grid { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head>
+<body class="h-full bg-[#f3f4f7] text-neutral-900 font-sans p-2.5 lg:p-4 flex overflow-hidden antialiased select-none" style="background: rgb(243, 244, 247);">
+<!-- OUTER WRAPPER (Rounded Canvas Inspired by Finexy UI) -->
+<div class="w-full h-full bg-[#f6f7fa] rounded-3xl lg:rounded-[2.25rem] border border-white/60 shadow-[0_10px_35px_rgba(0,0,0,0.06)] flex overflow-hidden" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(246, 247, 250, 0.65) 100%); backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: rgba(0, 0, 0, 0.05) 0px 20px 50px -10px, rgba(255, 255, 255, 0.9) 0px 1px 2px inset;">
+<!-- 1. SLIM ICON DOCK SIDEBAR -->
+<script src="assets/lesson-pay.js"></script>
+<script src="admin-preview-sidebar.js"></script>
+<!-- 2. MAIN WORKSPACE / CONTENT DASHBOARD -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TOP HEADER BAR -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по учителям, ставкам, созвонам..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">crm@york-school.ru</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- DASHBOARD MAIN SCROLL CONTAINER -->
+<main class="flex-1 overflow-y-auto space-y-6 w-full max-w-[1360px] mx-auto px-4 lg:px-8 pt-3 pb-10">
+<p role="status">Загрузка обзора…</p></main>
+</div>
+</div>
+<script src="assets/admin-redesign-session.js?v=20261227-summary"></script><script src="assets/admin-reports-data.js?v=20261227-summary"></script><script src="assets/admin-overview-live.js?v=20261227-summary"></script></body></html>

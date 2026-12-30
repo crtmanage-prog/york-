@@ -1,0 +1,1162 @@
+<!DOCTYPE html><html lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>YORK! CRM — Все ученики</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts: Unbounded & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Icons (Outlined) -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "neon-lime": "#d2e739",
+            "carbon-ink": "#111315",
+            "surface": "#f9f9f9",
+            "surface-tint": "#596400",
+            "on-surface": "#1a1c1c",
+            "background": "#eef0f4",
+            "tertiary": "#5c5f61",
+            "outline": "#777962",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "primary-container": "#d2e739",
+            "on-primary-fixed": "#1a1e00",
+            "surface-container": "#eeeeee",
+            "surface-container-low": "#f3f3f4",
+            "surface-container-lowest": "#ffffff"
+          },
+          fontFamily: {
+            sans: ['Golos Text', 'sans-serif'],
+            'body-md': ['Golos Text', 'sans-serif'],
+            'headline-lg': ['Unbounded', 'sans-serif'],
+            display: ['Unbounded', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      font-family: 'Golos Text', sans-serif;
+      background-color: #eef0f4;
+      color: #1a1c1c;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .font-unbounded {
+      font-family: 'Unbounded', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 22;
+      line-height: 1;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-input {
+      background-color: #ffffff;
+      border: 1px solid #e2e5eb;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .custom-input:focus {
+      background-color: #ffffff;
+      border-color: #d2e739;
+      box-shadow: 0 0 0 3px rgba(210, 231, 57, 0.22);
+      outline: none;
+    }
+  </style>
+<style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+</head>
+<body class="min-h-screen p-2 md:p-4 bg-[#eef0f4] text-on-surface antialiased flex items-stretch justify-center selection:bg-neon-lime selection:text-carbon-ink font-body-md">
+<!-- BEGIN: Full-height Glass Outer Shell -->
+<div class="w-full min-h-[calc(100vh-2rem)] rounded-3xl lg:rounded-[2.25rem] bg-[#f6f7fa]/90 backdrop-blur-2xl border border-white/80 shadow-[0_10px_35px_rgba(0,0,0,0.06)] flex overflow-hidden relative">
+<!-- BEGIN: Foldable Slim Dock Sidebar -->
+<script src="admin-preview-sidebar.js"></script>
+<!-- END: Foldable Slim Dock Sidebar -->
+<!-- BEGIN: Main Dynamic Layout Area -->
+<div class="flex-1 flex flex-col min-w-0 h-full overflow-y-auto custom-scroll">
+<!-- BEGIN: Floating Glass Header -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по ученикам, преподавателям, CRM..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">crm@york-school.ru</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- END: Floating Glass Header -->
+<!-- BEGIN: Content Main Container -->
+<main class="w-full px-4 lg:px-8 pb-10 pt-3 max-w-[1360px] mx-auto space-y-6">
+<!-- Breadcrumbs & Main Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
+<div class="flex flex-col gap-1">
+<nav class="flex items-center gap-2 text-xs font-medium text-neutral-400">
+<a class="hover:text-carbon-ink transition-colors whitespace-nowrap" href="admin-overview-redesign-preview.html">Главная</a>
+<span>/</span>
+<span class="hover:text-carbon-ink transition-colors whitespace-nowrap" >Команда школы</span>
+<span>/</span>
+<span class="text-carbon-ink font-semibold whitespace-nowrap">Все ученики</span>
+</nav>
+<div class="flex items-center flex-wrap gap-3.5 mt-0.5">
+<h1 class="font-unbounded font-bold text-[24px] md:text-[24px] tracking-tight text-carbon-ink whitespace-nowrap">
+                Все ученики
+              </h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 text-[12px] font-semibold text-neutral-600 whitespace-nowrap">
+<span class="w-2 h-2 rounded-full bg-neutral-400"></span>
+<span id="students-data-status">Демо-макет · данные не подключены</span>
+</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center flex-wrap gap-2.5">
+<button id="students-export-button" data-york-action="quick" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-neutral-200/80 text-xs font-semibold text-carbon-ink shadow-xs hover:bg-neutral-50 transition-colors whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[17px] text-neutral-500">download</span>
+<span>Скачать CSV</span>
+</button>
+<a data-york-action="quick" href="admin-notifications-redesign-preview.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-neutral-200/80 text-xs font-semibold text-carbon-ink shadow-xs hover:bg-neutral-50 transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[17px] text-neutral-500">send</span>
+<span>Уведомления</span>
+</a>
+<button data-york-action="quick-lime" class="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full bg-neon-lime text-carbon-ink font-bold text-xs tracking-wide shadow-xs hover:opacity-95 transition-all whitespace-nowrap" type="button" onclick="document.getElementById('add-student-modal').classList.remove('hidden'); document.getElementById('add-student-modal').classList.add('flex');">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Добавить ученика</span>
+</button>
+</div>
+</div>
+<!-- 4 KPI Glass Cards (Aligned with Reference Style) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="p-5 rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400 block mb-1.5 whitespace-nowrap">Всего в школе</span>
+          <div id="students-kpi-total" class="font-unbounded text-[24px] font-bold text-carbon-ink whitespace-nowrap">— человек</div>
+</div>
+<div class="w-10 h-10 rounded-2xl bg-neutral-100 flex items-center justify-center text-carbon-ink flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1.5 text-xs text-neutral-500 whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px] text-carbon-ink">diversity_3</span>
+          <span id="students-kpi-format-summary">Загружаем состав базы…</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-5 rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400 block mb-1.5 whitespace-nowrap">Активные абонементы</span>
+          <div id="students-kpi-payments" class="font-unbounded text-[24px] font-bold text-carbon-ink whitespace-nowrap">— учеников</div>
+</div>
+<div class="w-10 h-10 rounded-2xl bg-neutral-100 flex items-center justify-center text-carbon-ink flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1.5 text-xs text-neutral-500 whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px] text-[#596400]">check_circle</span>
+          <span id="students-kpi-payment-summary">Сводка появится после загрузки данных</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-5 rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[12px] font-semibold uppercase tracking-wider text-rose-500 block mb-1.5 whitespace-nowrap">Требуют внимания</span>
+          <div id="students-kpi-attention" class="font-unbounded text-[24px] font-bold text-rose-600 whitespace-nowrap">— учеников</div>
+</div>
+<div class="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center text-rose-600 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">notification_important</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1.5 text-xs text-rose-600 font-medium whitespace-nowrap truncate">
+<span class="material-symbols-outlined text-[16px] flex-shrink-0">warning</span>
+          <span id="students-kpi-attention-summary" class="truncate">Загружаем остатки абонементов…</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-5 rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400 block mb-1.5 whitespace-nowrap">Средняя посещаемость</span>
+          <div id="students-kpi-attendance" class="font-unbounded text-[24px] font-bold text-carbon-ink whitespace-nowrap">—</div>
+</div>
+<div class="w-10 h-10 rounded-2xl bg-neutral-100 flex items-center justify-center text-carbon-ink flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1.5 text-xs text-neutral-600 font-medium whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px] text-carbon-ink">trending_up</span>
+          <span id="students-kpi-attendance-summary">В базе нет подтверждённых отметок посещаемости</span>
+</div>
+</div>
+</div>
+<!-- Search & Filters Glass Container -->
+<div class="p-5 rounded-3xl bg-white/80 backdrop-blur-2xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col gap-3.5">
+<!-- Top Row: Search Input + Selectors + Grid/Table -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+<!-- Search bar -->
+<div class="relative flex-1">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</span>
+<input class="w-full pl-9 pr-12 py-2 rounded-full bg-neutral-100/80 border-0 text-xs font-medium text-carbon-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-neon-lime/40 transition-all" placeholder="Поиск по ученикам, Telegram, преподавателям..." type="text">
+<div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none">
+<kbd class="px-1.5 py-0.5 text-[12px] font-semibold text-neutral-400 bg-white border border-neutral-200 rounded">⌘F</kbd>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex items-center flex-wrap gap-2.5">
+<div class="relative">
+          <select id="students-filter-teacher" class="appearance-none pl-4 pr-9 py-2 rounded-full bg-neutral-100/80 border-0 text-xs font-semibold text-carbon-ink focus:outline-none focus:bg-white cursor-pointer transition-colors">
+<option>Все преподаватели</option>
+<option>Софья Кравцова</option>
+<option>Дарья Павлова</option>
+<option>Михаил Белов</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+          <select id="students-filter-level" class="appearance-none pl-4 pr-9 py-2 rounded-full bg-neutral-100/80 border-0 text-xs font-semibold text-carbon-ink focus:outline-none focus:bg-white cursor-pointer transition-colors">
+<option>Уровень языка (Все)</option>
+<option>A1 Elementary</option>
+<option>A2 Pre-Intermediate</option>
+<option>B1 Intermediate</option>
+<option>B2 Upper-Intermediate</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- View Switcher -->
+<div class="flex items-center p-1 rounded-full bg-neutral-100/80">
+<button id="students-view-cards" class="px-3 py-1 rounded-full bg-white text-xs font-bold text-carbon-ink shadow-xs flex items-center gap-1.5 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span>Карточки</span>
+</button>
+<button id="students-view-table" class="px-3 py-1 rounded-full text-xs font-semibold text-neutral-500 hover:text-carbon-ink transition-colors flex items-center gap-1.5 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px]">table_rows</span>
+<span>Таблица</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Filter Category Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll">
+<button data-student-filter="all" class="px-3.5 py-1.5 rounded-full bg-carbon-ink text-white text-xs font-bold whitespace-nowrap shadow-xs" type="button">
+              Все (<span data-filter-count="all">—</span>)
+            </button>
+<button data-student-filter="SOLO" class="px-3.5 py-1.5 rounded-full bg-neutral-100/80 text-neutral-600 hover:text-carbon-ink hover:bg-neutral-200/70 text-xs font-medium whitespace-nowrap transition-colors" type="button">
+              Индивидуальные SOLO (<span data-filter-count="SOLO">—</span>)
+            </button>
+<button data-student-filter="CREW" class="px-3.5 py-1.5 rounded-full bg-neutral-100/80 text-neutral-600 hover:text-carbon-ink hover:bg-neutral-200/70 text-xs font-medium whitespace-nowrap transition-colors" type="button">
+              Группы CREW (<span data-filter-count="CREW">—</span>)
+            </button>
+<button data-student-filter="low_balance" class="px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100/80 text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+<span>Заканчивается абонемент (<span data-filter-count="low_balance">—</span>)</span>
+</button>
+<button data-student-filter="no_payment" class="px-3.5 py-1.5 rounded-full bg-neutral-100/80 text-neutral-600 hover:text-carbon-ink hover:bg-neutral-200/70 text-xs font-medium whitespace-nowrap transition-colors" type="button">
+              Без абонемента (<span data-filter-count="no_payment">—</span>)
+            </button>
+<button data-student-filter="new_month" class="px-3.5 py-1.5 rounded-full bg-neutral-100/80 text-neutral-600 hover:text-carbon-ink hover:bg-neutral-200/70 text-xs font-medium whitespace-nowrap transition-colors" type="button">
+              Новые за месяц (<span data-filter-count="new_month">—</span>)
+            </button>
+</div>
+</div>
+<!-- Students Registry Section (Master Card Style) -->
+<div class="rounded-3xl bg-white/80 backdrop-blur-2xl p-6 md:p-7 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] border border-white/80">
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-3">
+<h2 class="font-unbounded font-bold text-[16px] text-carbon-ink whitespace-nowrap">Реестр студентов</h2>
+<span id="student-registry-count" class="px-2.5 py-0.5 rounded-full bg-neutral-100 text-[12px] font-semibold text-neutral-500 whitespace-nowrap">20 в базе</span>
+</div>
+<label class="flex items-center gap-2 text-[13px] text-neutral-500 whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">sort</span><span>Сортировка</span><select id="students-sort" class="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[13px] text-neutral-700"><option value="balance">По остатку уроков</option><option value="name">По имени</option><option value="newest">Сначала новые</option></select></label>
+</div>
+<!-- Student Rows List -->
+<div data-record-list class="flex flex-col gap-3">
+<!-- Student 1: Муслима Аманбаева -->
+<div class="p-4 rounded-2xl bg-neutral-50/70 hover:bg-white hover:shadow-sm border border-neutral-100 transition-all duration-200 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-2xl bg-neutral-200/80 text-carbon-ink font-unbounded text-xs font-bold flex items-center justify-center flex-shrink-0">
+                  МА
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center flex-wrap gap-2">
+<span class="text-[13px] font-bold text-carbon-ink whitespace-nowrap"><strong class="york-person-name">Муслима Аманбаева</strong></span>
+<span class="px-2 py-0.5 rounded-full bg-neutral-200 text-[12px] font-semibold text-carbon-ink whitespace-nowrap">CREW</span>
+<span class="px-2 py-0.5 rounded-full bg-[#eaf7db] text-[12px] font-semibold text-[#3b6600] whitespace-nowrap">A1 Elementary</span>
+</div>
+<div class="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1 text-xs text-neutral-500">
+<span class="text-carbon-ink font-medium flex items-center gap-1 whitespace-nowrap" aria-label="Telegram-контакт">
+<span class="material-symbols-outlined text-[14px] text-neutral-400">alternate_email</span>
+<span>muslimaa_tg</span>
+</span>
+<span class="whitespace-nowrap">Преподаватель: Софья Кравцова</span>
+<span class="whitespace-nowrap">График: Сб 12:00</span>
+<span class="whitespace-nowrap">Посещаемость: 96%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between xl:justify-end gap-3 flex-shrink-0">
+<span id="student-list-balance-status" class="px-3 py-1 rounded-full bg-emerald-50 text-[12px] font-bold text-emerald-700 tracking-wide flex items-center gap-1 whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>ОСТАЛОСЬ 3 УРОКА</span>
+</span>
+<div class="flex items-center gap-2">
+<button data-york-action="secondary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-carbon-ink shadow-xs hover:bg-neutral-50 transition-colors whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px] text-neutral-500">videocam</span>
+<span>SaluteJazz</span>
+</button>
+<button data-york-action="secondary" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-carbon-ink text-white text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap" type="button" onclick="openStudentCardModal()">
+<span>Карточка</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student 2: Аделя (LIVE) -->
+<div class="p-4 rounded-2xl bg-neutral-50/70 hover:bg-white hover:shadow-sm border border-neutral-100 transition-all duration-200 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-2xl bg-neutral-200/80 text-carbon-ink font-unbounded text-xs font-bold flex items-center justify-center flex-shrink-0 relative">
+                  АД
+                  <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-neon-lime ring-2 ring-white flex items-center justify-center animate-pulse"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center flex-wrap gap-2">
+<span class="text-[13px] font-bold text-carbon-ink whitespace-nowrap"><strong class="york-person-name">Аделя</strong></span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-neon-lime/30 text-[12px] font-bold text-carbon-ink whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-carbon-ink animate-ping"></span>
+<span>LIVE (Идет урок)</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-neutral-200 text-[12px] font-semibold text-carbon-ink whitespace-nowrap">SOLO</span>
+<span class="px-2 py-0.5 rounded-full bg-[#eaf7db] text-[12px] font-semibold text-[#3b6600] whitespace-nowrap">A1 Elementary</span>
+</div>
+<div class="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1 text-xs text-neutral-500">
+<span class="text-carbon-ink font-medium flex items-center gap-1 whitespace-nowrap" aria-label="Telegram-контакт">
+<span class="material-symbols-outlined text-[14px] text-neutral-400">alternate_email</span>
+<span>adelya_eng</span>
+</span>
+<span class="whitespace-nowrap">Преподаватель: Дарья Павлова</span>
+<span class="font-semibold text-carbon-ink whitespace-nowrap">Сегодня 16:00 (В процессе)</span>
+<span class="whitespace-nowrap">Посещаемость: 100%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between xl:justify-end gap-3 flex-shrink-0">
+<span class="px-3 py-1 rounded-full bg-neutral-100 text-[12px] font-bold text-neutral-600 tracking-wide whitespace-nowrap">
+                  ОСТАЛОСЬ 6 УРОКОВ
+                </span>
+<div class="flex items-center gap-2">
+<button data-york-action="ink" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neon-lime text-carbon-ink text-xs font-bold shadow-xs hover:opacity-95 transition-all whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px]">sensors</span>
+<span>Войти в SaluteJazz</span>
+</button>
+<button data-york-action="secondary" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-carbon-ink text-white text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap" type="button">
+<span>Карточка</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student 3: Тагир Терегулов -->
+<div class="p-4 rounded-2xl bg-neutral-50/70 hover:bg-white hover:shadow-sm border border-neutral-100 transition-all duration-200 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-2xl bg-neutral-200/80 text-carbon-ink font-unbounded text-xs font-bold flex items-center justify-center flex-shrink-0">
+                  ТТ
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center flex-wrap gap-2">
+<span class="text-[13px] font-bold text-carbon-ink whitespace-nowrap"><strong class="york-person-name">Тагир Терегулов</strong></span>
+<span class="px-2 py-0.5 rounded-full bg-neutral-200 text-[12px] font-semibold text-carbon-ink whitespace-nowrap">SOLO</span>
+<span class="px-2 py-0.5 rounded-full bg-[#eaf7db] text-[12px] font-semibold text-[#3b6600] whitespace-nowrap">A2 Pre-Inter</span>
+</div>
+<div class="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1 text-xs text-neutral-500">
+<span class="text-carbon-ink font-medium flex items-center gap-1 whitespace-nowrap" aria-label="Telegram-контакт">
+<span class="material-symbols-outlined text-[14px] text-neutral-400">alternate_email</span>
+<span>tagir_ter</span>
+</span>
+<span class="whitespace-nowrap">Преподаватель: Софья Кравцова</span>
+<span class="whitespace-nowrap">График: Сб 10:00</span>
+<span class="whitespace-nowrap">Посещаемость: 94%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between xl:justify-end gap-3 flex-shrink-0">
+<span class="px-3 py-1 rounded-full bg-neutral-100 text-[12px] font-bold text-neutral-600 tracking-wide whitespace-nowrap">
+                  ОСТАЛОСЬ 4 УРОКА
+                </span>
+<div class="flex items-center gap-2">
+<button data-york-action="secondary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-carbon-ink shadow-xs hover:bg-neutral-50 transition-colors whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px] text-neutral-500">content_copy</span>
+<span>Ссылка Jazz</span>
+</button>
+<button data-york-action="secondary" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-carbon-ink text-white text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap" type="button">
+<span>Карточка</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student 4: Дарья Логинова (0 уроков) -->
+<div class="p-4 rounded-2xl bg-neutral-50/70 hover:bg-white hover:shadow-sm border border-neutral-100 transition-all duration-200 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 font-unbounded text-xs font-bold flex items-center justify-center flex-shrink-0">
+                  ДЛ
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center flex-wrap gap-2">
+<span class="text-[13px] font-bold text-carbon-ink whitespace-nowrap"><strong class="york-person-name">Дарья Логинова</strong></span>
+<span class="px-2 py-0.5 rounded-full bg-neutral-200 text-[12px] font-semibold text-carbon-ink whitespace-nowrap">SOLO</span>
+<span class="px-2 py-0.5 rounded-full bg-[#eaf7db] text-[12px] font-semibold text-[#3b6600] whitespace-nowrap">B1 Intermediate</span>
+</div>
+<div class="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1 text-xs text-neutral-500">
+<span class="text-carbon-ink font-medium flex items-center gap-1 whitespace-nowrap" aria-label="Telegram-контакт">
+<span class="material-symbols-outlined text-[14px] text-neutral-400">alternate_email</span>
+<span>daria_log</span>
+</span>
+<span class="whitespace-nowrap">Преподаватель: Михаил Белов</span>
+<span class="whitespace-nowrap">График: Пн 17:00</span>
+<span class="whitespace-nowrap">Посещаемость: 92%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between xl:justify-end gap-3 flex-shrink-0">
+<span class="px-3 py-1 rounded-full bg-rose-50 text-[12px] font-bold text-rose-600 tracking-wide whitespace-nowrap">
+                  0 УРОКОВ • ТРЕБУЕТСЯ ПРОДЛЕНИЕ
+                </span>
+<div class="flex items-center gap-2">
+<button data-york-action="lime" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-100 text-xs font-bold text-rose-700 hover:bg-rose-200 transition-colors whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px]">credit_card</span>
+<span>Продлить</span>
+</button>
+<button data-york-action="secondary" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-carbon-ink text-white text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap" type="button">
+<span>Карточка</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student 5: Talk Club (CREW 5) -->
+<div class="p-4 rounded-2xl bg-neutral-50/70 hover:bg-white hover:shadow-sm border border-neutral-100 transition-all duration-200 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-2xl bg-neon-lime text-carbon-ink font-unbounded text-xs font-bold flex items-center justify-center flex-shrink-0">
+                  С5
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center flex-wrap gap-2">
+<span class="text-[13px] font-bold text-carbon-ink whitespace-nowrap">Talk Club (CREW 5)</span>
+<span class="px-2 py-0.5 rounded-full bg-carbon-ink text-[12px] font-semibold text-white whitespace-nowrap">CREW</span>
+<span class="px-2 py-0.5 rounded-full bg-[#eaf7db] text-[12px] font-semibold text-[#3b6600] whitespace-nowrap">B2 Upper</span>
+</div>
+<div class="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1 text-xs text-neutral-500">
+<span class="text-carbon-ink font-medium flex items-center gap-1 whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px] text-neutral-400">groups</span>
+<span>@york_crew5 (5 чел)</span>
+</span>
+<span class="whitespace-nowrap">Преподаватель: Михаил Белов</span>
+<span class="whitespace-nowrap">График: Чт 19:00</span>
+<span class="text-neutral-400 whitespace-nowrap">Тема: Tech Debates &amp; Ethics</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between xl:justify-end gap-3 flex-shrink-0">
+<span class="px-3 py-1 rounded-full bg-neutral-100 text-[12px] font-bold text-neutral-600 tracking-wide whitespace-nowrap">
+                  12 УРОКОВ В ГРУППЕ
+                </span>
+<div class="flex items-center gap-2">
+<button data-york-action="secondary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-carbon-ink shadow-xs hover:bg-neutral-50 transition-colors whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px] text-neutral-500">link</span>
+<span>Ссылка группы</span>
+</button>
+<button data-york-action="secondary" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-carbon-ink text-white text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap" type="button">
+<span>Карточка</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student 6: Яна Бикметова -->
+<div class="p-4 rounded-2xl bg-neutral-50/70 hover:bg-white hover:shadow-sm border border-neutral-100 transition-all duration-200 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-2xl bg-neutral-200/80 text-carbon-ink font-unbounded text-xs font-bold flex items-center justify-center flex-shrink-0">
+                  ЯБ
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center flex-wrap gap-2">
+<span class="text-[13px] font-bold text-carbon-ink whitespace-nowrap"><strong class="york-person-name">Яна Бикметова</strong></span>
+<span class="px-2 py-0.5 rounded-full bg-neutral-200 text-[12px] font-semibold text-carbon-ink whitespace-nowrap">SOLO</span>
+<span class="px-2 py-0.5 rounded-full bg-[#eaf7db] text-[12px] font-semibold text-[#3b6600] whitespace-nowrap">A2 Pre-Inter</span>
+</div>
+<div class="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1 text-xs text-neutral-500">
+<span class="text-carbon-ink font-medium flex items-center gap-1 whitespace-nowrap" aria-label="Telegram-контакт">
+<span class="material-symbols-outlined text-[14px] text-neutral-400">alternate_email</span>
+<span>yana_bik</span>
+</span>
+<span class="whitespace-nowrap">Преподаватель: Дарья Павлова</span>
+<span class="whitespace-nowrap">График: Пн 18:00</span>
+<span class="whitespace-nowrap">Посещаемость: 100%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between xl:justify-end gap-3 flex-shrink-0">
+<span class="px-3 py-1 rounded-full bg-neutral-100 text-[12px] font-bold text-neutral-600 tracking-wide whitespace-nowrap">
+                  ОСТАЛОСЬ 2 УРОКА
+                </span>
+<div class="flex items-center gap-2">
+<button data-york-action="secondary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-carbon-ink shadow-xs hover:bg-neutral-50 transition-colors whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[16px] text-neutral-500">videocam</span>
+<span>Zoom</span>
+</button>
+<button data-york-action="secondary" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-carbon-ink text-white text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap" type="button">
+<span>Карточка</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination Footer -->
+<div class="mt-6 pt-4 border-t border-neutral-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+<div id="students-pagination-summary" class="whitespace-nowrap">Показано <span class="font-bold text-carbon-ink">0 из 0</span> студентов</div>
+<div id="students-pagination-controls" class="flex items-center gap-1.5">
+<button data-page-action="previous" aria-label="Предыдущая страница" class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-500 hover:text-carbon-ink flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<div data-page-numbers class="flex items-center gap-1.5"></div>
+<button data-page-action="next" aria-label="Следующая страница" class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-500 hover:text-carbon-ink flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Fast Actions: 2 Split Glass Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Card 1: Fast Add Student -->
+<div class="p-6 md:p-7 rounded-3xl bg-white/80 backdrop-blur-2xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<h3 class="font-unbounded font-bold text-base md:text-[16px] text-carbon-ink whitespace-nowrap">Быстрое добавление ученика</h3>
+<span class="w-7 h-7 rounded-full bg-neon-lime text-carbon-ink text-xs font-bold flex items-center justify-center font-unbounded">1</span>
+</div>
+<p class="text-xs text-neutral-400 mb-5 whitespace-nowrap">Внесите нового студента в базу и назначьте формат обучения</p>
+<form class="space-y-4" data-preview-action="Добавление ученика">
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                    ФИО студента *
+                  </label>
+<input class="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-neon-lime transition-all" placeholder="Например: Роман Воронин" type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                      Telegram / Телефон *
+                    </label>
+<input class="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-neon-lime transition-all" placeholder="@username или +7..." type="text">
+</div>
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                      Уровень языка *
+                    </label>
+<div class="relative">
+<select class="appearance-none w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white cursor-pointer">
+<option>A1 Elementary</option>
+<option>A2 Pre-Intermediate</option>
+<option>B1 Intermediate</option>
+<option>B2 Upper-Intermediate</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                      Преподаватель
+                    </label>
+<div class="relative">
+<select class="appearance-none w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white cursor-pointer">
+<option>Дарья Павлова (Lead Teacher)</option>
+<option>Софья Кравцова (Senior)</option>
+<option>Михаил Белов (Native Coach)</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                      Тариф обучения
+                    </label>
+<div class="relative">
+<select class="appearance-none w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white cursor-pointer">
+<option>SOLO (Индивидуально)</option>
+<option>CREW (Мини-группа)</option>
+<option>Intensive</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<button data-york-action="lime" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-carbon-ink text-white font-semibold text-xs shadow-sm hover:opacity-90 transition-all whitespace-nowrap" type="submit">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Добавить в базу</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Card 2: Quick Schedule Lesson -->
+<div class="p-6 md:p-7 rounded-3xl bg-white/80 backdrop-blur-2xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<h3 class="font-unbounded font-bold text-base md:text-[16px] text-carbon-ink whitespace-nowrap">Назначить индивидуальный урок</h3>
+<span class="w-7 h-7 rounded-full bg-neon-lime text-carbon-ink text-xs font-bold flex items-center justify-center font-unbounded">2</span>
+</div>
+<p class="text-xs text-neutral-400 mb-5 whitespace-nowrap">Создает слот в календаре студента и отправляет напоминание в Telegram</p>
+<form class="space-y-4" data-preview-action="Создание урока">
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                    Студент *
+                  </label>
+<div class="relative">
+<select class="appearance-none w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white cursor-pointer">
+<option>Муслима Аманбаева (A1 Elementary • 1 урок)</option>
+<option>Тагир Терегулов (A2 Pre-Inter • 4 урока)</option>
+<option>Дарья Логинова (B1 Intermediate • 0 уроков)</option>
+<option>Яна Бикметова (A2 Pre-Inter • 2 урока)</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                      Дата и время (МСК) *
+                    </label>
+<input class="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white transition-all" type="text" value="28.11.2024, 18:00">
+</div>
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                      Длительность, мин
+                    </label>
+<input class="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white transition-all" type="text" value="60">
+</div>
+</div>
+<div>
+<label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5 whitespace-nowrap">
+                    Ссылка на созвон (SaluteJazz / Zoom)
+                  </label>
+<input class="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink placeholder-neutral-400 focus:outline-none focus:bg-white transition-all" placeholder="https://jazz.sber.ru/room/york-solo-..." type="text">
+</div>
+<div class="flex items-center gap-2 text-xs text-neutral-500 pt-1 whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px] text-carbon-ink">schedule</span>
+                    <span>После подключения CRM уведомление и напоминание будут отправлены через Telegram-бот</span>
+</div>
+<div class="pt-2">
+<button data-york-action="ink" class="w-full py-2.5 rounded-full bg-carbon-ink text-white font-semibold text-xs shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-2 whitespace-nowrap" type="submit">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+<span>Создать урок в расписании</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</main>
+<!-- END: Content Main Container -->
+</div>
+<!-- END: Main Dynamic Layout Area -->
+</div>
+<!-- END: Full-height Glass Outer Shell -->
+
+
+<div id="add-student-modal" class="fixed inset-0 z-50 items-center justify-center p-3 sm:p-4 bg-neutral-900/40 backdrop-blur-md transition-all duration-200 hidden">
+  <div class="bg-white/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-white/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-xl w-full max-h-[92vh] flex flex-col justify-between overflow-hidden relative">
+    <!-- Modal Header -->
+    <div class="flex items-start justify-between pb-4 border-b border-neutral-200/60 flex-shrink-0">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 rounded-full bg-neon-lime/40 text-carbon-ink font-bold text-[12px] tracking-wide uppercase">CRM Реестр</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-neon-lime"></span>
+        </div>
+        <h2 class="font-unbounded font-bold text-[16px] md:text-xl text-carbon-ink tracking-tight">Добавить нового ученика</h2>
+        <p class="text-xs text-neutral-500 mt-1">Внесение студента в базу CRM, назначение формата обучения, уровня языка и привязка к преподавателю</p>
+      </div>
+      <button onclick="document.getElementById('add-student-modal').classList.add('hidden'); document.getElementById('add-student-modal').classList.remove('flex');" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200/80 text-neutral-600 hover:text-carbon-ink flex items-center justify-center transition-colors flex-shrink-0 ml-3" type="button" title="Закрыть">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Modal Form Body -->
+    <form id="add-student-form" class="flex-1 overflow-y-auto custom-scroll py-4 space-y-4 pr-1" data-preview-action="Добавление ученика">
+      <!-- 1. ФИО -->
+      <div>
+        <label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5">
+          ФИО студента <span class="text-rose-500">*</span>
+        </label>
+            <input name="full_name" class="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-neon-lime transition-all" placeholder="Например: Роман Воронин" type="text" required="">
+      </div>
+
+      <!-- 2. Telegram & Телефон -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5">
+            Telegram никнейм <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[16px] text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">alternate_email</span>
+            <input name="contact_telegram" class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-neon-lime transition-all" placeholder="username" type="text">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5">
+            Телефон <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[16px] text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">phone</span>
+            <input name="contact_phone" class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-neon-lime transition-all" placeholder="+7 (999) 000-00-00" type="tel">
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Уровень языка & Формат обучения -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5">
+            Уровень языка <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <select name="level" class="appearance-none w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white cursor-pointer">
+              <option value="A0">A0 Beginner (С нуля)</option>
+              <option value="A1" selected="">A1 Elementary (Базовый)</option>
+              <option value="A2">A2 Pre-Intermediate</option>
+              <option value="B1">B1 Intermediate</option>
+              <option value="B2">B2 Upper-Intermediate</option>
+              <option value="C1">C1 Advanced (Продвинутый)</option>
+            </select>
+            <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5">
+            Формат обучения <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <select name="format" class="appearance-none w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white cursor-pointer">
+              <option value="SOLO" selected="">SOLO Индивидуально • 60 мин</option>
+              <option value="CREW">CREW Мини-группа • 90 мин</option>
+            </select>
+            <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Преподаватель -->
+      <div>
+        <label class="block text-[12px] font-bold uppercase tracking-wider text-carbon-ink mb-1.5">
+          Назначенный преподаватель
+        </label>
+        <div class="relative">
+          <select name="teacher_id" id="new-student-teacher" class="appearance-none w-full px-4 py-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-carbon-ink focus:outline-none focus:bg-white cursor-pointer">
+            <option value="">Не назначать сейчас</option>
+          </select>
+          <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+        </div>
+      </div>
+
+      <div id="add-student-result" role="status" class="hidden rounded-2xl border border-neutral-200 bg-neutral-50 p-3 text-[13px] text-neutral-700"></div>
+      <p class="text-[12px] text-neutral-500">Профиль создаётся в CRM. Абонемент и урок назначаются отдельно в соответствующих разделах; доступы покажутся после создания, автоматическая отправка не выполняется.</p>
+    </form>
+
+    <!-- Modal Footer Actions -->
+    <div class="pt-4 border-t border-neutral-200/60 flex items-center justify-end gap-3 flex-shrink-0">
+      <button data-york-action="secondary" onclick="document.getElementById('add-student-modal').classList.add('hidden'); document.getElementById('add-student-modal').classList.remove('flex');" type="button" class="px-5 py-2.5 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-neutral-600 hover:text-carbon-ink hover:bg-neutral-50 transition-colors">
+        Отмена
+      </button>
+      <button data-york-action="lime" type="submit" form="add-student-form" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neon-lime text-carbon-ink font-bold text-xs uppercase tracking-wider shadow-sm hover:opacity-95 transition-all">
+        <span class="material-symbols-outlined text-[17px]">check</span>
+        <span>Создать профиль ученика</span>
+      </button>
+    </div>
+  </div>
+</div><div id="studentCardModal" class="hidden fixed inset-0 z-50 items-center justify-center p-3 sm:p-5 bg-neutral-900/40 backdrop-blur-md transition-all duration-200 overflow-y-auto" onclick="if(event.target === this) closeStudentCardModal();"><div class="bg-white/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 border border-white/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-5xl w-full max-h-[92vh] flex flex-col justify-between overflow-hidden relative my-auto"><!-- Modal Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-5 border-b border-neutral-100 gap-4 flex-shrink-0">
+  <div class="flex flex-col gap-1.5">
+    <div class="flex items-center gap-2 text-xs text-neutral-400 font-medium">
+      <button data-york-action="secondary" onclick="closeStudentCardModal()" class="hover:text-carbon-ink transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">arrow_back</span>
+        <span>К списку учеников</span>
+      </button>
+      <span class="text-neutral-300">/</span>
+      <span class="text-neutral-600"><strong id="student-card-breadcrumb-name">Муслима Аманбаева</strong></span>
+    </div>
+    <div class="flex items-center flex-wrap gap-3">
+      <h2 id="student-card-title" class="font-unbounded font-bold text-xl md:text-[24px] text-carbon-ink tracking-tight">Муслима Аманбаева</h2>
+      <span id="student-card-status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-[12px] font-semibold text-emerald-700 tracking-wide border border-emerald-100">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        <span>Абонемент активен</span>
+      </span>
+    </div>
+  </div>
+  <div class="flex items-center flex-wrap gap-2">
+    <a id="student-tg-link" data-york-action="secondary" aria-disabled="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-100 text-xs font-medium text-carbon-ink transition-colors opacity-60 pointer-events-none">
+      <span class="material-symbols-outlined text-[15px] text-neutral-500">send</span>
+      <span>Написать в TG</span>
+    </a>
+    <button data-york-action="secondary" onclick="showStudentPreviewNotice('Редактирование профиля')" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200/80 text-xs font-medium text-carbon-ink transition-colors">
+      <span class="material-symbols-outlined text-[15px] text-neutral-500">edit</span>
+      <span>Редактировать</span>
+    </button>
+    <button data-york-action="secondary" onclick="document.getElementById('student-contract-action').click()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200/80 text-xs font-medium text-carbon-ink transition-colors">
+      <span class="material-symbols-outlined text-[15px] text-neutral-500">attach_file</span>
+      <span>Документ</span>
+    </button>
+    <button onclick="closeStudentCardModal()" class="w-8 h-8 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-carbon-ink flex items-center justify-center transition-colors ml-1" type="button" title="Закрыть">
+      <span class="material-symbols-outlined text-[18px]">close</span>
+    </button>
+  </div>
+</div>
+
+<!-- Main Content Scroll Area -->
+<div class="flex-1 overflow-y-auto custom-scroll py-5 pr-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <!-- Left Column -->
+  <div class="lg:col-span-5 space-y-4">
+    <!-- Profile Overview Card -->
+    <div class="p-5 rounded-2xl bg-neutral-50/70 border border-neutral-100 flex flex-col gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-neutral-200/60 text-carbon-ink font-unbounded text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-xs">
+          МА
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-[13px] font-bold text-carbon-ink truncate"><strong id="student-card-profile-name">—</strong></span>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span id="student-card-format" class="px-2 py-0.5 rounded-full bg-white border border-neutral-200 text-neutral-700 font-medium text-[12px]">—</span>
+            <span id="student-card-level" class="px-2 py-0.5 rounded-full bg-[#eaf7db] text-[12px] font-medium text-[#3b6600]">—</span>
+          </div>
+          <span id="student-card-since" class="text-[12px] text-neutral-400 mt-1">—</span>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 pt-3 border-t border-neutral-200/50 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-neutral-400">Telegram</span>
+          <a class="font-medium text-carbon-ink hover:underline flex items-center gap-1" id="student-contact-tg" rel="noopener noreferrer" target="_blank">
+            <span class="material-symbols-outlined text-[13px] text-neutral-400">alternate_email</span>
+            <span>—</span>
+          </a>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-neutral-400">Телефон</span>
+          <span class="font-medium text-carbon-ink">+7 (999) 345-21-90</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-neutral-400">Email</span>
+          <span class="font-medium text-carbon-ink">m.amanbaeva@gmail.com</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-neutral-400">Часовой пояс</span>
+          <span class="font-medium text-neutral-600">МСК +0 (UTC+3)</span>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-white border border-neutral-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div id="student-teacher-initials" class="w-7 h-7 rounded-lg bg-neutral-100 flex items-center justify-center font-bold text-[12px] text-carbon-ink">—</div>
+          <div>
+          <span class="block text-xs font-semibold text-carbon-ink"><strong id="student-card-teacher-name">—</strong></span>
+            <span id="student-card-group" class="block text-[12px] text-neutral-400">—</span>
+          </div>
+        </div>
+        <div class="text-right">
+
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Balance & Lessons Card -->
+    <div class="p-5 rounded-2xl bg-neutral-50/70 border border-neutral-100 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400">Баланс занятий</span>
+        <span id="student-package-status" class="px-2 py-0.5 rounded-full bg-emerald-50 text-[12px] font-semibold text-emerald-700">Осталось 3 урока</span>
+      </div>
+      <div class="flex items-baseline justify-between">
+        <span class="font-unbounded font-bold text-[24px] text-carbon-ink"><span id="student-package-balance">—</span> <span id="student-package-count" class="text-xs font-normal text-neutral-400 font-sans"></span></span>
+         <span id="student-attendance-value" class="text-xs font-medium text-neutral-500">Посещаемость не рассчитана</span>
+      </div>
+      <div class="flex items-center gap-1 py-1" id="student-package-track" aria-label="Остаток занятий"></div>
+      <div class="rounded-xl bg-white border border-neutral-100 px-3.5 py-3 space-y-2">
+        <div class="flex items-center justify-between gap-2"><span class="text-[12px] text-neutral-400">Текущий абонемент</span><span class="text-right"><span id="student-package-title" class="block text-[12px] font-medium text-carbon-ink">—</span><span id="student-package-price" class="block text-[12px] text-neutral-500">—</span></span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[13px] font-semibold text-carbon-ink">Договор: <span id="student-contract-number">не привязан</span></span><span id="student-contract-date" class="text-[12px] text-neutral-500">Нет данных</span></div>
+        <div class="flex items-center justify-between gap-2"><span id="student-contract-file-state" class="text-[12px] text-neutral-500">Документы не загружены</span><a id="student-contract-action" data-york-action="secondary" aria-disabled="true" class="rounded-full border border-neutral-200 px-3 py-1.5 text-[12px] text-carbon-ink">Загрузка не подключена</a></div>
+      </div>
+      <button data-york-action="lime" onclick="showStudentPreviewNotice('Выставление счёта на продление')" type="button" class="w-full py-2.5 rounded-xl bg-neon-lime text-carbon-ink font-bold text-xs hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5 shadow-xs">
+        <span class="material-symbols-outlined text-[16px]">credit_card</span>
+        <span>Выставить счёт на продление</span>
+      </button>
+    </div>
+
+    <!-- Educational Goals Card -->
+    <div class="p-4 rounded-2xl bg-white border border-neutral-100 space-y-1.5">
+      <span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400 block">Цель обучения &amp; Заметки</span>
+      <p id="student-goal-note" class="text-xs text-neutral-600 leading-relaxed font-normal">Цель обучения или заметка ещё не добавлена.</p>
+    </div>
+  </div>
+
+  <!-- Right Column -->
+  <div class="lg:col-span-7 space-y-5">
+    <!-- Tabs Switcher -->
+    <div class="flex items-center p-1 rounded-full bg-neutral-100/80 w-fit">
+      <button data-student-tab="info" type="button" class="px-3.5 py-1.5 rounded-full bg-white text-carbon-ink text-xs font-semibold shadow-xs transition-all">
+        Информация и данные
+      </button>
+      <button data-student-tab="documents" type="button" class="px-3.5 py-1.5 rounded-full text-neutral-500 hover:text-carbon-ink text-xs font-medium transition-colors">
+        Документы (4)
+      </button>
+      <button data-student-tab="lessons" type="button" class="px-3.5 py-1.5 rounded-full text-neutral-500 hover:text-carbon-ink text-xs font-medium transition-colors">
+        История занятий
+      </button>
+    </div>
+    <div id="student-live-tab-panel" class="hidden rounded-2xl bg-white border border-neutral-100 p-5"></div>
+
+    <!-- Skills Matrix -->
+    <div class="p-5 rounded-2xl bg-white border border-neutral-100 space-y-4">
+      <div class="flex items-center justify-between pb-1 border-b border-neutral-100">
+        <h4 id="student-test-title" class="font-unbounded font-semibold text-xs text-carbon-ink uppercase tracking-wider">Языковая матрица CEFR (A1)</h4>
+        <a id="student-test-link" class="text-[12px] text-neutral-500 hover:text-carbon-ink" aria-disabled="true">Открыть результат</a>
+        <span id="student-test-date" class="text-[12px] text-neutral-400">Нет привязанного результата</span>
+      </div>
+      <div class="space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-neutral-600">Vocabulary (Словарный запас)</span>
+            <span id="student-test-vocabulary-value" class="text-carbon-ink font-semibold">—</span>
+          </div>
+            <div class="w-full h-1.5 rounded-full bg-neutral-100 overflow-hidden">
+            <div id="student-test-vocabulary-bar" class="h-full bg-neon-lime rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-neutral-600">Grammar (Present Simple &amp; Past)</span>
+            <span id="student-test-grammar-value" class="text-carbon-ink font-semibold">—</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-neutral-100 overflow-hidden">
+            <div id="student-test-grammar-bar" class="h-full bg-carbon-ink rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-neutral-600">Listening (Понимание на слух)</span>
+            <span id="student-test-listening-value" class="text-carbon-ink font-semibold">—</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-neutral-100 overflow-hidden">
+            <div id="student-test-listening-bar" class="h-full bg-neon-lime rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-neutral-600">Reading (Чтение)</span>
+            <span id="student-test-reading-value" class="text-carbon-ink font-semibold">—</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-neutral-100 overflow-hidden">
+            <div id="student-test-reading-bar" class="h-full bg-carbon-ink rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-neutral-600">Language in Use (Практика языка)</span>
+            <span id="student-test-use-value" class="text-carbon-ink font-semibold">—</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-neutral-100 overflow-hidden">
+            <div id="student-test-use-bar" class="h-full bg-neon-lime rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meta Info 2x2 Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="p-4 rounded-2xl bg-neutral-50/70 border border-neutral-100 space-y-1">
+        <span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400">Возраст &amp; Город</span>
+        <div class="text-xs font-semibold text-carbon-ink">Не указаны</div>
+        <span class="text-[12px] text-neutral-400">Персональные сведения отсутствуют</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-neutral-50/70 border border-neutral-100 space-y-1">
+        <span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400">Видеоплатформа</span>
+        <div class="text-xs font-semibold text-carbon-ink">Ссылка не задана</div>
+        <span class="text-[12px] text-neutral-400">Добавьте ссылку в профиле ученика</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-neutral-50/70 border border-neutral-100 space-y-1">
+        <span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400">Целевой дедлайн</span>
+        <div class="text-xs font-semibold text-carbon-ink">Не задан</div>
+        <span class="text-[12px] text-neutral-400">Дедлайн обучения не сохранён</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-neutral-50/70 border border-neutral-100 space-y-1 flex items-center justify-between">
+        <div class="space-y-1">
+          <span class="text-[12px] font-semibold uppercase tracking-wider text-neutral-400">Преподаватель</span>
+        <div id="student-card-teacher-detail" class="text-xs font-semibold text-carbon-ink">Преподаватель не назначен</div>
+          <span id="student-card-group-detail" class="text-[12px] text-neutral-400"></span>
+        </div>
+        <button id="student-card-change-teacher" data-york-action="secondary" type="button" class="px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[12px] font-medium text-carbon-ink hover:bg-neutral-100 transition-colors">
+          Сменить
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Footer -->
+<div class="pt-4 border-t border-neutral-100 flex items-center justify-between flex-shrink-0">
+  <div id="student-card-footer-source" class="text-xs text-neutral-400">Загрузка CRM…</div>
+  <div class="flex items-center gap-2">
+    <button data-york-action="secondary" onclick="closeStudentCardModal()" type="button" class="px-4 py-2 rounded-full text-xs font-medium text-neutral-500 hover:text-carbon-ink hover:bg-neutral-100 transition-colors">
+      Закрыть
+    </button>
+    <button data-york-action="lime" onclick="showStudentPreviewNotice('Добавление заметки')" type="button" class="px-5 py-2 rounded-full bg-carbon-ink text-white font-semibold text-xs hover:bg-neutral-800 transition-colors">
+      Добавить заметку
+    </button>
+  </div>
+</div></div></div><dialog id="student-contract-viewer" class="w-[min(960px,calc(100%-24px))] h-[86vh] max-h-[92vh] rounded-3xl border border-neutral-200 p-0 shadow-2xl backdrop:bg-carbon-ink/50"><div class="flex h-full min-h-0 flex-col bg-white p-4 md:p-6"><header class="mb-4 flex items-start justify-between gap-4 border-b border-neutral-100 pb-4"><div class="min-w-0"><h2 id="student-contract-title" class="font-unbounded text-[20px] font-bold">Договор</h2><p id="student-contract-info" class="mt-1 truncate text-[13px] text-neutral-500"></p></div><div class="flex shrink-0 items-center gap-2"><button id="student-contract-download" type="button" data-york-action="secondary" class="rounded-full border border-neutral-200 px-4 py-2 text-[13px]">Скачать</button><button id="student-contract-close" type="button" data-york-action="secondary" class="rounded-full border border-neutral-200 px-4 py-2 text-[13px]">Закрыть</button></div></header><iframe id="student-contract-frame" title="Предпросмотр договора" class="min-h-0 w-full flex-1 rounded-2xl border border-neutral-200 bg-neutral-50" referrerpolicy="no-referrer"></iframe></div></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script><script src="assets/admin-redesign-session.js"></script><script src="assets/admin-students-data.js?v=20261226-profile"></script><script src="assets/admin-pdf-preview.js?v=20261217-pdf-image-2"></script><script src="assets/admin-students-live.js?v=20261227-results"></script></body></html>

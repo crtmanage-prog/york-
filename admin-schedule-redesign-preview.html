@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png"><meta charset="utf-8"><title>YORK! Admin Command Center — Расписание</title><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+.lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+header button.lime-badge {
+      background: #1C1C1C !important;
+      background-image: none !important;
+      border-color: #1C1C1C !important;
+      color: #FFFFFF !important;
+    }
+header button.lime-badge > span:first-child {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+    }
+
+.glass-canvas {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(246, 247, 250, 0.65) 100%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    }
+.glass-pill {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"brand":{"lime":"#d2e739","limeHover":"#c1d62c","limeSoft":"#f5fbc8","carbon":"#18181b","dark":"#121214","surface":"#f3f4f7","card":"#ffffff","border":"rgba(226,232,240,0.85)","subtle":"#8e8e93"},"error-red":"#D14B3F","on-secondary-fixed":"#1b1b1b","secondary-fixed-dim":"#c8c6c5","olive-cream":"#F7F8EF","inverse-primary":"#bdd120","carbon-ink":"#1C1C1C","surface-dim":"#dadada","inverse-surface":"#2f3131","on-primary-fixed":"#1a1e00","on-secondary-container":"#636262","neon-lime":"#D2E739","surface-bright":"#f9f9f9","primary-fixed-dim":"#bdd120","primary-container":"#d2e739","outline-variant":"#c7c8ae","secondary":"#5f5e5e","on-tertiary-fixed-variant":"#454841","secondary-fixed":"#e5e2e1","secondary-container":"#e2dfde","surface-container-high":"#e8e8e8","surface-container":"#eeeeee","tertiary-container":"#dbdcd3","on-background":"#1a1c1c","surface":"#f9f9f9","on-surface":"#1a1c1c","tertiary":"#5d5f58","primary-fixed":"#d9ee40","success-green":"#3B7A1E","on-secondary-fixed-variant":"#474746","on-secondary":"#ffffff","on-error":"#ffffff","on-primary-container":"#5b6600","on-primary":"#ffffff","surface-tint":"#596400","on-error-container":"#93000a","on-tertiary-container":"#5e615a","primary":"#596400","background":"#f9f9f9","on-primary-fixed-variant":"#434b00","surface-container-low":"#f3f3f4","inverse-on-surface":"#f0f1f1","surface-container-lowest":"#ffffff","on-tertiary":"#ffffff","outline":"#777962","surface-variant":"#e2e2e2","error-container":"#ffdad6","tertiary-fixed-dim":"#c6c7bf","tertiary-fixed":"#e2e3da","on-surface-variant":"#464834","surface-container-highest":"#e2e2e2","on-tertiary-fixed":"#1a1c17","error":"#ba1a1a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-desktop":"24px","unit":"4px","section-padding-lg":"76px","compact-width":"520px","margin-mobile":"20px","max-width":"1120px","section-padding-sm":"52px","gutter":"24px"},"fontFamily":{"sans":["Golos Text","system-ui","-apple-system","Segoe UI","Roboto","sans-serif"],"display":["Unbounded","sans-serif"],"label-lg":["Unbounded"],"label-sm":["Unbounded"],"display-xl-mobile":["Unbounded"],"display-2xl":["Unbounded"],"display-xl":["Unbounded"],"headline-lg":["Unbounded"],"body-md":["Golos Text"],"body-lg":["Golos Text"],"headline-md":["Unbounded"]},"fontSize":{"label-lg":["15px",{"lineHeight":"1.2","letterSpacing":"0.01em","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"1.2","letterSpacing":"0.12em","fontWeight":"700"}],"display-xl-mobile":["24px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"900"}],"display-2xl":["24px",{"lineHeight":"1.08","letterSpacing":"-0.03em","fontWeight":"900"}],"display-xl":["24px",{"lineHeight":"1.15","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg":["24px",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"1.3","letterSpacing":"0","fontWeight":"700"}]}}}};</script><style id="york-heading-typography">
+h1, h2, h3, h4, h5, h6 { font-family: "Unbounded", sans-serif !important; font-weight: 700 !important; }
+</style>
+<style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+
+  pointer-events: none;}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+<style>
+@media(max-width: 767px){
+  main[data-purpose^="schedule"] .flex:has(> [data-schedule-metric]) {min-width:0;max-width:100%}
+  main[data-purpose^="schedule"] [data-schedule-metric="next-title"] {white-space:normal;overflow-wrap:anywhere}
+  main[data-purpose^="schedule"] .rounded-2xl:has(> .flex > .min-w-0) {padding:10px!important}
+  main[data-purpose^="schedule"] {padding-inline:8px!important;overflow-wrap:anywhere}
+  main[data-purpose^="schedule"] :is(.flex.items-center,.flex.items-end) {flex-wrap:wrap;max-width:100%}
+  main[data-purpose^="schedule"] :is(section,.rounded-3xl):not(button) {padding:10px!important;min-width:0}
+  main[data-purpose^="schedule"] .grid-cols-7 {gap:3px!important}
+  #schedule-month-label {padding-inline:2px!important;font-size:13px!important}
+  #schedule-calendar-grid [role="gridcell"] {min-width:0;min-height:52px!important;padding:4px 0!important;align-items:center;gap:3px;border-radius:8px!important}
+  #schedule-calendar-grid [role="gridcell"] > .truncate {font-size:0!important;line-height:0!important;padding:0!important;width:14px;height:6px;border-radius:4px}
+  #schedule-calendar-grid [role="gridcell"] > div {max-width:100%;justify-content:center}
+  #schedule-calendar-grid [role="gridcell"] button {padding:0!important;max-width:100%;white-space:normal}
+  main[data-purpose^="schedule"] button {max-width:100%;white-space:normal!important}
+  #schedule-edit-form {padding:14px;min-width:0}
+  #schedule-edit-form :is(input,select) {min-width:0;max-width:100%}
+}
+</style>
+</head><body class="bg-[#f0f2f5] text-[#17181a] font-sans antialiased select-none h-screen w-screen overflow-hidden p-3 md:p-5 flex">
+<div class="glass-canvas w-full h-full rounded-3xl lg:rounded-[2.25rem] border border-white/80 shadow-[0_12px_45px_rgba(0,0,0,0.06)] flex overflow-hidden relative" data-purpose="crm-main-viewport"><script src="admin-preview-sidebar.js?v=20261226-auth"></script><div class="flex-1 flex flex-col h-full overflow-hidden"><header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по учителям, ставкам, созвонам..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon" data-admin-name>Администратор</span>
+<span class="text-[12px] text-neutral-400" data-admin-email></span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              <span data-admin-initials>—</span>
+            </div>
+</div>
+</div>
+</header><p id="admin-access-status" role="status" class="m-auto p-6 text-[13px]">Проверяем доступ…</p><main style="display:none" class="flex-1 overflow-y-auto space-y-6 w-full max-w-[1360px] mx-auto px-4 lg:px-8 pt-3 pb-10" data-purpose="schedule-content-scroll"><div class="flex flex-col w-full">
+<!-- Top Navigation & Header Row -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6"><div class="flex flex-col gap-1.5"><div class="flex items-center gap-2 text-neutral-400 text-[13px] tracking-wide"><span>Главная</span><span>/</span><span>Управление школой</span><span>/</span><span class="text-carbon-ink font-semibold">Расписание уроков</span></div><div class="flex flex-wrap items-center gap-3 mt-1"><h1 class="font-display text-[24px] font-extrabold tracking-tight text-carbon-ink">Всё расписание</h1><div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-600 text-[13px] font-medium"><span class="w-2 h-2 rounded-full bg-neutral-400"></span><span id="schedule-connection-badge">Демо-макет · CRM не подключена</span></div></div></div><div class="flex items-center gap-3 shrink-0"><button data-york-action="quick" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 hover:bg-white text-carbon-ink border border-neutral-200/80 shadow-sm transition-all text-[13px] font-bold whitespace-nowrap" type="button"><span class="material-symbols-outlined text-[18px] text-neutral-500">tune</span><span>Фильтры и слоты</span></button><a data-york-action="quick-lime" class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#d2e739] hover:bg-[#c3d92f] text-carbon-ink font-bold text-[13px] shadow-sm hover:shadow-md transition-all whitespace-nowrap" href="#trial-form"><span class="material-symbols-outlined text-[18px]">add</span><span>Назначить пробный урок</span></a></div></div>
+<!-- KPI Metrics Grid (4 Glass Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"><div class="flex items-center justify-between p-6 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 transition-all"><div class="flex flex-col gap-1"><span class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider">ВСЕГО УРОКОВ</span><div data-schedule-metric="lesson-count" class="font-display text-[24px] font-extrabold text-carbon-ink tracking-tight leading-none mt-1">—</div><div class="flex items-center gap-1 text-[13px] text-[#1b6b3e] font-semibold mt-2"><span class="material-symbols-outlined text-[15px]">trending_up</span><span data-schedule-metric="format-counts">Нет подключённых данных</span></div></div><div class="w-12 h-12 rounded-2xl bg-[#f4f4ef] flex items-center justify-center text-carbon-ink shrink-0"><span class="material-symbols-outlined text-[22px]">calendar_month</span></div></div><div class="flex items-center justify-between p-6 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 transition-all"><div class="flex flex-col gap-1"><span class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider">ПРОБНЫЕ УРОКИ</span><div data-schedule-metric="trial-count" class="font-display text-[24px] font-extrabold text-carbon-ink tracking-tight leading-none mt-1">—</div><div class="flex items-center gap-1.5 text-[13px] text-neutral-500 font-medium mt-2"><span class="w-2 h-2 rounded-full bg-[#d2e739]"></span><span>Пробные занятия</span></div></div><div class="w-12 h-12 rounded-2xl bg-[#f4f4ef] flex items-center justify-center text-carbon-ink shrink-0"><span class="material-symbols-outlined text-[22px]">electric_bolt</span></div></div><div class="flex items-center justify-between p-6 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 transition-all"><div class="flex flex-col gap-1"><span class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider">БЛИЖАЙШИЙ СЛОТ</span><div data-schedule-metric="next-time" class="font-display text-[24px] font-extrabold text-carbon-ink tracking-tight leading-none mt-1">—</div><div data-schedule-metric="next-title" class="text-[13px] text-neutral-500 font-medium mt-2 truncate">Ближайший урок</div></div><div class="w-12 h-12 rounded-2xl bg-[#f4f4ef] flex items-center justify-center text-carbon-ink shrink-0"><span class="material-symbols-outlined text-[22px]">schedule</span></div></div><div class="flex items-center justify-between p-6 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 transition-all"><div class="flex flex-col gap-1"><span class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider">СВЯЗЬ ДЛЯ УРОКОВ</span><div class="font-display text-[24px] font-extrabold text-carbon-ink tracking-tight leading-none mt-1">SaluteJazz</div><div class="flex items-center gap-1.5 text-[13px] text-[#1b6b3e] font-semibold mt-2"><span class="w-2 h-2 rounded-full bg-[#20a359]"></span><span>Ссылки преподавателей</span></div></div><div class="w-12 h-12 rounded-2xl bg-[#f4f4ef] flex items-center justify-center text-carbon-ink shrink-0"><span class="material-symbols-outlined text-[22px]">videocam</span></div></div></div>
+<!-- Calendar Main Container -->
+<div class="w-full max-w-[1280px] mx-auto flex flex-col rounded-3xl bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] p-6 mb-8 overflow-hidden">
+<!-- Header with Month Switcher & Teacher Chips -->
+<div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-5 pb-6">
+<!-- Month Selector Controls -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-full">
+<button id="schedule-month-prev" aria-label="Предыдущий месяц" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-lowest text-carbon-ink transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span id="schedule-month-label" class="font-display text-headline-md px-3 text-carbon-ink tracking-tight"></span>
+<button id="schedule-month-next" aria-label="Следующий месяц" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-lowest text-carbon-ink transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<button id="schedule-today" data-york-action="secondary" class="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-sans text-[13px] transition-colors" type="button">Сегодня</button>
+</div>
+<!-- Teacher Filters Chips Row -->
+<div id="schedule-teacher-filters" class="flex flex-wrap items-center gap-2" aria-label="Фильтр преподавателя"></div>
+</div>
+<!-- Weekday Labels -->
+<div class="grid grid-cols-7 gap-2 mb-2 text-center">
+<div class="font-sans text-[13px] uppercase tracking-widest text-on-surface-variant py-2">ПН</div>
+<div class="font-sans text-[13px] uppercase tracking-widest text-on-surface-variant py-2">ВТ</div>
+<div class="font-sans text-[13px] uppercase tracking-widest text-on-surface-variant py-2">СР</div>
+<div class="font-sans text-[13px] uppercase tracking-widest text-on-surface-variant py-2">ЧТ</div>
+<div class="font-sans text-[13px] uppercase tracking-widest text-on-surface-variant py-2">ПТ</div>
+<div class="font-sans text-[13px] uppercase tracking-widest text-on-surface-variant py-2">СБ</div>
+<div class="font-sans text-[13px] uppercase tracking-widest text-error-red/90 py-2">ВС</div>
+</div>
+<div id="schedule-calendar-grid" class="grid grid-cols-7 gap-2 w-full" role="grid" aria-label="Календарь занятий"></div>
+<div id="schedule-calendar-legend" class="flex flex-wrap items-center gap-6 pt-6 mt-4 border-t border-surface-container"></div>
+</div>
+<!-- Live schedule lists populated from the authenticated admin data adapter -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+  <section class="lg:col-span-1 flex flex-col p-6 rounded-3xl bg-surface-container-lowest/80 shadow-sm" aria-labelledby="schedule-selected-heading">
+    <div class="flex items-center justify-between mb-4"><h2 id="schedule-selected-heading" class="font-display text-headline-md text-carbon-ink">Выбранный день</h2><span id="schedule-selected-date" class="text-[13px] text-secondary"></span></div>
+    <div id="schedule-day-lessons" class="space-y-3"><p class="text-[13px] text-secondary">Данные занятий загрузятся после подключения к админке.</p></div>
+  </section>
+  <section class="lg:col-span-2 flex flex-col p-6 rounded-3xl bg-surface-container-lowest/80 shadow-sm" aria-labelledby="schedule-upcoming-heading">
+    <div class="flex items-center justify-between mb-4"><h2 id="schedule-upcoming-heading" class="font-display text-headline-md text-carbon-ink">Ближайшие сессии</h2><span id="schedule-upcoming-count" class="px-2.5 py-1 rounded-full bg-surface-container-low text-[13px] text-secondary">—</span></div>
+    <div id="schedule-upcoming-sessions" class="space-y-3"><p class="text-[13px] text-secondary">Сессии появятся после подключения данных.</p></div>
+  </section>
+</div><!-- Section: Schedule a Trial Lesson (Form Card) -->
+<div class="flex flex-col rounded-3xl bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] p-8" id="trial-form">
+<div class="flex flex-col gap-1 mb-6">
+<div class="flex items-center gap-3">
+<h2 class="font-display-xl text-[24px] text-carbon-ink tracking-tight">Назначить пробный урок</h2>
+<span class="w-2.5 h-2.5 rounded-full bg-neon-lime animate-pulse"></span>
+</div>
+<p class="font-sans text-[13px] text-on-surface-variant max-w-2xl">
+        Для тех, кто ещё не ученик — личный кабинет им не нужен, урок просто появится в календаре учителя и привяжется к свободной видеокомнате.
+      </p>
+</div>
+<!-- Booking Form -->
+<form id="schedule-trial-form" class="flex flex-col gap-5 max-w-3xl">
+<!-- Input: Teacher -->
+<div class="flex flex-col gap-1.5">
+<label class="font-sans text-label-sm uppercase tracking-wider text-on-surface-variant">
+          Учитель
+        </label>
+<div class="relative">
+<select id="schedule-trial-teacher" required class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-sans text-[13px] text-carbon-ink appearance-none focus:outline-none focus:bg-surface-container transition-colors cursor-pointer"><option value="">Преподаватели загрузятся при подключении</option></select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary pointer-events-none text-[20px]">
+            expand_more
+          </span>
+</div>
+</div>
+<!-- Input: Student Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-sans text-label-sm uppercase tracking-wider text-on-surface-variant">
+          Имя (пробный урок)
+        </label>
+<input id="schedule-trial-name" required maxlength="160" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-sans text-[13px] text-carbon-ink placeholder:text-secondary focus:outline-none focus:bg-surface-container transition-colors" placeholder="Имя человека" type="text">
+</div>
+<!-- Input: Contact Details -->
+<div class="flex flex-col gap-1.5">
+<label class="font-sans text-label-sm uppercase tracking-wider text-on-surface-variant">
+          Контакт (Телефон / Telegram)
+        </label>
+<input id="schedule-trial-contact" required maxlength="120" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-sans text-[13px] text-carbon-ink placeholder:text-secondary focus:outline-none focus:bg-surface-container transition-colors" placeholder="@username или +7..." type="text">
+</div>
+<!-- Input: Date & Time -->
+<div class="flex flex-col gap-1.5">
+<label class="font-sans text-label-sm uppercase tracking-wider text-on-surface-variant">
+          Дата и время
+        </label>
+<div class="relative">
+<input id="schedule-trial-datetime" required class="w-full h-12 px-4 pr-12 rounded-xl bg-surface-container-low font-sans text-[13px] text-carbon-ink focus:outline-none focus:bg-surface-container transition-colors" type="datetime-local">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary pointer-events-none text-[20px]">
+            calendar_today
+          </span>
+</div>
+<!-- Note banner -->
+<div class="flex items-center gap-2 p-3 mt-1 rounded-xl bg-neon-lime/30 text-carbon-ink font-sans text-[13px]">
+<span class="material-symbols-outlined text-[18px] text-on-primary-container">info</span>
+<span>Всё время указывается по Москве (МСК)</span>
+</div>
+</div>
+<!-- Input: Duration -->
+<div class="flex flex-col gap-1.5">
+<label class="font-sans text-label-sm uppercase tracking-wider text-on-surface-variant">
+          Длительность, мин
+        </label>
+<input id="schedule-trial-duration" required readonly aria-readonly="true" class="w-full h-12 px-4 rounded-xl bg-surface-container-low font-sans text-[13px] text-carbon-ink focus:outline-none focus:bg-surface-container transition-colors" type="text" value="30">
+</div>
+<!-- Submit Button -->
+<div class="pt-3">
+<button data-york-action="ink" class="flex items-center gap-2 px-8 py-3.5 rounded-full bg-carbon-ink text-olive-cream hover:bg-black hover:-translate-y-1 font-sans text-[13px] shadow-sm hover:shadow-lg transition-all" type="submit">
+<span class="material-symbols-outlined text-neon-lime text-[20px]">add</span>
+<span>+ Назначить пробный урок</span>
+</button>
+</div>
+<p id="schedule-form-status" class="text-[13px] text-secondary" role="status" aria-live="polite">Предпросмотр: сохранение станет доступно после подключения к авторизованной админке.</p></form>
+</div>
+</div></main></div></div>
+<script src="assets/admin-redesign-session.js?v=20261226-profile"></script>
+<script src="assets/admin-schedule-data.js?v=20261226-sync"></script>
+<script src="assets/admin-schedule-page.js?v=20261226-auth"></script>
+
+
+
+</body></html>

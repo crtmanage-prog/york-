@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png"><meta charset="utf-8"><title>Заявки на пробный урок · YORK! CRM</title><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+
+    header button.lime-badge {
+      background: #1C1C1C !important;
+      background-image: none !important;
+      border-color: #1C1C1C !important;
+      color: #FFFFFF !important;
+    }
+    header button.lime-badge > span:first-child {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+    }
+  </style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{brand:{lime:"#d2e739",limeHover:"#c1d62c",limeSoft:"#f5fbc8",carbon:"#18181b",dark:"#121214",surface:"#f3f4f7",card:"#ffffff",border:"rgba(226,232,240,0.85)",subtle:"#8e8e93"},"surface":"#f9f9f9","surface-container-low":"#f3f3f4","on-surface-variant":"#464834","inverse-primary":"#bdd120","surface-container-high":"#e8e8e8","on-tertiary-fixed":"#1a1c17","on-primary-fixed-variant":"#434b00","on-secondary-fixed-variant":"#474746","tertiary-fixed":"#e2e3da","on-tertiary-container":"#5e615a","on-secondary-fixed":"#1b1b1b","background":"#f9f9f9","inverse-on-surface":"#f0f1f1","surface-container-highest":"#e2e2e2","tertiary":"#5d5f58","primary-fixed":"#d9ee40","surface-container-lowest":"#ffffff","on-secondary-container":"#636262","error-container":"#ffdad6","on-surface":"#1a1c1c","inverse-surface":"#2f3131","on-tertiary":"#ffffff","surface-container":"#eeeeee","secondary":"#5f5e5e","on-background":"#1a1c1c","tertiary-fixed-dim":"#c6c7bf","error":"#ba1a1a","primary-container":"#d2e739","secondary-fixed":"#e5e2e1","on-tertiary-fixed-variant":"#454841","on-primary":"#ffffff","on-secondary":"#ffffff","error-red":"#D14B3F","outline-variant":"#c7c8ae","tertiary-container":"#dbdcd3","olive-cream":"#F7F8EF","surface-variant":"#e2e2e2","neon-lime":"#D2E739","surface-dim":"#dadada","surface-bright":"#f9f9f9","success-green":"#3B7A1E","on-primary-fixed":"#1a1e00","on-error":"#ffffff","on-primary-container":"#5b6600","on-error-container":"#93000a","carbon-ink":"#1C1C1C","primary":"#596400","secondary-fixed-dim":"#c8c6c5","primary-fixed-dim":"#bdd120","secondary-container":"#e2dfde","outline":"#777962","surface-tint":"#596400"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"section-padding-lg":"76px","section-padding-sm":"52px","compact-width":"520px","max-width":"1120px","margin-desktop":"24px","unit":"4px","margin-mobile":"20px","gutter":"24px"},fontFamily:{sans:["Golos Text","system-ui","-apple-system","Segoe UI","Roboto","sans-serif"],display:["Unbounded","sans-serif"],"label-lg":["Unbounded"],"headline-lg":["Unbounded"],"display-xl-mobile":["Unbounded"],"label-sm":["Unbounded"],"body-lg":["Golos Text"],"body-md":["Golos Text"],"display-xl":["Unbounded"],"headline-md":["Unbounded"],"display-2xl":["Unbounded"]},fontSize:{"label-lg":["15px",{"lineHeight":"1.2","letterSpacing":"0.01em","fontWeight":"700"}],"headline-lg":["24px",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"700"}],"display-xl-mobile":["24px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"900"}],"label-sm":["12px",{"lineHeight":"1.2","letterSpacing":"0.12em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"display-xl":["24px",{"lineHeight":"1.15","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"1.3","letterSpacing":"0","fontWeight":"700"}],"display-2xl":["24px",{"lineHeight":"1.08","letterSpacing":"-0.03em","fontWeight":"900"}]}}}};</script><style id="york-heading-typography">
+h1, h2, h3, h4, h5, h6 { font-family: "Unbounded", sans-serif !important; font-weight: 700 !important; }
+</style>
+<style>
+main {font:400 13px/1.5 Golos Text,sans-serif;color:#1c1c1c}
+main [hidden]{display:none!important}
+#status-tabs{max-width:100%;flex-wrap:wrap} #status-tabs button{background:transparent;color:#555;box-shadow:none}
+#view-tabs {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+  border: 1px solid #e6e7e4;
+  border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 1px 4px #0000000c;
+}
+#view-tabs button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font: 500 13px/1.45 Golos Text, sans-serif;
+  color: #555;
+}
+#view-tabs button:hover { background: #f4f4f2; color: #1c1c1c; }
+#view-tabs button[aria-pressed="true"] { background: #1c1c1c; color: white; font-weight: 700; }
+#view-tabs button:focus-visible { outline-offset: -2px; } #status-tabs [aria-pressed=true]{background:#1c1c1c;color:white}
+#list-panel table{min-width:900px}#lead-rows td{border-bottom:1px solid #eee;padding:15px 12px}
+.person,.actions,.cal-head{display:flex;align-items:center;gap:9px}.avatar{border-radius:13px;min-width:36px;height:36px;display:grid;place-items:center;font-weight:700}.tone0{background:#ffe7ca}.tone1{background:#d9edfb}.tone2{background:#ece4fa}
+#lead-rows small{display:block;color:#636668;font-size:12px}.tag,.row-action{border-radius:999px;display:inline-flex;align-items:center;padding:5px 11px;white-space:nowrap}.row-action{border:1px solid #dedfdc;background:white;font:500 13px Golos Text,sans-serif}.row-action:hover{border-color:#95988c}.lime,.day-count{background:#d2e739}.actions{justify-content:flex-end;flex-wrap:wrap}.tag{background:#f0f1ef;font-size:12px}.tag.new{background:#e4f3ff;color:#165c88}.tag.confirmed{background:#e6f6ec;color:#215c38}.tag.review,.tag.working{background:#fff3d6;color:#83581b}
+#lead-rows .row-action.has-note{background:#f3f4f2;border-color:#eceeeb;color:#555b57}
+#lead-rows .row-action.has-note::before{content:'✓';margin-right:6px;color:#777e77;font-weight:700}
+#feedback{position:fixed;z-index:100;left:50%;bottom:max(20px,env(safe-area-inset-bottom));width:min(760px,calc(100vw - 32px));box-sizing:border-box;margin:0;padding:14px 18px 14px 44px;border:1px solid #343434;border-radius:18px;background:#1c1c1c;color:#fff;font:500 13px/1.45 Golos Text,system-ui,sans-serif;box-shadow:0 12px 36px rgba(0,0,0,.2);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,12px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+body [hidden]{display:none !important}
+#feedback::before{content:'';position:absolute;left:18px;top:50%;width:10px;height:10px;border-radius:50%;background:#d2e739;transform:translateY(-50%)}
+#feedback.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:600px){#feedback{bottom:max(12px,env(safe-area-inset-bottom));padding:12px 14px 12px 38px;border-radius:15px}#feedback::before{left:14px}}
+#other-panel{max-width:850px;margin:auto}
+.blank,.agenda-line{padding:12px 0;color:#585d58}#other-panel h3{margin-top:14px}.agenda-line{border-bottom:1px solid #eee}
+.mini-calendar { max-width: 620px; margin: auto; container-type: inline-size; }
+.cal-head { flex-wrap: wrap; }
+.cal-month { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: #f3f3f1; }
+.cal-month strong { font: 700 13px Unbounded,sans-serif; text-transform: capitalize; }
+.cal-head button { border: 0; background: #f3f3f1; border-radius: 999px; min-height: 32px; padding: 0 12px; }
+.cal-month button { font-size: 20px; width: 32px; padding: 0; }
+.cal-head button:hover { background: #e6e7e2; }
+.cal-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; margin: 12px 0; }
+.cal-weekday { text-align: center; color: #666961; font-size: 13px; padding: 4px 0; }
+.cal-day { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 54px; padding: 6px; border-radius: 12px; background: #f5f5f3; color: #1c1c1c; text-align: left; font: 600 13px Golos Text,sans-serif; }
+.cal-day:nth-child(7n) { background: #fff6f5; color: #a43838; }
+.cal-day.outside { color: #74766e; background: #fafaf9; }
+.cal-day[aria-current="date"] { background: #1c1c1c; color: white; }
+.cal-day[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #96ad23; }
+.cal-day:hover { box-shadow: inset 0 0 0 1px #858a79; }
+.cal-event { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 1px dashed #eb9b6a; border-radius: 6px; padding: 1px 4px; background: #fff0e6; color: #502c17; font-weight: 500; }
+@container (max-width: 380px) {
+  .cal-day { min-height: 38px; padding: 4px; align-items: center; }
+  .cal-event { width: 7px; height: 7px; padding: 0; border: none; border-radius: 50%; background: #d57b42; font-size: 0; }
+}
+dialog{padding:22px;border:1px solid #ddd;border-radius:20px;width:min(400px,94vw)}dialog::backdrop{background:#15151555}dialog textarea{width:100%;margin:12px 0;border:1px solid #ccc;border-radius:10px;padding:10px}.row-action:focus-visible,main :focus-visible{outline:2px solid #657916;outline-offset:2px}
+@media(max-width:767px){aside[data-purpose=expandable-dock-sidebar]{width:48px;padding-inline:2px}header[data-purpose=top-header]{padding-inline:6px}header .text-right{display:none}header button{padding-inline:6px!important}main form input,main form select{font-size:16px}}
+</style><style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+
+  pointer-events: none;}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+</head><body class="bg-[#f3f4f7] font-sans text-on-surface antialiased min-h-screen p-2 md:p-4 flex flex-col justify-start">
+<!-- Full-height Glass Outer Shell -->
+<div class="w-full min-h-[calc(100vh-2rem)] rounded-3xl lg:rounded-[2.25rem] bg-[#f6f7fa]/90 backdrop-blur-2xl border border-white/80 shadow-[0_10px_35px_rgba(0,0,0,0.06)] flex overflow-hidden relative">
+<!-- Expandable Dock Sidebar -->
+<script src="admin-preview-sidebar.js"></script>
+<!-- Main Body Area -->
+<div class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scroll">
+<!-- Floating Refined Glass Header -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">crm@york-school.ru</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="w-full px-4 lg:px-8 pb-10 pt-3 max-w-[1360px] mx-auto space-y-6"><!-- Breadcrumb & Minimalist Action Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div class="flex flex-col gap-1.5">
+<nav class="flex items-center gap-2 font-sans text-[13px] text-secondary">
+<a class="hover:text-carbon-ink transition-colors" href="admin-overview-redesign-preview.html">Главная</a>
+<span class="text-neutral-300">/</span>
+<span>Лиды и продажи</span>
+<span class="text-neutral-300">/</span>
+<span class="text-carbon-ink font-medium">Заявки на пробный урок</span>
+</nav>
+<div class="flex flex-wrap items-center gap-3 mt-0.5">
+<h1 class="font-display text-[24px] lg:text-[24px] text-carbon-ink font-bold tracking-tight">Заявки на пробный урок</h1>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-neutral-200/80 text-[13px] font-medium text-carbon-ink shadow-xs">
+<span class="w-2 h-2 rounded-full bg-[#d2e739]"></span>
+<span id="badge-total">Загрузка данных…</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button data-york-action="quick-lime" class="px-4 py-2 rounded-full bg-[#d2e739] hover:opacity-90 text-carbon-ink font-sans text-[13px] font-bold transition-all shadow-xs flex items-center gap-1.5" id="show-create" type="button">
+<span class="material-symbols-outlined text-[17px]">add</span>
+<span>Новая заявка</span>
+</button>
+</div>
+</div>
+<!-- 4 Ultra-Minimalist Bento KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<!-- Card 1 -->
+<div class="p-5 rounded-2xl bg-white border border-neutral-100 shadow-xs flex items-start justify-between">
+<div>
+<div class="font-sans text-[12px] uppercase text-secondary font-semibold tracking-wider mb-2">ВСЕГО ЗАЯВОК</div>
+<div class="font-display text-[24px] text-carbon-ink font-bold tracking-tight mb-1.5" id="k-total">—</div>
+<div class="font-sans text-[13px] text-[#1e6b37] flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span id="k-new">Загружаем CRM…</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-[#f4f5f6] flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">person_search</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-5 rounded-2xl bg-white border border-neutral-100 shadow-xs flex items-start justify-between">
+<div>
+<div class="font-sans text-[12px] uppercase text-secondary font-semibold tracking-wider mb-2">В РАБОТЕ</div>
+<div class="font-display text-[24px] text-carbon-ink font-bold tracking-tight mb-1.5" id="k-work">—</div>
+<div class="font-sans text-[13px] text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>Связались с учеником</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-[#f4f5f6] flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-5 rounded-2xl bg-white border border-neutral-100 shadow-xs flex items-start justify-between">
+<div>
+<div class="font-sans text-[12px] uppercase text-secondary font-semibold tracking-wider mb-2">КОНВЕРСИЯ</div>
+<div class="font-display text-[24px] text-carbon-ink font-bold tracking-tight mb-1.5" id="k-conversion">—</div>
+<div class="font-sans text-[13px] text-secondary">
+        <span id="k-conversion-detail">Конверсия проведённого пробного в абонемент</span>
+      </div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-[#f4f5f6] flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-5 rounded-2xl bg-white border border-neutral-100 shadow-xs flex items-start justify-between">
+<div>
+<div class="font-sans text-[12px] uppercase text-secondary font-semibold tracking-wider mb-2">СВЯЗЬ</div>
+<div class="font-display text-[24px] text-carbon-ink font-bold tracking-tight mb-1.5">SaluteJazz</div>
+<div class="font-sans text-[13px] text-[#1e6b37] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+<span>Доступность проверяется при назначении</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-[#f4f5f6] flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+</div>
+</div>
+</div>
+<!-- Registry & Control Toolbar -->
+<div class="bg-white rounded-3xl border border-neutral-100 shadow-xs p-6 mb-8">
+<!-- View Switcher & Filter Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-neutral-100 mb-6">
+<!-- Compact View Tabs -->
+<div class="w-full sm:max-w-xs"><input id="lead-search" type="search" aria-label="Поиск по заявкам" placeholder="Поиск по заявкам…" class="w-full rounded-full border border-neutral-200 bg-white px-4 py-2 text-[13px]"></div>
+<div id="view-tabs" role="group" aria-label="Вид заявок">
+<button type="button">
+<span class="material-symbols-outlined text-[15px]">format_list_bulleted</span>
+<span>Список</span>
+</button>
+<button type="button">
+<span class="material-symbols-outlined text-[15px]">calendar_month</span>
+<span>Календарь</span>
+</button>
+</div>
+<!-- Calm Status Filter Tabs -->
+<div id="status-tabs" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1 lg:pb-0 text-[13px] font-sans">
+<button class="px-3 py-1.5 rounded-full bg-carbon-ink text-white font-medium shadow-xs whitespace-nowrap" type="button">
+        Все (…)
+      </button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container/60 hover:bg-surface-container text-carbon-ink font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0284c7]"></span>
+<span>Новые (…)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container/60 hover:bg-surface-container text-carbon-ink font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>
+<span>В работе (…)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container/60 hover:bg-surface-container text-carbon-ink font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+<span>Подтверждено (…)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container/60 hover:bg-surface-container text-carbon-ink font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>
+<span>Нужен итог (…)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container/60 hover:bg-surface-container text-carbon-ink font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-[#596400]"></span>
+<span>Проведено (…)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container/60 hover:bg-surface-container text-carbon-ink font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
+<span>Отказ / отмена (…)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container/60 hover:bg-surface-container text-secondary hover:text-carbon-ink font-medium whitespace-nowrap transition-colors" type="button">
+        Архив (…)
+      </button>
+</div>
+</div>
+<!-- Table of Leads -->
+<div id="list-panel" class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-neutral-100 text-[12px] font-sans text-secondary uppercase tracking-wider">
+<th class="py-3 px-4 font-semibold">УЧЕНИК И ВОЗРАСТ</th>
+<th class="py-3 px-3 font-semibold">СТАТУС</th>
+<th class="py-3 px-4 font-semibold">ПРЕПОДАВАТЕЛЬ</th>
+<th class="py-3 px-4 font-semibold">ВРЕМЯ СОЗВОНА</th>
+<th class="py-3 px-3 font-semibold">КОНТАКТ / СОЗВОН</th>
+<th class="py-3 px-4 font-semibold text-right">ДЕЙСТВИЯ</th>
+</tr>
+</thead>
+<tbody id="lead-rows"></tbody>
+</table>
+</div>
+<div id="other-panel" hidden></div>
+</div>
+<!-- 2-Column Minimalist Operational Forms -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+<!-- Form 1: Быстрое назначение пробного урока -->
+<form class="p-6 rounded-3xl bg-white border border-neutral-100 shadow-xs" id="form-schedule-lesson">
+<div class="flex items-start justify-between mb-4 pb-3 border-b border-neutral-100">
+<div>
+<h3 class="font-display text-base text-carbon-ink font-bold">Быстрое назначение пробного урока</h3>
+<p class="text-[13px] text-secondary font-sans mt-0.5">Выберите преподавателя и время встречи.</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">event_available</span>
+</div>
+<div class="space-y-4 font-sans text-[13px]">
+<div>
+<label for="lead-field-1" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ЗАЯВКА / УЧЕНИК *</label>
+<select id="lead-field-1" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none">
+<option>Выберите заявку…</option>
+
+</select>
+</div>
+<div>
+<label for="lead-field-2" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ВЕДУЩИЙ ПРЕПОДАВАТЕЛЬ *</label>
+<select id="lead-field-2" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none">
+<option>Выберите преподавателя…</option>
+
+
+</select>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label for="lead-field-3" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ДАТА И ВРЕМЯ *</label>
+<input id="lead-field-3" class="w-full px-3.5 py-2 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none" required step="1800" type="datetime-local" />
+</div>
+<div>
+<label for="lead-field-4" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ДЛИТЕЛЬНОСТЬ</label>
+<select id="lead-field-4" class="w-full px-3.5 py-2 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none">
+<option>30 минут</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2.5 rounded-xl bg-surface-container/60 text-secondary text-[13px]">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>Время встречи указывается по Москве (МСК)</span>
+</div>
+<button data-york-action="ink" class="w-full py-2.5 rounded-full bg-carbon-ink hover:opacity-90 text-white font-sans text-[13px] font-bold transition-all shadow-xs flex items-center justify-center gap-2 mt-2 whitespace-nowrap" type="submit">
+<span class="material-symbols-outlined text-[16px]">done</span>
+<span>НАЗНАЧИТЬ ПРОБНЫЙ УРОК</span>
+</button>
+</div>
+</form>
+<!-- Form 2: Добавить заявку вручную -->
+<form class="p-6 rounded-3xl bg-white border border-neutral-100 shadow-xs" id="form-create-lead">
+<div class="flex items-start justify-between mb-4 pb-3 border-b border-neutral-100">
+<div>
+<h3 class="font-display text-base text-carbon-ink font-bold">Добавить заявку вручную</h3>
+<p class="text-[13px] text-secondary font-sans mt-0.5">Заявка сохранится в выбранной CRM.</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">add_circle</span>
+</div>
+<div class="space-y-4 font-sans text-[13px]">
+<div>
+<label for="lead-field-5" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ФИО УЧЕНИКА *</label>
+<input id="lead-field-5" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none placeholder:text-secondary" required placeholder="Например: Анна Смирнова" type="text"/>
+</div>
+<div>
+<label for="lead-field-age" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ВОЗРАСТ</label>
+<input id="lead-field-age" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none placeholder:text-secondary" min="3" max="99" placeholder="Например: 14" type="number"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label for="lead-field-6" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">УРОВЕНЬ</label>
+<select id="lead-field-6" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none">
+<option value="Не знаю">Не знаю</option>
+<option value="A1">A1 Beginner</option>
+<option value="A2">A2 Pre-Intermediate</option>
+<option value="B1">B1 Intermediate</option>
+<option value="B2">B2 Upper-Intermediate</option>
+</select>
+</div>
+<div>
+<label for="lead-field-7" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">TELEGRAM / ТЕЛЕФОН *</label>
+<input id="lead-field-7" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none placeholder:text-secondary" placeholder="@username или +7..." type="text"/>
+</div>
+</div>
+<div>
+<label for="lead-field-8" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ПРЕДПОЧТИТЕЛЬНЫЕ ДНИ И ВРЕМЯ</label>
+<input id="lead-field-8" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none placeholder:text-secondary" placeholder="Например: Вт/Чт после 18:00" type="text"/>
+</div>
+<div>
+<label for="lead-field-goal" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ЦЕЛЬ ОБУЧЕНИЯ</label>
+<input id="lead-field-goal" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none placeholder:text-secondary" placeholder="Например: подготовка к ОГЭ" type="text"/>
+</div>
+<div>
+<label for="lead-field-9" class="font-sans text-[12px] text-secondary uppercase font-semibold block mb-1.5">ТОЧНОЕ ЖЕЛАЕМОЕ ВРЕМЯ (ЕСЛИ УКАЗАНО)</label>
+<input id="lead-field-9" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white text-carbon-ink font-medium focus:outline-none" type="datetime-local"/>
+<p class="mt-1 text-[12px] text-neutral-500">Время укажите по Москве (МСК); если преподаватель свободен, его можно подтвердить одним действием.</p>
+</div>
+<button data-york-action="lime" class="w-full py-2.5 rounded-full bg-[#d2e739] hover:opacity-90 text-carbon-ink font-sans text-[13px] font-bold transition-all shadow-xs flex items-center justify-center gap-2 mt-2 whitespace-nowrap" type="submit">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+<span>СОХРАНИТЬ ЗАЯВКУ</span>
+</button>
+</div>
+</form>
+</div><p id="feedback" aria-live="polite"></p></main></div></div><dialog id="note"><form><h2>Заметка по заявке</h2><p></p><textarea aria-label="Текст заметки" rows="4"></textarea><button data-york-action="secondary" class="row-action" type="button" onclick="this.closest('dialog').close()">Отмена</button> <button data-york-action="lime" class="row-action lime">Сохранить</button></form></dialog>
+<dialog id="confirm-slot-dialog" class="w-[min(440px,94vw)]"><form id="confirm-slot-form" class="space-y-3"><h2 class="text-[20px]">Подтвердить пробный</h2><p id="confirm-slot-summary" class="text-[13px] text-neutral-600"></p><label class="block text-[13px]">Преподаватель<select name="teacher" required class="w-full mt-1.5 px-3 py-2.5 rounded-xl border border-neutral-200 bg-white"></select></label><div class="flex justify-end gap-2 pt-2"><button data-york-action="secondary" class="row-action" type="button" onclick="this.closest('dialog').close()">Отмена</button><button data-york-action="lime" class="row-action lime" type="submit">Подтвердить время</button></div></form></dialog>
+<dialog id="outcome-dialog" class="w-[min(640px,calc(100vw-32px))] max-h-[90vh] overflow-y-auto" style="width:min(640px,calc(100vw - 32px));padding:28px"><form id="outcome-form" class="space-y-5"><h2 class="text-[20px]">Итог пробного</h2><p id="outcome-summary" class="text-[13px] text-neutral-600"></p><label class="block text-[13px]">Что произошло?<select name="outcome" required class="w-full mt-1.5 px-3 py-2.5 rounded-xl border border-neutral-200 bg-white"><option value="">Выберите итог…</option><option value="attended_purchased">Пришёл · купил абонемент</option><option value="attended_waiting">Пришёл · думает / не ответил</option><option value="attended_declined">Пришёл · отказался</option><option value="no_show">Не пришёл</option></select></label><label id="outcome-reason-wrap" class="block text-[13px]" hidden>Причина<select name="reason" class="w-full mt-1.5 px-3 py-2.5 rounded-xl border border-neutral-200 bg-white"></select></label><fieldset id="no-show-notice-wrap" class="rounded-2xl border border-neutral-200 bg-neutral-50 p-4" hidden><legend class="px-1 text-[13px] font-medium">Когда ученик предупредил?</legend><p class="mb-3 text-[12px] text-neutral-500">Пробный длится 30 минут. При позднем или отсутствующем предупреждении учителю начисляется половина часовой ставки SOLO.</p><div class="grid gap-2 sm:grid-cols-2"><label class="flex cursor-pointer items-start gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-[13px]"><input type="radio" name="no_show_notice_timing" value="under_24h_or_none" required><span>Менее чем за 24 часа или не предупредил<br><small class="text-neutral-500">Пробный оплачивается учителю</small></span></label><label class="flex cursor-pointer items-start gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-[13px]"><input type="radio" name="no_show_notice_timing" value="at_least_24h"><span>За 24 часа или раньше<br><small class="text-neutral-500">Пробный не оплачивается</small></span></label></div></fieldset><label class="block text-[13px]">Комментарий <textarea name="note" rows="3" class="w-full mt-1.5 px-3 py-2.5 rounded-xl border border-neutral-200 bg-white" placeholder="Необязательно"></textarea></label><div class="flex justify-end gap-2 pt-2"><button data-york-action="secondary" class="row-action" type="button" onclick="this.closest('dialog').close()">Отмена</button><button data-york-action="ink" class="row-action" type="submit">Сохранить итог</button></div></form></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script><script src="assets/admin-redesign-session.js"></script><script src="assets/admin-applications.js?v=20261221"></script></body></html>

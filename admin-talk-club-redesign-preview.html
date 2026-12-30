@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png"><meta charset="utf-8"><title>Заявки Talk Club · YORK! CRM</title><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+
+    header button.lime-badge {
+      background: #1C1C1C !important;
+      background-image: none !important;
+      border-color: #1C1C1C !important;
+      color: #FFFFFF !important;
+    }
+    header button.lime-badge > span:first-child {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+    }
+  </style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{brand:{lime:"#d2e739",limeHover:"#c1d62c",limeSoft:"#f5fbc8",carbon:"#18181b",dark:"#121214",surface:"#f3f4f7",card:"#ffffff",border:"rgba(226,232,240,0.85)",subtle:"#8e8e93"},"surface":"#f9f9f9","surface-container-low":"#f3f3f4","on-surface-variant":"#464834","inverse-primary":"#bdd120","surface-container-high":"#e8e8e8","on-tertiary-fixed":"#1a1c17","on-primary-fixed-variant":"#434b00","on-secondary-fixed-variant":"#474746","tertiary-fixed":"#e2e3da","on-tertiary-container":"#5e615a","on-secondary-fixed":"#1b1b1b","background":"#f9f9f9","inverse-on-surface":"#f0f1f1","surface-container-highest":"#e2e2e2","tertiary":"#5d5f58","primary-fixed":"#d9ee40","surface-container-lowest":"#ffffff","on-secondary-container":"#636262","error-container":"#ffdad6","on-surface":"#1a1c1c","inverse-surface":"#2f3131","on-tertiary":"#ffffff","surface-container":"#eeeeee","secondary":"#5f5e5e","on-background":"#1a1c1c","tertiary-fixed-dim":"#c6c7bf","error":"#ba1a1a","primary-container":"#d2e739","secondary-fixed":"#e5e2e1","on-tertiary-fixed-variant":"#454841","on-primary":"#ffffff","on-secondary":"#ffffff","error-red":"#D14B3F","outline-variant":"#c7c8ae","tertiary-container":"#dbdcd3","olive-cream":"#F7F8EF","surface-variant":"#e2e2e2","neon-lime":"#D2E739","surface-dim":"#dadada","surface-bright":"#f9f9f9","success-green":"#3B7A1E","on-primary-fixed":"#1a1e00","on-error":"#ffffff","on-primary-container":"#5b6600","on-error-container":"#93000a","carbon-ink":"#1C1C1C","primary":"#596400","secondary-fixed-dim":"#c8c6c5","primary-fixed-dim":"#bdd120","secondary-container":"#e2dfde","outline":"#777962","surface-tint":"#596400"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"section-padding-lg":"76px","section-padding-sm":"52px","compact-width":"520px","max-width":"1120px","margin-desktop":"24px","unit":"4px","margin-mobile":"20px","gutter":"24px"},fontFamily:{sans:["Golos Text","system-ui","-apple-system","Segoe UI","Roboto","sans-serif"],display:["Unbounded","sans-serif"],"label-lg":["Unbounded"],"headline-lg":["Unbounded"],"display-xl-mobile":["Unbounded"],"label-sm":["Unbounded"],"body-lg":["Golos Text"],"body-md":["Golos Text"],"display-xl":["Unbounded"],"headline-md":["Unbounded"],"display-2xl":["Unbounded"]},fontSize:{"label-lg":["15px",{"lineHeight":"1.2","letterSpacing":"0.01em","fontWeight":"700"}],"headline-lg":["24px",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"700"}],"display-xl-mobile":["24px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"900"}],"label-sm":["12px",{"lineHeight":"1.2","letterSpacing":"0.12em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"1.6","letterSpacing":"0","fontWeight":"400"}],"display-xl":["24px",{"lineHeight":"1.15","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"1.3","letterSpacing":"0","fontWeight":"700"}],"display-2xl":["24px",{"lineHeight":"1.08","letterSpacing":"-0.03em","fontWeight":"900"}]}}}};</script><style id="york-heading-typography">
+h1, h2, h3, h4, h5, h6 { font-family: "Unbounded", sans-serif !important; font-weight: 700 !important; }
+</style>
+<style>
+main {font:400 13px/1.5 Golos Text,sans-serif;color:#1c1c1c} main .text-xs,main .text-\[13px\] {font-size:13px}
+.font-heading {font-family:Unbounded,sans-serif;letter-spacing:-.03em}
+.filter-chip {border-radius:999px;padding:6px 12px;color:#555;background:#f4f4f3}
+.filter-chip[aria-pressed=true]{background:#1c1c1c;color:white;font-weight:700}
+#levels .filter-chip[aria-pressed=true]{background:#d2e739;color:#1c1c1c}
+#records article {padding:18px;border:1px solid #e6e7ea;background:#fafafb;border-radius:18px}
+.record-top,.identity,.actions {display:flex;align-items:center;gap:10px}.record-top,.actions{flex-wrap:wrap}.record-top{justify-content:space-between}
+.initials {border-radius:50%;background:#e9e1ff;padding:10px;font-weight:700}
+.record-info {display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;border-top:1px solid #e6e7ea;margin-top:13px;padding-top:10px}
+.record-info dt {color:#62656a;font-size:12px;text-transform:uppercase;font-weight:700}.record-info dd{overflow-wrap:anywhere}
+.actions :is(button,a),dialog button {border-radius:12px;background:white;border:1px solid #ddd;padding:6px 10px}
+.actions .primary,dialog .primary {background:#d2e739;color:#1c1c1c;border-color:transparent;font-weight:700}
+dialog {margin:auto;padding:24px;border-radius:24px;width:min(440px,92vw);color:#1c1c1c}
+dialog::backdrop {background:#191b204d;backdrop-filter:blur(4px)}dialog h2{font-size:20px;margin-bottom:12px}
+dialog input{display:block;border:1px solid #ddd;padding:8px;border-radius:8px;margin:4px 0 14px}
+#notice:not(:empty){background:#f5f8e5;padding:10px 16px;border-radius:14px}
+main :focus-visible,dialog :focus-visible{outline:2px solid #798a23;outline-offset:2px}
+@media(max-width:767px){aside[data-purpose=expandable-dock-sidebar]{width:48px;padding-inline:2px}header[data-purpose=top-header]{padding-inline:6px}header .text-right{display:none}header button{padding-inline:6px!important}main form input,main form select{font-size:16px} main section{min-width:0}}
+</style><style id="groups-design-system-alignment">
+:root {
+  --york-lime: #D2E739;
+  --york-ink: #1C1C1C;
+  --york-canvas: #F3F4F7;
+  --york-surface: rgba(255,255,255,.88);
+  --york-line: #E2E2E2;
+  --york-muted: #5F5E5E;
+  --york-radius-card: 24px;
+  --york-radius-control: 16px;
+}
+html, body { color: var(--york-ink); }
+body { background-color: var(--york-canvas) !important; font-family: Golos Text, system-ui, sans-serif !important; }
+body > div:first-of-type { border-radius: 36px !important; }
+main { color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, h6, .font-display, .font-heading { font-family: Unbounded, sans-serif !important; font-weight: 700 !important; }
+main .text-xs { font-size: 12px !important; line-height: 1.4; }
+main .text-\[13px\], main .text-base { font-size: 13px !important; line-height: 1.5; }
+main [class*="text-[12px]"], main [class*="text-[13px]"] { font-size: 13px !important; }
+main [class*="text-[12px]"], main [class*="text-[12px]"], main [class*="text-[12px]"], main small { font-size: 12px !important; line-height: 1.4; }
+main a:not([class*="rounded"]), main a[class*="text-"] { font-weight: 400; }
+main button, main [role="button"], main a[class*="rounded"], main .filter-chip, main .tag, main .row-action, main [role="tab"] { border-radius: 999px !important; }
+main input, main select, main textarea { border-radius: var(--york-radius-control) !important; border-color: var(--york-line); color: var(--york-ink); font-family: Golos Text, system-ui, sans-serif; }
+main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card {
+  border-radius: var(--york-radius-card) !important;
+  border-color: rgba(226,226,226,.9);
+  box-shadow: 0 8px 28px rgba(28,28,28,.045);
+}
+main .glass-card, main .glass-canvas { background: var(--york-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+main .york-neon-button { background: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; background-image: linear-gradient(135deg,#E3F742 0%,#D2E739 50%,#B4CC1E 100%) !important; color: var(--york-ink) !important; border-radius: 999px !important; }
+main .filter-chip, main .tag, main .row-action { min-height: 30px; padding-inline: 12px; font-family: Golos Text, system-ui, sans-serif; font-size: 13px; }
+main :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #1C1C1C; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body > div:first-of-type { border-radius: 24px !important; }
+  main article[class*="rounded-"], main div[class*="rounded-3xl"][class*="shadow"], main div[class*="rounded-2xl"][class*="shadow"], main .glass-card { border-radius: 20px !important; }
+}
+</style>
+<style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+
+  pointer-events: none;}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style>
+<link rel="stylesheet" href="admin-preview-system.css">
+</head><body class="bg-[#f3f4f7] font-sans text-on-surface antialiased min-h-screen p-2 md:p-4 flex flex-col justify-start">
+<!-- Full-height Glass Outer Shell -->
+<div class="w-full min-h-[calc(100vh-2rem)] rounded-3xl lg:rounded-[2.25rem] bg-[#f6f7fa]/90 backdrop-blur-2xl border border-white/80 shadow-[0_10px_35px_rgba(0,0,0,0.06)] flex overflow-hidden relative">
+<!-- Expandable Dock Sidebar -->
+<script src="admin-preview-sidebar.js"></script>
+<!-- Main Body Area -->
+<div class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scroll">
+<!-- Floating Refined Glass Header -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input id="lead-search" class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Имя или контакт участника…" type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon">Екатерина Админ</span>
+<span class="text-[12px] text-neutral-400">crm@york-school.ru</span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              ЕА
+            </div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="w-full px-4 lg:px-8 pb-10 pt-3 max-w-[1360px] mx-auto space-y-6">
+<section class="flex flex-wrap items-end justify-between gap-4 pt-1" data-purpose="page-title-section">
+<div class="space-y-1">
+<div class="text-xs text-slate-400 font-medium flex items-center space-x-1.5">
+<span>Главная</span>
+<span>/</span>
+<span>Лиды и продажи</span>
+<span>/</span>
+<span class="text-slate-600 font-semibold">Заявки TALK CLUB</span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="text-[24px] font-extrabold text-slate-950 font-heading tracking-tight">Заявки TALK CLUB</h1>
+<span class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-600 text-xs font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-400">
+</span>
+<span id="summary">Демо-превью</span>
+</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<span id="mode-label" class="text-[12px] text-slate-500">Дизайн-макет · данные условные · CRM отключена</span>
+<button data-york-action="secondary" class="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-[13px] font-semibold rounded-full" type="button" id="manage-groups">Группы Talk Club</button>
+</div>
+
+</section>
+<div id="mode-note" class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] text-amber-900" role="note">Предпросмотр интерфейса: показанные строки условные, действия не сохраняются и не меняют данные школы.</div>
+
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-purpose="kpi-grid">
+<div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-subtle flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[12px] font-bold text-slate-400 tracking-wider uppercase font-sans">Заявки не в архиве</span>
+<div class="w-10 h-10 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-[24px] lg:text-[24px] font-extrabold text-slate-900 font-heading" id="metric-0">—</div>
+<div class="mt-1 text-xs text-emerald-600 font-medium flex items-center space-x-1">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+<path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+<span id="caption-0">—</span>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-subtle flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[12px] font-bold text-slate-400 tracking-wider uppercase font-sans">От текущих учеников</span>
+<div class="w-10 h-10 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-[24px] lg:text-[24px] font-extrabold text-slate-900 font-heading" id="metric-1">—</div>
+<div class="mt-1 text-xs text-slate-400 font-medium">Указали в заявке, что уже учатся в YORK!</div>
+</div>
+</div>
+<div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-subtle flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[12px] font-bold text-slate-400 tracking-wider uppercase font-sans">Частый уровень в заявках</span>
+<div class="w-10 h-10 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-[24px] lg:text-[24px] font-extrabold text-slate-900 font-heading" id="metric-2">—</div>
+<div class="mt-1 text-xs text-slate-400 font-medium" id="caption-2">Среди заявок не в архиве</div>
+</div>
+</div>
+<div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-subtle flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[12px] font-bold text-slate-400 tracking-wider uppercase font-sans">Участники Talk Club</span>
+<div class="w-10 h-10 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-[24px] lg:text-[24px] font-extrabold text-slate-900 font-heading" id="metric-3">—</div>
+<div class="mt-1 text-xs text-emerald-600 font-medium flex items-center space-x-1.5" id="caption-3-wrap">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500">
+</span>
+<span id="caption-3">Активные участники клуба</span>
+</div>
+</div>
+</div>
+</section>
+
+<p id="notice" role="status"></p>
+<section class="bg-white rounded-3xl border border-slate-200/70 shadow-subtle p-6 lg:p-7" data-purpose="crew-groups-registry">
+<div class="flex flex-col space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+<div class="flex flex-wrap items-center gap-2" id="levels">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Уровень:</span>
+<button class="filter-chip" type="button">Все уровни</button>
+<button class="filter-chip" type="button">A1–A2</button>
+<button class="filter-chip" type="button">B1</button>
+<button class="filter-chip" type="button">B2+</button>
+<button class="filter-chip" type="button">Не уверен(а)</button>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex flex-wrap gap-1 rounded-2xl bg-slate-50 p-1" id="states">
+<button class="filter-chip" type="button">Все (4)</button>
+<button class="filter-chip" type="button">Новые (2)</button>
+<button class="filter-chip" type="button">В работе (1)</button>
+<button class="filter-chip" type="button">Зачислены (0)</button>
+<button class="filter-chip" type="button">Закрыты (0)</button>
+<button class="filter-chip" type="button">Архив (0)</button>
+</div>
+</div>
+</div>
+<div class="space-y-3.5" id="records" data-record-list>
+</div>
+</div>
+</section>
+
+<section class="grid grid-cols-1 gap-6 max-w-3xl mx-auto items-start" data-purpose="group-actions-grid">
+<div class="bg-white rounded-3xl p-6 lg:p-7 border border-slate-200/70 shadow-subtle relative" data-purpose="assign-lead-card">
+<div class="flex items-start justify-between mb-5">
+<div>
+<h3 class="text-base font-bold font-heading text-slate-900">Распределить заявку в группу Talk Club</h3>
+<p class="text-xs text-slate-400 mt-0.5">Привязка существующего профиля ученика к группе и фиксация первой встречи</p>
+</div>
+<span class="w-6 h-6 rounded-full bg-brand-lime text-slate-950 font-bold text-xs flex items-center justify-center shrink-0 font-sans">1</span>
+</div>
+<form class="space-y-4" id="assignment">
+<div>
+<label class="block text-[12px] font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="assignment-0">Заявка *</label>
+<div class="relative">
+<select class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-300 appearance-none" id="assignment-0">
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+</path>
+</svg>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-[12px] font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="assignment-student">Профиль ученика *</label>
+<select class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] text-slate-800" id="assignment-student"></select>
+<p class="mt-1 text-[12px] text-slate-500">Для нового человека сначала создайте профиль через «Добавить человека».</p>
+</div>
+<div>
+<label class="block text-[12px] font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="assignment-1">Группа *</label>
+<div class="relative">
+<select class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-300 appearance-none" id="assignment-1">
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+</path>
+</svg>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-[12px] font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="assignment-2">Ведущий преподаватель</label>
+<div class="relative">
+<select class="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-300 appearance-none" id="assignment-2">
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+</path>
+</svg>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<button data-york-action="ink" class="w-full sm:w-auto px-6 py-2.5 bg-brand-dark hover:bg-black text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 transition-all shadow-sm" type="submit">
+<svg class="w-3.5 h-3.5 text-brand-lime" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+<span>Распределить</span>
+</button>
+</div>
+</form>
+</div>
+
+</section>
+</main></div></div>
+
+<dialog id="groups-dialog" aria-labelledby="groups-heading"><form method="dialog"><h2 id="groups-heading">Группы Talk Club</h2><p class="text-[13px] text-slate-500">Отметьте только группы разговорного клуба. Вместимость здесь не рассчитывается.</p><div id="group-settings"></div><button data-york-action="secondary">Закрыть</button></form></dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-heading"><form id="confirm"><h2 id="confirm-heading">Подключить к Talk Club</h2><p id="confirm-info"></p><p class="text-[13px] text-slate-600">Talk Club добавится к расписанию ученика отдельно. Его формат SOLO/CREW, основная группа и преподаватель останутся без изменений. Занятия клуба оплачиваются по ставке CREW.</p><label>Начало участия<input required type="date" id="first-date"></label><button data-york-action="secondary" type="button" id="cancel-confirm">Отмена</button> <button data-york-action="ink" class="primary">Подключить к клубу</button></form></dialog>
+<script>if(new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("talk-club-embedded");const s=document.createElement("style");s.textContent="html.talk-club-embedded body{background:transparent!important}html.talk-club-embedded header[data-purpose=top-header]{display:none!important}html.talk-club-embedded div[class*=overflow-hidden]:has(> header[data-purpose=top-header])>main[class*=flex-1]{padding-top:16px!important}";document.head.append(s)}</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script src="assets/admin-redesign-session.js"></script>
+<script src="assets/admin-talk-club-data.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+const testMode = new URLSearchParams(location.search).get('db') === 'test';
+let groups = [], allGroups = [], students = [], leads = [];
+const node = (tag,text='',cls='') => {const el=document.createElement(tag);el.textContent=text;el.className=cls;return el};
+const notice = message => {byId('notice').textContent=message};
+const levels = [...byId('levels').querySelectorAll('button')];
+const statusButtons = [...byId('states').querySelectorAll('button')];
+const statusKeys = ['all','new','working','assigned','closed','archive'];
+const statusLabels = ['Все','Новые','В работе','Зачислены','Закрыты','Архив'];
+const levelKey = value => String(value||'').toLocaleLowerCase('ru').replace(/[–—−]/g,'-').replace(/\s+/g,'');
+let selectedLevel='Все уровни', selectedStatus='all';
+const search=byId('lead-search'), applicant=byId('assignment-0'), student=byId('assignment-student'), group=byId('assignment-1'), teacher=byId('assignment-2');
+const liveEnabled=true;
+let repository=null;
+let activeTalkClubStudentCount=null;
+const setLocked=locked=>document.querySelectorAll('main button,main input,main select').forEach(control=>{control.disabled=locked});
+byId('mode-label').textContent='CRM · проверяем вход';
+byId('mode-note').textContent='Подключаем Talk Club к выбранной CRM…';
+function previewNotice(){notice('Демо-превью: изменение показано только до перезагрузки. Данные школы не меняются.');}
+function groupLabel(row){return row?.name||'Группа'}
+function updateLeadStatus(lead,status,message){
+  if(liveEnabled){if(!repository){notice('CRM-режим выбран, но сессия админа не подключена. Изменение не выполнено.');return}return runLive(()=>repository.setStatus(lead.id,status),message)}
+  lead.workflow_status=status;render();previewNotice();
+}
+function updateLeadArchive(lead){
+  const archived=!lead.archived;
+  if(liveEnabled){if(!repository){notice('CRM-режим выбран, но сессия админа не подключена. Изменение не выполнено.');return}return runLive(()=>repository.setArchived(lead.id,archived),archived?'Заявка в архиве.':'Заявка восстановлена.')}
+  lead.archived=archived;render();previewNotice();
+}
+async function reloadLive(){
+  if(!repository)return;
+  const data=await repository.load();
+  const clubMembers=data.allGroups.filter(g=>g.is_talk_club).flatMap(g=>Array.isArray(g.members)?g.members:[]);
+  activeTalkClubStudentCount=new Set(clubMembers.map(member=>member.id).filter(Boolean)).size;
+  byId('mode-label').textContent=testMode?'Тестовая CRM · подключена':'CRM · подключена';
+  byId('mode-note').className='rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] text-emerald-900';
+  byId('mode-note').textContent=testMode?'Данные загружены из изолированной тестовой CRM. Изменения не затрагивают рабочую базу.':'Данные Talk Club загружены из CRM. Изменения сохраняются в базе.';
+  leads=data.leads;
+  allGroups=data.allGroups.map(g=>({...g,teacher:g.teacher?.full_name||'Учитель не назначен',members:Array.isArray(g.members)?g.members.length:0}));
+  groups=data.groups.map(g=>({...g,teacher:g.teacher?.full_name||'Учитель не назначен',members:Array.isArray(g.members)?g.members.length:0}));
+  students=data.students;
+  render();
+}
+async function runLive(action,success){
+  try{await action()}catch(error){notice('Не удалось сохранить: '+(error?.message||'проверьте соединение и повторите попытку.'));return false}
+  try{await reloadLive();notice(success)}catch(error){notice('Изменение сохранено, но список не обновился. Обновите страницу. '+(error?.message||''))}
+  return true;
+}
+function renderGroupSettings(){
+  const list=byId('group-settings');
+  list.replaceChildren(...(allGroups.length?allGroups.map(g=>{
+    const row=node('label','','flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2 my-2');
+    const teacherName=typeof g.teacher==='string'?g.teacher:(g.teacher?.full_name||'Учитель не назначен');
+    const name=node('span',(g.name||'Группа')+' · '+teacherName);
+    const toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=Boolean(g.is_talk_club);toggle.setAttribute('aria-label','Группа Talk Club: '+(g.name||''));
+    toggle.onchange=async()=>{
+      if(liveEnabled){if(!repository){toggle.checked=Boolean(g.is_talk_club);notice('CRM-режим выбран, но сессия админа не подключена. Изменение не выполнено.');return}await runLive(()=>repository.setGroupTalkClub(g.id,toggle.checked),'Настройка группы обновлена.');renderGroupSettings();return}
+      g.is_talk_club=toggle.checked;groups=allGroups.filter(item=>item.is_talk_club);renderForms();previewNotice();
+    };
+    row.append(name,toggle);return row;
+  }):[node('p','Группы не найдены.','text-[13px] text-slate-500')]));
+}
+function renderForms(){
+  const priorLead=applicant.value, priorStudent=student.value, priorGroup=group.value;
+  applicant.replaceChildren(new Option('Выберите заявку',''));
+  leads.filter(l=>!l.archived&&!['assigned','closed'].includes(l.workflow_status)).forEach(l=>applicant.add(new Option(l.full_name+' · '+(l.level||'уровень не указан'),l.id)));
+  student.replaceChildren(new Option('Выберите профиль ученика',''));
+  students.forEach(s=>student.add(new Option(s.name||s.full_name,s.id)));
+  group.replaceChildren(new Option('Выберите группу',''));
+  groups.forEach(g=>group.add(new Option(g.name+' · '+g.teacher,g.id)));
+  if([...applicant.options].some(o=>o.value===priorLead))applicant.value=priorLead;
+  if([...student.options].some(o=>o.value===priorStudent))student.value=priorStudent;
+  if([...group.options].some(o=>o.value===priorGroup))group.value=priorGroup;
+  const selected=groups.find(g=>g.id===group.value);
+  teacher.replaceChildren(new Option(selected?.teacher||'Выберите группу'));
+  byId('assignment').querySelector('button[type="submit"]').disabled=!(applicant.value&&student.value&&group.value);
+}
+function card(lead){
+  const article=node('article','','record-card'),top=node('div','','record-top'),identity=node('div','','identity'),copy=node('div','');
+  const initials=(lead.full_name||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+  const label=lead.archived?'В архиве':({new:'Новая заявка',working:'В работе',assigned:'Зачислен',closed:'Закрыта'})[lead.workflow_status||'new']||'Новая заявка';
+  copy.append(node('h3',lead.full_name),node('p',(lead.level||'Уровень не указан')+' · '+label));
+  identity.append(node('span',initials,'initials'),copy);
+  const actions=node('div','','actions');
+  if(!lead.archived&&['new','working'].includes(lead.workflow_status)){
+    actions.append(button('Зачислить',()=>{applicant.value=lead.id;renderForms();focusOn(student)},'primary'));
+    if(lead.workflow_status==='new')actions.append(button('В работу',()=>updateLeadStatus(lead,'working','Статус обновлён.')));
+    actions.append(button('Закрыть',()=>updateLeadStatus(lead,'closed','Заявка закрыта.')));
+  }
+  actions.append(button(lead.archived?'Восстановить':'В архив',()=>updateLeadArchive(lead)));
+  const info=node('dl','','record-info');
+  const fields=[['Контакт',lead.contact],['Часовой пояс',lead.timezone],['Удобные дни',(lead.preferred_days||[]).join(', ')],['Удобное время',lead.preferred_time_of_day],['Пригласил(а)',lead.referrer_name],['Комментарий',lead.comment]];
+  if(lead.linked_student?.full_name||lead.linked_student_name)fields.push(['Профиль ученика',lead.linked_student?.full_name||lead.linked_student_name]);
+  if(lead.assigned_group?.name||lead.assigned_group_name)fields.push(['Группа',lead.assigned_group?.name||lead.assigned_group_name]);
+  if(lead.first_meeting_date)fields.push(['Первая встреча',lead.first_meeting_date]);
+  fields.forEach(([label,value])=>{const item=node('div','');item.append(node('dt',label),node('dd',value||'—'));info.append(item)});
+  top.append(identity,actions);article.append(top,info);return article;
+}
+function button(text,click,cls=''){
+  const control=node('button',text,cls);control.type='button';control.dataset.yorkAction=cls==='primary'?'ink':'secondary';control.onclick=click;return control;
+}
+function focusOn(field){field.scrollIntoView({block:'center'});field.focus({preventScroll:true})}
+function showTestLogin(){
+  byId('mode-label').textContent='Тестовая CRM · требуется вход';
+  const note=byId('mode-note');
+  note.className='rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-700';
+  note.replaceChildren();
+  const form=document.createElement('form');
+  form.className='flex flex-wrap items-end gap-2';
+  form.innerHTML='<label class="block text-[12px]">Email<input name="email" type="email" autocomplete="username" required class="mt-1 block rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px]"></label><label class="block text-[12px]">Пароль<input name="password" type="password" autocomplete="current-password" required class="mt-1 block rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px]"></label><button type="submit" data-york-action="ink" class="rounded-full bg-slate-900 px-4 py-2 text-[13px] font-semibold text-white">Войти в тестовую CRM</button><span data-test-login-status class="text-[12px]"></span>';
+  note.append(form);
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    const submit=form.querySelector('button[type="submit"]'),status=form.querySelector('[data-test-login-status]');
+    submit.disabled=true;status.textContent='Входим…';
+    const {error}=await window.supabase.auth.signInWithPassword({email:form.elements.email.value.trim(),password:form.elements.password.value});
+    form.elements.password.value='';
+    if(error){status.textContent='Не удалось войти: '+error.message;submit.disabled=false;return}
+    try{await reloadLive();note.className='rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] text-emerald-900';note.textContent='Подключено к изолированной тестовой CRM. Изменения не затрагивают рабочую базу.';}
+    catch(loadError){await window.supabase.auth.signOut();status.textContent='Не удалось загрузить Talk Club: '+(loadError.message||loadError);submit.disabled=false;}
+  };
+}
+async function startLive(){
+  const {client}=await window.YORK_ADMIN_SESSION.requireAdmin();
+  repository=window.createYorkTalkClubRepository(client);
+  await reloadLive();
+  setLocked(false);
+  renderForms();
+}
+function render(){
+  const active=leads.filter(l=>!l.archived), pending=active.filter(l=>['new','working'].includes(l.workflow_status));
+  byId('summary').textContent=(repository?'CRM':'Превью')+' · '+active.filter(l=>l.workflow_status==='new').length+' новых';
+  byId('metric-0').textContent=String(active.length);byId('caption-0').textContent=active.filter(l=>l.workflow_status==='new').length+' новых';
+  byId('metric-1').textContent=String(active.filter(l=>l.is_existing_student).length);
+  byId('metric-2').textContent=[...new Set(pending.map(l=>l.level).filter(Boolean))].sort((a,b)=>pending.filter(l=>l.level===b).length-pending.filter(l=>l.level===a).length)[0]||'—';
+  const clubCount=activeTalkClubStudentCount??allGroups.filter(g=>g.is_talk_club).reduce((sum,g)=>sum+(Number(g.members)||0),0);
+  byId('metric-3').textContent=String(clubCount);
+  byId('caption-3').textContent='Активные участники клуба';
+  const term=search.value.trim().toLocaleLowerCase('ru');
+  const matches=leads.filter(l=>(selectedLevel==='Все уровни'||levelKey(l.level)===levelKey(selectedLevel))&&(`${l.full_name} ${l.contact||''}`).toLocaleLowerCase('ru').includes(term));
+  statusButtons.forEach((b,i)=>{const key=statusKeys[i];const count=matches.filter(l=>key==='all'?!l.archived:key==='archive'?l.archived:!l.archived&&l.workflow_status===key).length;b.textContent=statusLabels[i]+' ('+count+')';b.setAttribute('aria-pressed',String(selectedStatus===key))});
+  levels.forEach(b=>b.setAttribute('aria-pressed',String(selectedLevel===b.textContent)));
+  const visible=matches.filter(l=>selectedStatus==='all'? !l.archived : selectedStatus==='archive'?l.archived:!l.archived&&l.workflow_status===selectedStatus);
+  byId('records').replaceChildren(...(visible.length?visible.map(card):[node('p','По выбранным фильтрам заявок нет.','empty-state')]));
+  renderForms();
+}
+levels.forEach(b=>b.onclick=()=>{selectedLevel=b.textContent;render()});
+statusButtons.forEach((b,i)=>b.onclick=()=>{selectedStatus=statusKeys[i];render()});
+search.oninput=render;group.onchange=renderForms;applicant.onchange=renderForms;student.onchange=renderForms;
+byId('manage-groups').onclick=()=>{renderGroupSettings();byId('groups-dialog').showModal()};
+byId('assignment').onsubmit=e=>{e.preventDefault();if(!applicant.value||!student.value||!group.value)return;if(liveEnabled&&!repository){notice('CRM-режим выбран, но сессия админа не подключена. Зачисление не выполнено.');return}const lead=leads.find(l=>l.id===applicant.value),studentRow=students.find(s=>s.id===student.value),groupRow=groups.find(g=>g.id===group.value);byId('confirm-info').textContent=(lead?.full_name||'Заявка')+' → '+(studentRow?.name||studentRow?.full_name||'Ученик')+' → '+groupLabel(groupRow);byId('confirm').reset();byId('confirm-dialog').showModal()};
+byId('cancel-confirm').onclick=()=>byId('confirm-dialog').close();
+byId('confirm').onsubmit=async e=>{e.preventDefault();const lead=leads.find(l=>l.id===applicant.value);if(!lead)return;const date=byId('first-date').value;if(!date){notice('Укажите дату начала участия.');return}const todayMsk=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow'}).format(new Date());if(date<todayMsk){notice('Дата начала участия не может быть в прошлом по МСК.');return}if(repository){const saved=await runLive(()=>repository.assignToExistingStudent({leadId:lead.id,studentId:student.value,groupId:group.value,firstMeetingDate:date}),'Ученик подключён к Talk Club.');if(saved){byId('confirm-dialog').close();selectedStatus='all';render()}return}lead.workflow_status='assigned';lead.linked_student_name=students.find(s=>s.id===student.value)?.name||'Пример ученика';lead.assigned_group_name=groups.find(g=>g.id===group.value)?.name||'Пример группы';lead.first_meeting_date=date;byId('confirm-dialog').close();selectedStatus='all';render();previewNotice()};
+render();
+setLocked(true);
+startLive().catch(error=>{byId('mode-label').textContent='CRM · нет подключения';notice('Не удалось загрузить заявки Talk Club: '+(error?.message||'проверьте соединение.'))});
+</script></body></html>

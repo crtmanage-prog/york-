@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест на уровень · YORK! CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="admin-preview-system.css">
+  <style>
+    body{background:#f3f4f7;font-family:'Golos Text',sans-serif;color:#1c1c1c}
+    h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:700}
+    .shell{min-height:calc(100vh - 32px);border-radius:36px;background:rgba(246,247,250,.92);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 35px #0000000f;overflow:hidden}
+    .glass-control{background:rgba(255,255,255,.38);border:1px solid rgba(210,214,222,.65);backdrop-filter:blur(18px);border-radius:999px}
+    .result-card{background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:24px;box-shadow:0 8px 28px #1c1c1c0b}
+    .pill{border:1px solid #e7e8eb;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;white-space:nowrap}
+    .pill[aria-pressed="true"]{background:#1c1c1c;color:white;border-color:#1c1c1c}
+    .secondary{border:1px solid #e5e6e8;background:white;border-radius:999px;padding:8px 14px;font-size:13px;color:#3d3d3d}
+    .lime{background:#d2e739;border:1px solid #d2e739;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:#1c1c1c}
+    .ink{background:#1c1c1c;border:1px solid #1c1c1c;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:white}
+    .meter{height:6px;border-radius:999px;background:#f0f1f2;overflow:hidden}.meter>span{display:block;height:100%;border-radius:inherit;background:#d2e739}
+    @media(max-width:767px){.shell{border-radius:24px}.header-profile{display:none}}
+  </style>
+</head>
+<body class="min-h-screen p-2 md:p-4">
+  <div class="shell flex">
+    <script src="admin-preview-sidebar.js"></script>
+    <div class="flex min-w-0 flex-1 flex-col overflow-y-auto">
+      <header class="flex h-[76px] shrink-0 items-center justify-between gap-3 px-4 md:px-8" data-purpose="top-header">
+        <div class="glass-control flex items-center gap-1 p-1">
+          <button class="rounded-full bg-carbon-ink px-3.5 py-1.5 text-[13px] font-semibold text-white"><span class="mr-1">●</span>Admin</button>
+          <button class="rounded-full px-3 py-1.5 text-[13px] text-neutral-500">Teacher</button>
+          <button class="rounded-full px-3 py-1.5 text-[13px] text-neutral-500">Student</button>
+        </div>
+        <label class="hidden w-full max-w-[390px] md:block"><span class="sr-only">Поиск по тестам</span><input id="search" class="glass-control w-full px-4 py-2 text-[13px] outline-none" placeholder="Поиск по ученику или результату"></label>
+        <div class="flex items-center gap-3"><button class="glass-control flex h-10 w-10 items-center justify-center text-neutral-600" aria-label="Уведомления"><span class="material-symbols-outlined">notifications</span></button><div class="header-profile glass-control flex items-center gap-2 px-3 py-1.5"><div class="text-right"><div class="text-[13px] font-semibold">Екатерина Админ</div><div class="text-[12px] text-neutral-500">crm@york-school.ru</div></div><span class="grid h-9 w-9 place-items-center rounded-full bg-neon-lime text-[13px] font-bold">ЕА</span></div></div>
+      </header>
+      <main class="mx-auto w-full max-w-[1360px] space-y-5 px-4 pb-10 pt-3 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div><nav class="mb-2 flex items-center gap-2 text-[13px] text-neutral-500"><a href="admin-overview-redesign-preview.html">Главная</a><span>/</span><a href="admin-students-redesign-preview.html">Ученики</a><span>/</span><span class="text-neutral-700">Тест на уровень</span></nav><div class="flex flex-wrap items-center gap-3"><h1 class="text-[24px]">Результаты теста на уровень</h1><span id="data-source-label" class="rounded-full bg-neutral-100 px-3 py-1 text-[12px] text-neutral-600">Вход в CRM…</span></div><p id="data-source-description" class="mt-1 text-[13px] text-neutral-600">Загрузка результатов…</p></div>
+          <a hidden id="public-test" class="secondary" href="level-test.html" target="_blank" rel="noopener">Открыть тест ↗</a>
+        </div>
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Сводка результатов">
+          <article class="result-card p-5"><div class="text-[12px] font-semibold uppercase text-neutral-500">Всего результатов</div><div id="metric-total" class="mt-1 font-display text-[24px] font-bold">—</div></article>
+          <article class="result-card p-5"><div class="text-[12px] font-semibold uppercase text-neutral-500">Привязано к ученикам</div><div id="metric-linked" class="mt-1 font-display text-[24px] font-bold">—</div></article>
+          <article class="result-card p-5"><div class="text-[12px] font-semibold uppercase text-neutral-500">Нужно связать</div><div id="metric-unlinked" class="mt-1 font-display text-[24px] font-bold">—</div></article>
+        </section>
+        <section class="result-card space-y-4 p-4 md:p-5" aria-label="Фильтры результатов">
+          <div class="flex flex-wrap items-center justify-between gap-3"><div id="filters" class="flex flex-wrap gap-2"><button class="pill" data-filter="all" aria-pressed="true">Все</button><button class="pill" data-filter="unlinked" aria-pressed="false">Не привязаны</button><button class="pill" data-filter="linked" aria-pressed="false">Привязаны</button></div><label class="w-full max-w-[360px] md:hidden"><input id="search-mobile" class="w-full rounded-full border border-neutral-200 bg-white px-4 py-2 text-[13px]" placeholder="Поиск по ученику или результату"></label><span id="result-source-note" class="text-[12px] text-neutral-500"></span></div>
+          <div id="result-list" class="space-y-3"></div>
+        </section>
+        <p id="notice" role="status" class="min-h-5 text-[13px] text-emerald-700"></p>
+      </main>
+    </div>
+  </div>
+<script src="assets/admin-redesign-session.js?v=20261217-level1"></script>
+<script src="assets/admin-leveltest-data.js?v=20261217-level1"></script>
+<script>
+  (async () => {
+    const $ = id => document.getElementById(id);
+    const notice = $('notice');
+    const list = $('result-list');
+    const label = $('data-source-label');
+    const description = $('data-source-description');
+    const sourceNote = $('result-source-note');
+    const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const skillLevel = score => { const n=Number(score); if(!Number.isFinite(n)||n<1||n>5)return null; return ['A1','A2','B1','B2','C1'][Math.max(0,Math.min(4,Math.floor(n)-1))]; };
+    const formatLabel = value => ({express:'Быстрый старт',balance:'Комплексная проверка',deep:'Глубокая диагностика'})[value] || value || 'Формат не указан';
+    const reportStudentId = report => report.studentId || report.student_id || report.student?.id || null;
+    const reportDate = report => { const value=report.createdAt||report.created_at; if(!value)return 'Дата не указана'; const date=new Date(value.length===10?value+'T12:00:00+03:00':value); return Number.isNaN(date.getTime())?'Дата не указана':new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Moscow'}).format(date); };
+    const reportName = (report, student) => student?.name || student?.full_name || report.student?.name || report.fullName || report.trialRequest?.full_name || 'Результат без имени';
+    const reportContact = (report, student) => report.contact || student?.contact || student?.contact_telegram || student?.contact_phone || student?.contact_email || report.trialRequest?.contact_telegram || report.trialRequest?.contact_phone || report.trialRequest?.contact || '';
+    const skillsMarkup = report => { const labels={vocabulary:'Лексика',grammar:'Грамматика',reading:'Чтение',listening:'Аудирование',use:'Практика языка'}; return Object.entries(report.skills||{}).map(([key,value])=>{const n=Number(value),level=skillLevel(n),width=level?Math.max(0,Math.min(100,n/5*100)):0;return '<div class="grid grid-cols-[110px_1fr_42px] items-center gap-2 text-[12px]"><span class="text-neutral-500">'+safe(labels[key]||key)+'</span><div class="meter"><span style="width:'+width+'%"></span></div><span class="text-right">'+(level||'—')+'</span></div>';}).join(''); };
+    const params=new URLSearchParams(location.search);
+    const testing=params.get('db')==='test';
+    const environment=testing?'test':'production';
+    const crm=testing?'Тестовая CRM':'Рабочая CRM';
+    let focusedStudent=params.get('student');
+    let repository, reports=[], students=[], currentFilter=focusedStudent?'linked':'all';
+    document.querySelectorAll('nav a[href^="admin-"]').forEach(link=>{const url=new URL(link.href);url.searchParams.set('db',environment);link.href=url.href;});
+    if(testing)$('public-test').remove();
+    const setNotice = (message,error=false) => {notice.textContent=message;notice.className=`min-h-5 text-[13px] ${error?'text-rose-700':'text-emerald-700'}`;};
+    function render(){
+      const term=($('search').value||$('search-mobile').value).trim().toLocaleLowerCase('ru');
+      const visible=reports.filter(report=>{const id=reportStudentId(report);if(focusedStudent&&id!==focusedStudent)return false;if(currentFilter==='unlinked'&&id)return false;if(currentFilter==='linked'&&!id)return false;const student=students.find(item=>item.id===id)||report.student||null;return (reportName(report,student)+' '+reportContact(report,student)+' '+(report.level||'')).toLocaleLowerCase('ru').includes(term);});
+      $('metric-total').textContent=reports.filter(item=>!item.archived).length;
+      $('metric-linked').textContent=reports.filter(item=>!item.archived&&reportStudentId(item)).length;
+      $('metric-unlinked').textContent=reports.filter(item=>!item.archived&&!reportStudentId(item)).length;
+      document.querySelectorAll('#filters [data-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===currentFilter)));
+      list.replaceChildren();
+      if(!visible.length){const empty=document.createElement('p');empty.className='p-8 text-center text-[13px] text-neutral-500';empty.textContent='В CRM пока нет результатов для выбранного фильтра.';list.append(empty);return;}
+      for(const report of [...visible].sort((a,b)=>String(b.createdAt||b.created_at||'').localeCompare(String(a.createdAt||a.created_at||'')))){
+        const card=document.createElement('article');card.className='rounded-2xl border border-neutral-100 bg-white p-4 md:p-5';
+        const head=document.createElement('div');head.className='flex flex-wrap items-start justify-between gap-3';
+        const info=document.createElement('div');
+        const studentId=reportStudentId(report),student=students.find(item=>item.id===studentId)||report.student||null,contact=reportContact(report,student);
+        const name=document.createElement('h2');name.className='font-display text-[16px] font-bold';name.textContent=reportName(report,student);
+        const meta=document.createElement('p');meta.className='mt-1 text-[13px] text-neutral-500';meta.textContent=(report.level||'Уровень не указан')+' · '+formatLabel(report.format)+' · '+reportDate(report);
+        const association=document.createElement('p');association.className='mt-1 text-[12px] '+(studentId?'text-emerald-700':'text-amber-700');association.textContent=studentId?(student?'Привязан к ученику по ID профиля':'Связан с ID профиля; карточка ученика не найдена'):(contact?'Есть контакт, выберите профиль ученика':'Нет контакта или связи с заявкой');info.append(name,meta,association);
+        if(contact){const line=document.createElement('p');line.className='mt-1 text-[12px] text-neutral-500';line.textContent=contact;info.append(line);}
+        const score=document.createElement('div');score.className='rounded-full bg-neutral-100 px-3 py-1.5 text-[13px]';score.textContent=(skillLevel(report.overall)||report.level||'—')+' · '+(Number(report.overall)>=1&&Number(report.overall)<=5?Number(report.overall).toFixed(2)+' / 5':'балл не указан');head.append(info,score);
+        const skills=document.createElement('div');skills.className='mt-4 grid gap-2 sm:grid-cols-2';skills.innerHTML=skillsMarkup(report);
+        const actions=document.createElement('div');actions.className='mt-4 flex flex-wrap items-center gap-2';
+        if(!studentId&&!report.archived&&students.length){const select=document.createElement('select');select.className='rounded-full border border-neutral-200 bg-white px-3 py-2 text-[13px]';select.setAttribute('aria-label','Выбрать ученика для привязки');select.add(new Option('Выбрать ученика…',''));students.forEach(item=>select.add(new Option([item.name||item.full_name,item.contact].filter(Boolean).join(' · '),item.id)));const link=document.createElement('button');link.type='button';link.className='ink';link.textContent='Привязать к ученику';link.addEventListener('click',async()=>{if(!select.value){setNotice('Сначала выберите ученика.',true);return;}link.disabled=true;select.disabled=true;try{await repository.linkToStudent(report.id,select.value);const snapshot=await repository.load();reports=snapshot.reports;students=snapshot.students;render();setNotice('Результат привязан к профилю ученика.');}catch(error){setNotice(error.message||'Не удалось привязать результат.',true);link.disabled=false;select.disabled=false;}});actions.append(select,link);}
+        if(studentId){const link=document.createElement('a');link.className='secondary';link.href='admin-students-redesign-preview.html?db='+environment+'&student='+encodeURIComponent(studentId);link.textContent='Открыть карточку ученика';actions.append(link);}
+        if(!testing&&report.publicCode){const link=document.createElement('a');link.className='secondary';link.href='result.html?id='+encodeURIComponent(report.publicCode);link.target='_blank';link.rel='noopener';link.textContent='Полный отчёт';actions.append(link);}
+        card.append(head,skills,actions);list.append(card);
+      }
+    }
+    function clearFocus(){
+      if(!focusedStudent)return;
+      focusedStudent=null;
+      const url=new URL(location.href);url.searchParams.delete('student');history.replaceState(null,'',url);
+      description.textContent='Результаты учеников и гостей школы.';
+    }
+    document.querySelectorAll('#filters [data-filter]').forEach(button=>button.addEventListener('click',()=>{clearFocus();currentFilter=button.dataset.filter;render();}));
+    $('search').addEventListener('input',()=>{clearFocus();$('search-mobile').value=$('search').value;render();});
+    $('search-mobile').addEventListener('input',()=>{clearFocus();$('search').value=$('search-mobile').value;render();});
+    label.textContent=crm+' · подключение…';sourceNote.textContent='';
+    try {
+      if(!window.YORK_ADMIN_SESSION?.requireAdmin)throw new Error('Не загружен общий модуль входа администратора.');
+      const session=await window.YORK_ADMIN_SESSION.requireAdmin();if(session.environment!==environment)throw new Error('Среда входа не совпадает с выбранной базой.');repository=window.createYorkLevelTestRepository(session.client);
+      const snapshot=await repository.load();reports=snapshot.reports;students=snapshot.students;
+      label.textContent=crm+' · данные синхронизированы';
+      if(!testing)$('public-test').hidden=false;
+      description.textContent=focusedStudent?'Фильтр по ученику · '+(students.find(s=>s.id===focusedStudent)?.name||'Профиль не найден'):'Результаты учеников и гостей школы.';
+      render();
+    } catch(error) {label.textContent=crm+' недоступна';description.textContent='Подключитесь к админке и обновите страницу.';list.textContent=error.message||'Не удалось загрузить результаты теста.';setNotice(error.message||'Не удалось загрузить результаты теста.',true);}
+  })();
+</script>
+</body>
+</html>

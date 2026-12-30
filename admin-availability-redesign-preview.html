@@ -1,0 +1,718 @@
+<!DOCTYPE html><html class="h-full" lang="ru"><head>
+<link rel="icon" type="image/png" href="favicon-york.png">
+<link rel="apple-touch-icon" href="favicon-york.png">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>YORK! CRM — Занятость учителей</title>
+<!-- Google Fonts: Inter & Unbounded -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Golos Text', 'system-ui', 'sans-serif'],
+            display: ['Unbounded', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              lime: '#d2e739',
+              limeLight: '#e3f742',
+              limeDark: '#b4cc1e',
+              carbon: '#17181a',
+              cardBg: 'rgba(255, 255, 255, 0.72)',
+              glassBorder: 'rgba(255, 255, 255, 0.65)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom CSS for Liquid Glass and Micro-interactions -->
+<style data-purpose="custom-glass-effects">
+    .glass-canvas {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(246, 247, 250, 0.65) 100%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .lime-badge {
+      background: linear-gradient(135deg, rgb(227, 247, 66) 0%, rgb(210, 231, 57) 50%, rgb(180, 204, 30) 100%);
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.22);
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type"><style id="york-transparent-glass-header">
+/* Keep only the controls visible; the content scrolls beneath this glass layer. */
+div[class*="flex-1"][class*="flex-col"]:has(> header[data-purpose="top-header"]) { position: relative; }
+div[class*="overflow-y-auto"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: sticky !important; top: 0 !important; z-index: 40; margin-bottom: 0;
+
+  pointer-events: none;}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > header[data-purpose="top-header"] {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 40; width: 100%;
+}
+div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 96px !important; }
+header[data-purpose="top-header"] {
+  background: transparent !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] > *, header[data-purpose="top-header"] > * > * { pointer-events: auto; }
+header[data-purpose="top-header"] .glass-pill {
+  padding: 0 !important; gap: 4px !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+header[data-purpose="top-header"] .glass-pill > button,
+header[data-purpose="top-header"] input,
+header[data-purpose="top-header"] button:not(.lime-badge) {
+  background-color: rgba(255,255,255,.38) !important; background-image: none !important;
+  border: 1px solid rgba(210,214,222,.58) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] input { background-color: rgba(255,255,255,.32) !important; }
+header[data-purpose="top-header"] .flex.items-center.gap-3.pl-2 {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58); border-radius: 999px;
+  background: rgba(255,255,255,.34); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] button.lime-badge {
+  background: rgba(28,28,28,.88) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid rgba(28,28,28,.55) !important; border-radius: 999px !important; box-shadow: none !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+header[data-purpose="top-header"] button.lime-badge > span:first-child { background: #fff !important; }
+header[data-purpose="top-header"] .w-10.h-10.lime-badge {
+  background: rgba(210,231,57,.58) !important; border-color: rgba(210,214,222,.58) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+header[data-purpose="top-header"] .flex.items-center.gap-4 > button:hover { background-color: rgba(255,255,255,.56) !important; }
+@media (max-width: 767px) {
+  header[data-purpose="top-header"] { height: 68px !important; padding-inline: 16px !important; }
+  div[class*="overflow-hidden"]:has(> header[data-purpose="top-header"]) > main[class*="flex-1"] { padding-top: 80px !important; }
+}
+header[data-purpose="top-header"] kbd { display: none !important; }
+header[data-purpose="top-header"] input { padding-right: 16px !important; }
+header[data-purpose="top-header"] [data-profile] {
+  padding: 5px 7px 5px 12px !important; border: 1px solid rgba(210,214,222,.58) !important;
+  border-radius: 999px !important; background: rgba(255,255,255,.34) !important;
+  backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+header[data-purpose="top-header"] [data-profile] .profile-avatar,
+header[data-purpose="top-header"] [data-profile] > div:last-child {
+  background: rgba(210,231,57,.58) !important; border: 1px solid rgba(210,214,222,.58) !important;
+  box-shadow: none !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+</style><link rel="stylesheet" href="admin-preview-system.css">
+</head>
+<body class="bg-[#f0f2f5] text-[#17181a] font-sans antialiased select-none h-screen w-screen overflow-hidden p-3 md:p-5 flex">
+<!-- BEGIN: MainContainerCanvas -->
+<div class="glass-canvas w-full h-full rounded-3xl lg:rounded-[2.25rem] border border-white/80 shadow-[0_12px_45px_rgba(0,0,0,0.06)] flex overflow-hidden relative" data-purpose="crm-main-viewport">
+<!-- BEGIN: LeftDockSidebar -->
+<script src="admin-preview-sidebar.js?v=20261226-auth"></script>
+<!-- END: LeftDockSidebar -->
+<!-- BEGIN: ContentArea -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- BEGIN: FloatingHeader -->
+<header id="york-admin-header" class="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/60 bg-white/20 backdrop-blur-md" data-purpose="top-header">
+<!-- Role switcher pill -->
+<div class="flex items-center gap-1.5 p-1 glass-pill rounded-2xl shadow-sm">
+<button aria-pressed="true" class="lime-badge text-brand-carbon text-[13px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition-transform active:scale-95">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-carbon"></span>
+<span>Admin</span>
+</button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Teacher
+          </button>
+<button class="text-neutral-500 hover:text-neutral-900 text-[13px] font-medium px-3 py-1.5 rounded-xl transition-colors">
+            Student
+          </button>
+</div>
+<!-- Center Search Input -->
+<div class="w-96 relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+<input class="w-full bg-white/80 border border-white/80 focus:border-brand-carbon focus:ring-0 rounded-2xl pl-10 pr-4 py-2 text-[13px] text-neutral-800 placeholder-neutral-400 shadow-sm transition-all" placeholder="Поиск по учителям, ставкам, созвонам..." type="text">
+</div>
+<!-- Right Side: Notifications & User Profile -->
+<div class="flex items-center gap-4">
+<!-- Notification Bell -->
+<button aria-label="Уведомления" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-neutral-600 hover:text-brand-carbon relative hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-brand-carbon absolute top-2.5 right-2.5 border-2 border-white"></span>
+</button>
+<!-- Administrator Profile Badge -->
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="text-[13px] font-bold text-brand-carbon" data-admin-name>Администратор</span>
+<span class="text-[12px] text-neutral-400" data-admin-email></span>
+</div>
+<div class="w-10 h-10 rounded-2xl lime-badge flex items-center justify-center font-display font-bold text-[13px] text-brand-carbon shadow-sm border border-white">
+              <span data-admin-initials>—</span>
+            </div>
+</div>
+</div>
+</header>
+<!-- END: FloatingHeader -->
+<!-- BEGIN: ScrollableWorkspace -->
+<p id="admin-access-status" role="status" class="m-auto p-6 text-[13px]">Проверяем доступ…</p><main style="display:none" class="flex-1 overflow-y-auto px-8 py-6 space-y-7" data-purpose="teachers-content-scroll"><div class="flex flex-col w-full">
+<!-- Top Command & Breadcrumb Strip -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6"><div class="space-y-1.5">
+<div class="flex items-center gap-2 text-neutral-400 text-xs font-medium tracking-wide">
+<span>Главная</span>
+<span class="text-neutral-300 text-[12px]">/</span>
+<span>Команда школы</span>
+<span class="text-neutral-300 text-[12px]">/</span>
+<span class="text-neutral-800 font-semibold">Занятость учителей</span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="font-display font-extrabold text-[24px] text-brand-carbon tracking-tight">
+Занятость учителей
+</h1>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-xs font-bold whitespace-nowrap">• 4 активных графика • 5 учителей</span>
+</div>
+</div>
+<p class="text-xs text-neutral-500 leading-normal">
+Две недели вперёд: актуальные открытые окна, регулярные уроки и вводные созвоны.
+</p>
+</div>
+<div class="flex items-center gap-2.5 self-start lg:self-center">
+<button data-york-action="quick" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/80 border border-neutral-200/80 text-neutral-700 text-xs font-semibold shadow-sm hover:bg-white hover:text-neutral-900 transition-all transform active:scale-95 glass-pill" onclick="toggleFilterDrawer()">
+<span class="material-symbols-outlined text-[18px] text-neutral-500">tune</span>
+<span>Фильтр слотов</span>
+</button>
+<button data-york-action="quick-lime" class="lime-badge text-brand-carbon text-xs font-bold px-5 py-2.5 rounded-full shadow-sm hover:brightness-105 transition-all transform active:scale-95 flex items-center gap-2" onclick="triggerTgReminderAll()">
+<span class="material-symbols-outlined text-[18px] font-bold">send</span>
+<span>Запросить график в TG</span>
+</button>
+</div></div>
+<!-- Bento KPI Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 pb-7"><!-- Stat 1 -->
+<div class="glass-card bg-white/80 rounded-3xl p-5 border border-white/90 shadow-sm flex items-start justify-between">
+<div class="space-y-1.5">
+<span class="text-[12px] font-bold uppercase tracking-wider text-neutral-400">Всего часов доступно</span>
+<div class="text-[24px] font-display font-extrabold text-neutral-900 tracking-tight">114 ч.</div>
+<div class="text-[12px] text-emerald-700 font-semibold flex items-center gap-1 pt-0.5">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span>На 2 недели вперёд</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-neutral-100/90 text-neutral-800 flex items-center justify-center border border-neutral-200/50 shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">timelapse</span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="glass-card bg-white/80 rounded-3xl p-5 border border-white/90 shadow-sm flex items-start justify-between">
+<div class="space-y-1.5">
+<span class="text-[12px] font-bold uppercase tracking-wider text-neutral-400">Открыто окон</span>
+<div class="text-[24px] font-display font-extrabold text-neutral-900 tracking-tight">78 слотов</div>
+<div class="text-[12px] text-neutral-600 font-medium flex items-center gap-1.5 pt-0.5">
+<span class="w-2 h-2 rounded-full bg-brand-lime"></span>
+<span>Готовы к быстрой записи</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-lime-100/80 text-neutral-900 flex items-center justify-center border border-lime-200/60 shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">calendar_view_week</span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="glass-card bg-white/80 rounded-3xl p-5 border border-white/90 shadow-sm flex items-start justify-between">
+<div class="space-y-1.5">
+<span class="text-[12px] font-bold uppercase tracking-wider text-neutral-400">Занято уроками</span>
+<div class="text-[24px] font-display font-extrabold text-neutral-900 tracking-tight">24 урока</div>
+<div class="text-[12px] text-neutral-500 font-medium pt-0.5">
+18 регулярных • 6 вводных
+</div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-neutral-100/90 text-neutral-800 flex items-center justify-center border border-neutral-200/50 shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">assignment_turned_in</span>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="glass-card bg-white/80 rounded-3xl p-5 border border-white/90 shadow-sm flex items-start justify-between"><div class="space-y-1.5"><span class="text-[12px] font-bold uppercase tracking-wider text-neutral-400">Вводные созвоны</span><div class="text-[24px] font-display font-extrabold text-neutral-900 tracking-tight">6 созвонов</div><div class="text-[12px] text-emerald-700 font-semibold flex items-center gap-1 pt-0.5"><span class="material-symbols-outlined text-[15px]">check_circle</span><span>Все распределены</span></div></div><div class="w-12 h-12 rounded-2xl bg-neutral-100/90 text-neutral-800 flex items-center justify-center border border-neutral-200/50 shadow-sm shrink-0"><span class="material-symbols-outlined text-[22px]">video_camera_front</span></div></div></div>
+<!-- Interactive Legend Bar -->
+<div id="availability-legend" class="glass-card bg-white/80 rounded-2xl p-4 border border-white/90 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-5 text-xs">
+<span class="text-neutral-400 font-bold uppercase tracking-wider text-[12px]">Обозначения:</span>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded-md bg-neon-lime border border-white/80 shadow-sm"></span>
+<span class="text-brand-carbon font-semibold">свободен</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded-md bg-neon-lime border border-white/80 shadow-sm"></span>
+<span class="text-brand-carbon font-semibold">занят уроком</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded-md bg-purple-500 border border-white/40 shadow-sm"></span>
+<span class="text-brand-carbon font-semibold">пробный урок</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded-md bg-neutral-200/70 border border-neutral-300 shadow-sm"></span>
+<span class="text-neutral-500 font-medium">не отмечено</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
+<span class="material-symbols-outlined text-[16px] text-neutral-400">touch_app</span>
+<span>Нажмите на ячейку часа для быстрого назначения или блокировки</span>
+</div>
+</div>
+<!-- Teacher 1: Дарья Павлова -->
+<div data-record-list class="glass-card bg-white/80 rounded-3xl p-6 mb-6 border border-white/90 shadow-sm">
+<!-- Teacher Header Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-surface-container gap-4"><div class="flex items-center gap-3.5"><div class="w-12 h-12 rounded-2xl bg-amber-100/60 text-brand-carbon font-display text-[15px] font-bold flex items-center justify-center shrink-0">ДП</div><div><div class="flex items-center gap-2.5"><h2 class="font-display font-bold text-base text-brand-carbon">Дарья Павлова</h2><span class="text-xs text-neutral-400 font-normal">General English</span></div><p class="text-xs text-neutral-500 mt-0.5">3 свободных слота зафиксировано • В штате</p></div></div><div class="flex items-center gap-2"><button data-york-action="secondary" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white text-brand-carbon text-xs font-semibold border border-neutral-200/60 shadow-sm transition-all" onclick="openChat('Дарья Павлова')"><span class="material-symbols-outlined text-[16px] text-neutral-500">chat</span><span>Написать в TG</span></button><button class="w-8 h-8 rounded-full bg-white/80 hover:bg-white border border-neutral-200/60 flex items-center justify-center text-neutral-500 hover:text-brand-carbon transition-all shadow-sm" title="Карточка преподавателя"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></div>
+<!-- Schedule Grid Table -->
+<div class="pt-5 space-y-3.5 overflow-x-auto"><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Пн, 23 ноя</div><div class="text-[12px] font-medium text-neutral-400">1 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-700">6</span><span class="w-5 text-center text-neutral-700">7</span><span class="w-5 text-center text-neutral-700">8</span><span class="w-5 text-center text-neutral-700">9</span><span class="w-5 text-center text-neutral-700">10</span><span class="w-5 text-center text-neutral-700">11</span><span class="w-5 text-center text-neutral-700">12</span><span class="w-5 text-center text-neutral-700">13</span><span class="w-5 text-center text-neutral-700">14</span><span class="w-5 text-center text-neutral-700">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="16:00 — Свободно">16</span><span class="w-5 text-center text-neutral-700">17</span><span class="w-5 text-center text-neutral-700">18</span><span class="w-5 text-center text-neutral-700">19</span><span class="w-5 text-center text-neutral-700">20</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Вт, 24 ноя</div><div class="text-[12px] font-medium text-neutral-400">1 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-700">6</span><span class="w-5 text-center text-neutral-700">7</span><span class="w-5 text-center text-neutral-700">8</span><span class="w-5 text-center text-neutral-700">9</span><span class="w-5 text-center text-neutral-700">10</span><span class="w-5 text-center text-neutral-700">11</span><span class="w-5 text-center text-neutral-700">12</span><span class="w-5 text-center text-neutral-700">13</span><span class="w-5 text-center text-neutral-700">14</span><span class="w-5 text-center text-neutral-700">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="16:00 — Свободно">16</span><span class="w-7 h-7 rounded-lg bg-brand-carbon text-white text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" onclick="openLessonStudentModal({ studentName: 'Муслима Аманбаева', studentAvatar: 'МА', studentLevel: 'A1 Solo • Beginner', date: 'Вт, 24 ноя', time: '17:00 – 18:00', teacher: 'Дарья Павлова', teacherAvatar: 'ДП', format: 'Индивидуальный (SOLO)', topic: 'Unit 4: Travel &amp; Present Simple', tgUser: '@muslimaa_eng', saluteJazz: 'https://salutejazz.ru/calls/pavlova-room-48', vkReserve: 'https://vk.com/call/join/daria-reserve-backup', balanceText: '1 из 16 уроков (требует продления)', balanceAlert: true })" title="17:00 — Урок: Муслима Аманбаева">17</span><span class="w-5 text-center text-neutral-700">18</span><span class="w-5 text-center text-neutral-700">19</span><span class="w-5 text-center text-neutral-700">20</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Ср, 25 ноя</div><div class="text-[12px] font-medium text-neutral-400">1 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-700">6</span><span class="w-5 text-center text-neutral-700">7</span><span class="w-5 text-center text-neutral-700">8</span><span class="w-5 text-center text-neutral-700">9</span><span class="w-5 text-center text-neutral-700">10</span><span class="w-5 text-center text-neutral-700">11</span><span class="w-5 text-center text-neutral-700">12</span><span class="w-5 text-center text-neutral-700">13</span><span class="w-5 text-center text-neutral-700">14</span><span class="w-5 text-center text-neutral-700">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="16:00 — Свободно">16</span><span class="w-5 text-center text-neutral-700">17</span><span class="w-5 text-center text-neutral-700">18</span><span class="w-5 text-center text-neutral-700">19</span><span class="w-5 text-center text-neutral-700">20</span></div></div></div>
+</div>
+<!-- Teacher 2: Дарья Пархамович (Empty State with Action) -->
+<div data-record-list class="glass-card bg-white/80 rounded-3xl p-6 mb-6 border border-white/90 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-surface-container gap-4"><div class="flex items-center gap-3.5"><div class="w-12 h-12 rounded-2xl bg-purple-100/60 text-brand-carbon font-display text-[15px] font-bold flex items-center justify-center shrink-0">ДП</div><div><div class="flex items-center gap-2.5"><h2 class="font-display font-bold text-base text-brand-carbon">Дарья Пархамович</h2><span class="text-xs text-neutral-400 font-normal">Набор открыт</span></div><p class="text-xs text-neutral-500 mt-0.5">Новый преподаватель • Доступ к боту выдан</p></div></div><div class="flex items-center gap-2"><button data-york-action="secondary" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white text-brand-carbon text-xs font-semibold border border-neutral-200/60 shadow-sm transition-all" onclick="pingTeacher('Дарья Пархамович')"><span class="material-symbols-outlined text-[16px] text-neutral-500">notifications</span><span>Напомнить в боте</span></button></div></div>
+<!-- Empty schedule box -->
+<div class="py-10 flex flex-col items-center justify-center text-center"><div class="w-10 h-10 rounded-2xl bg-white/80 border border-neutral-200/60 flex items-center justify-center text-neutral-400 mb-2.5 shadow-sm"><span class="material-symbols-outlined text-[20px]">event_busy</span></div><p class="text-xs text-neutral-500 max-w-sm leading-relaxed">Учитель ещё не отметил доступность на ближайшие две недели.</p></div>
+</div>
+<!-- Teacher 3: Софья (Софья Кравцова) - Rich 2-week Schedule -->
+<div data-record-list class="glass-card bg-white/80 rounded-3xl p-6 mb-6 border border-white/90 shadow-sm"><div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-surface-container gap-4"><div class="flex items-center gap-3.5"><div class="w-12 h-12 rounded-2xl bg-lime-100/80 text-brand-carbon font-display text-[15px] font-bold flex items-center justify-center shrink-0 border border-lime-200/60">СК</div><div><div class="flex items-center gap-2.5 flex-wrap"><h2 class="font-display font-bold text-base text-brand-carbon">Софья Кравцова</h2><span class="px-2 py-0.5 rounded-full bg-neon-lime/30 text-brand-carbon text-[12px] font-bold border border-lime-200/60">Топ-методист</span><span class="text-xs text-neutral-400 font-normal">Старший методист • рейтинг 4.95</span></div><p class="text-xs text-neutral-500 mt-0.5">108 свободных слотов • В штате</p></div></div><div class="flex items-center gap-2"><button data-york-action="secondary" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white text-brand-carbon text-xs font-semibold border border-neutral-200/60 shadow-sm transition-all" onclick="openChat('Софья Кравцова')"><span class="material-symbols-outlined text-[16px] text-neutral-500">chat</span><span>Написать в TG</span></button><button class="w-8 h-8 rounded-full bg-white/80 hover:bg-white border border-neutral-200/60 flex items-center justify-center text-neutral-500 hover:text-brand-carbon transition-all shadow-sm" title="Карточка преподавателя"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></div><div class="pt-5 space-y-3 overflow-x-auto"><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Пн, 23 ноя</div><div class="text-[12px] font-medium text-neutral-400">4 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-400">6</span><span class="w-5 text-center text-neutral-400">7</span><span class="w-5 text-center text-neutral-400">8</span><span class="w-5 text-center text-neutral-400">9</span><span class="w-5 text-center text-neutral-400">10</span><span class="w-5 text-center text-neutral-400">11</span><span class="w-5 text-center text-neutral-400">12</span><span class="w-5 text-center text-neutral-400">13</span><span class="w-5 text-center text-neutral-400">14</span><span class="w-5 text-center text-neutral-400">15</span><span class="w-5 text-center text-neutral-400">16</span><span class="w-5 text-center text-neutral-400">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="18:00 — Свободно">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="19:00 — Свободно">19</span><span class="w-5 text-center text-neutral-400">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="21:00 — Свободно">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="22:00 — Свободно">22</span><span class="w-5 text-center text-neutral-400">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Вт, 24 ноя</div><div class="text-[12px] font-medium text-neutral-400">6 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-400">6</span><span class="w-5 text-center text-neutral-400">7</span><span class="w-5 text-center text-neutral-400">8</span><span class="w-5 text-center text-neutral-400">9</span><span class="w-5 text-center text-neutral-400">10</span><span class="w-5 text-center text-neutral-400">11</span><span class="w-5 text-center text-neutral-400">12</span><span class="w-5 text-center text-neutral-400">13</span><span class="w-5 text-center text-neutral-400">14</span><span class="w-5 text-center text-neutral-400">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="16:00 — Свободно">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="17:00 — Свободно">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="18:00 — Свободно">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="19:00 — Свободно">19</span><span class="w-5 text-center text-neutral-400">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="21:00 — Свободно">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="22:00 — Свободно">22</span><span class="w-5 text-center text-neutral-400">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Ср, 25 ноя</div><div class="text-[12px] font-medium text-neutral-400">8 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-400">6</span><span class="w-5 text-center text-neutral-400">7</span><span class="w-5 text-center text-neutral-400">8</span><span class="w-5 text-center text-neutral-400">9</span><span class="w-5 text-center text-neutral-400">10</span><span class="w-5 text-center text-neutral-400">11</span><span class="w-5 text-center text-neutral-400">12</span><span class="w-5 text-center text-neutral-400">13</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="14:00 — Свободно">14</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="15:00 — Свободно">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="16:00 — Свободно">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="17:00 — Свободно">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="18:00 — Свободно">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="19:00 — Свободно">19</span><span class="w-5 text-center text-neutral-400">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="21:00 — Свободно">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="22:00 — Свободно">22</span><span class="w-5 text-center text-neutral-400">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Чт, 26 ноя</div><div class="text-[12px] font-medium text-neutral-400">18 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">6</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">7</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">8</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">9</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">10</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">11</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">12</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">13</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">14</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">19</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">22</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Сб, 28 ноя</div><div class="text-[12px] font-medium text-neutral-400">16 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">6</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">7</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">8</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">9</span><span class="w-7 h-7 rounded-lg bg-brand-carbon text-white text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" onclick="openLessonStudentModal({ studentName: 'Аделя Сафина', studentAvatar: 'АС', studentLevel: 'A2 Solo • Pre-Intermediate', date: 'Сб, 28 ноя', time: '10:00 – 11:00', teacher: 'Софья Кравцова', teacherAvatar: 'СК', format: 'Индивидуальный (SOLO)', topic: 'Unit 7: Daily Routines &amp; Irregular Verbs', tgUser: '@adelya_saf', saluteJazz: 'https://salutejazz.ru/calls/sofia-york', vkReserve: 'https://vk.com/call/join/sofia-reserve', balanceText: '6 из 12 уроков (активен)', balanceAlert: false })" title="10:00 — Урок: Аделя Сафина">10</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">11</span><span class="w-7 h-7 rounded-lg bg-brand-carbon text-white text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" onclick="openLessonStudentModal({ studentName: 'Кирилл Романов', studentAvatar: 'КР', studentLevel: 'B1 Solo • Intermediate', date: 'Сб, 28 ноя', time: '12:00 – 13:00', teacher: 'Софья Кравцова', teacherAvatar: 'СК', format: 'Индивидуальный (SOLO)', topic: 'Unit 11: Business English &amp; Negotiations', tgUser: '@kirill_romanov', saluteJazz: 'https://salutejazz.ru/calls/sofia-york', vkReserve: 'https://vk.com/call/join/sofia-reserve', balanceText: '3 из 8 уроков (активен)', balanceAlert: false })" title="12:00 — Урок: Кирилл Романов">12</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">13</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">14</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">19</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">22</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Пн, 30 ноя</div><div class="text-[12px] font-medium text-neutral-400">4 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-400">6</span><span class="w-5 text-center text-neutral-400">7</span><span class="w-5 text-center text-neutral-400">8</span><span class="w-5 text-center text-neutral-400">9</span><span class="w-5 text-center text-neutral-400">10</span><span class="w-5 text-center text-neutral-400">11</span><span class="w-5 text-center text-neutral-400">12</span><span class="w-5 text-center text-neutral-400">13</span><span class="w-5 text-center text-neutral-400">14</span><span class="w-5 text-center text-neutral-400">15</span><span class="w-5 text-center text-neutral-400">16</span><span class="w-5 text-center text-neutral-400">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="18:00 — Свободно">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="19:00 — Свободно">19</span><span class="w-5 text-center text-neutral-400">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="21:00 — Свободно">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="22:00 — Свободно">22</span><span class="w-5 text-center text-neutral-400">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Вт, 1 дек</div><div class="text-[12px] font-medium text-neutral-400">6 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-400">6</span><span class="w-5 text-center text-neutral-400">7</span><span class="w-5 text-center text-neutral-400">8</span><span class="w-5 text-center text-neutral-400">9</span><span class="w-5 text-center text-neutral-400">10</span><span class="w-5 text-center text-neutral-400">11</span><span class="w-5 text-center text-neutral-400">12</span><span class="w-5 text-center text-neutral-400">13</span><span class="w-5 text-center text-neutral-400">14</span><span class="w-5 text-center text-neutral-400">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="16:00 — Свободно">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="17:00 — Свободно">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="18:00 — Свободно">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="19:00 — Свободно">19</span><span class="w-5 text-center text-neutral-400">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="21:00 — Свободно">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="22:00 — Свободно">22</span><span class="w-5 text-center text-neutral-400">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Ср, 2 дек</div><div class="text-[12px] font-medium text-neutral-400">8 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-400">6</span><span class="w-5 text-center text-neutral-400">7</span><span class="w-5 text-center text-neutral-400">8</span><span class="w-5 text-center text-neutral-400">9</span><span class="w-5 text-center text-neutral-400">10</span><span class="w-5 text-center text-neutral-400">11</span><span class="w-5 text-center text-neutral-400">12</span><span class="w-5 text-center text-neutral-400">13</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="14:00 — Свободно">14</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="15:00 — Свободно">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="16:00 — Свободно">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="17:00 — Свободно">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="18:00 — Свободно">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="19:00 — Свободно">19</span><span class="w-5 text-center text-neutral-400">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="21:00 — Свободно">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" title="22:00 — Свободно">22</span><span class="w-5 text-center text-neutral-400">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Чт, 3 дек</div><div class="text-[12px] font-medium text-neutral-400">18 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">6</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">7</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">8</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">9</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">10</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">11</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">12</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">13</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">14</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">19</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">22</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1 border-b border-neutral-100/80"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Пт, 4 дек</div><div class="text-[12px] font-medium text-neutral-400">10 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-5 text-center text-neutral-400">6</span><span class="w-5 text-center text-neutral-400">7</span><span class="w-5 text-center text-neutral-400">8</span><span class="w-5 text-center text-neutral-400">9</span><span class="w-5 text-center text-neutral-400">10</span><span class="w-5 text-center text-neutral-400">11</span><span class="w-5 text-center text-neutral-400">12</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">13</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">14</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">19</span><span class="w-5 text-center text-neutral-400">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">22</span><span class="w-5 text-center text-neutral-400">23</span></div></div><div class="flex items-center gap-6 min-w-[760px] py-1"><div class="w-28 shrink-0"><div class="text-xs font-bold text-brand-carbon">Сб, 5 дек</div><div class="text-[12px] font-medium text-neutral-400">16 своб.</div></div><div class="flex items-center gap-4 flex-1 text-xs text-brand-carbon font-medium"><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">6</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">7</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">8</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">9</span><span class="w-7 h-7 rounded-lg bg-brand-carbon text-white text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" onclick="openLessonStudentModal({ studentName: 'Аделя Сафина', studentAvatar: 'АС', studentLevel: 'A2 Solo • Pre-Intermediate', date: 'Сб, 28 ноя', time: '10:00 – 11:00', teacher: 'Софья Кравцова', teacherAvatar: 'СК', format: 'Индивидуальный (SOLO)', topic: 'Unit 7: Daily Routines &amp; Irregular Verbs', tgUser: '@adelya_saf', saluteJazz: 'https://salutejazz.ru/calls/sofia-york', vkReserve: 'https://vk.com/call/join/sofia-reserve', balanceText: '6 из 12 уроков (активен)', balanceAlert: false })" title="10:00 — Урок: Аделя Сафина">10</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">11</span><span class="w-7 h-7 rounded-lg bg-brand-carbon text-white text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform" onclick="openLessonStudentModal({ studentName: 'Кирилл Романов', studentAvatar: 'КР', studentLevel: 'B1 Solo • Intermediate', date: 'Сб, 28 ноя', time: '12:00 – 13:00', teacher: 'Софья Кравцова', teacherAvatar: 'СК', format: 'Индивидуальный (SOLO)', topic: 'Unit 11: Business English &amp; Negotiations', tgUser: '@kirill_romanov', saluteJazz: 'https://salutejazz.ru/calls/sofia-york', vkReserve: 'https://vk.com/call/join/sofia-reserve', balanceText: '3 из 8 уроков (активен)', balanceAlert: false })" title="12:00 — Урок: Кирилл Романов">12</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">13</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">14</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">15</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">16</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">17</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">18</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">19</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">20</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">21</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">22</span><span class="w-7 h-7 rounded-lg bg-neon-lime text-brand-carbon text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform">23</span></div></div></div></div>
+<!-- Teacher 4: Софья Демо (Empty State with Action) -->
+<div data-record-list class="rounded-3xl bg-surface-container-lowest shadow-sm p-6 mb-8">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-surface-container gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-2xl bg-orange-100 text-carbon-ink font-headline-md text-headline-md flex items-center justify-center font-bold">
+          СД
+        </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md text-carbon-ink font-bold">Софья Демо</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[12px] font-medium">Вводные &amp; Demo</span>
+</div>
+<p class="text-on-surface-variant text-[12px] mt-0.5">Вводные уроки • Ожидание расписания</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button data-york-action="secondary" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container text-carbon-ink text-label-sm font-label-sm hover:bg-surface-container-high transition-all" onclick="pingTeacher('Софья Демо')">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span>
+<span>Напомнить в боте</span>
+</button>
+</div>
+</div>
+<div class="py-10 flex flex-col items-center justify-center text-center">
+<div class="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center text-secondary mb-3">
+<span class="material-symbols-outlined text-[24px]">event_busy</span>
+</div>
+<p class="text-body-md text-on-surface-variant max-w-md">
+        Учитель ещё не отметил доступность на ближайшие две недели.
+      </p>
+<button data-york-action="ink" class="mt-3 text-label-sm font-label-sm text-carbon-ink underline underline-offset-4 hover:text-primary transition-colors" onclick="pingTeacher('Софья Демо')">
+        Отправить уведомление с ссылкой на календарь →
+      </button>
+</div>
+</div>
+<!-- Interactive Modal for Booking / Slot Quick Action -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-carbon-ink/40 backdrop-blur-md hidden transition-opacity duration-200" id="slotActionModal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-3xl p-6 shadow-xl space-y-4">
+<div class="flex items-center justify-between pb-3 border-b border-surface-container">
+<div>
+<h3 class="font-headline-md text-headline-md text-carbon-ink font-bold" id="slotModalTitle">Слот 18:00</h3>
+<p class="text-on-surface-variant text-[12px]" id="slotModalSubtitle">Софья Кравцова • Чт, 26 ноя</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary hover:text-carbon-ink" onclick="closeSlotModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="space-y-3 pt-1">
+<button data-york-action="ink" class="w-full p-3.5 rounded-2xl bg-neon-lime text-carbon-ink flex items-center justify-between font-label-sm text-label-sm shadow-sm hover:brightness-105 transition-all" onclick="assignLessonAction('regular')">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Назначить регулярного ученика</span>
+</div>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full p-3.5 rounded-2xl bg-surface-container-low text-carbon-ink flex items-center justify-between font-label-sm text-label-sm hover:bg-surface-container transition-all" onclick="assignLessonAction('demo')">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px]">star</span>
+<span>Поставить пробный урок (Demo)</span>
+</div>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full p-3.5 rounded-2xl bg-surface-container-low text-carbon-ink flex items-center justify-between font-label-sm text-label-sm hover:bg-surface-container transition-all" onclick="assignLessonAction('block')">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px]">block</span>
+<span>Заблокировать окно</span>
+</div>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Inline Script for Visual Micro-Interactions -->
+<script>
+    function triggerTgReminderAll() {
+      showNoticeToast('Запрос не отправлен: подключение к Telegram отсутствует в этом макете.');
+    }
+
+    function pingTeacher(name) {
+      showNoticeToast(`Напоминание для ${name} не отправлено: макет не подключён к Telegram.`);
+    }
+
+    function openChat(name) {
+      showNoticeToast(`Диалог с ${name} не открыт: в макете нет реального контакта.`);
+    }
+
+    function toggleFilterDrawer() {
+      showNoticeToast('Фильтр появится после подключения данных преподавателей.');
+    }
+
+    // Attach click listener to active slots for booking simulation
+    document.querySelectorAll('[data-slot-action]').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const hour = this.innerText;
+        const title = this.getAttribute('title') || 'Слот ' + hour + ':00';
+        document.getElementById('slotModalTitle').innerText = 'Слот ' + hour + ':00';
+        document.getElementById('slotModalSubtitle').innerText = title;
+        document.getElementById('slotActionModal').classList.remove('hidden');
+      });
+    });
+
+    function closeSlotModal() {
+      document.getElementById('slotActionModal').classList.add('hidden');
+    }
+
+    function assignLessonAction(type) {
+      closeSlotModal();
+      showNoticeToast('Изменение слота не сохранено: макет не подключён к расписанию.');
+    }
+
+    function showNoticeToast(text) {
+      const toast = document.getElementById('toastNotification');
+      const msg = document.getElementById('toastMessage');
+      if (toast && msg) {
+        msg.innerText = text;
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        setTimeout(() => {
+          toast.classList.add('translate-y-24', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2800);
+      }
+    }
+  </script>
+</div></main>
+<!-- END: ScrollableWorkspace -->
+</div>
+<!-- END: ContentArea -->
+</div>
+<!-- END: MainContainerCanvas -->
+<!-- BEGIN: ToastNotification -->
+<!-- BEGIN: AddTeacherModal -->
+<div class="fixed inset-0 z-50 items-center justify-center p-4 bg-neutral-900/40 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-200 hidden" id="addTeacherModal" onclick="if(event.target === this) closeAddTeacherModal()">
+<div class="glass-card bg-white/90 backdrop-blur-2xl border border-white/80 rounded-3xl p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-lg w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-all duration-200" id="addTeacherModalContainer">
+<!-- Header -->
+<div class="flex items-start justify-between gap-4 pb-4 border-b border-neutral-100/90">
+<div>
+<h3 class="font-display font-bold text-xl text-brand-carbon tracking-tight">Добавить нового учителя</h3>
+<p class="text-xs text-neutral-500 mt-1 leading-normal">Внесение преподавателя в штат, настройка ставок и ссылок на видеосвязь</p>
+</div>
+<button class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-neutral-400 hover:text-brand-carbon hover:bg-white transition-all shrink-0" onclick="closeAddTeacherModal()" title="Закрыть" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Form -->
+<form class="mt-5 space-y-4" id="addTeacherForm" onsubmit="handleAddTeacherSubmit(event)">
+<!-- ФИО -->
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherName">ФИО преподавателя *</label>
+<input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-xs text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" id="newTeacherName" placeholder="Например: Анна Смирнова" required="" type="text">
+</div>
+<!-- Специализация -->
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherSpecialty">Специализация / Направление</label>
+<div class="relative">
+<select class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-xs font-medium text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm appearance-none cursor-pointer pr-10 transition-all" id="newTeacherSpecialty">
+<option value="General English">General English</option>
+<option value="Kids &amp; Teens">Kids &amp; Teens</option>
+<option value="Talk Club / Speaking">Talk Club / Speaking</option>
+<option value="Вводные &amp; Demo уроки">Вводные &amp; Demo уроки</option>
+</select>
+<span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-500 text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Контакты: Telegram & Телефон -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherTelegram">Telegram</label>
+<input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-xs text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" id="newTeacherTelegram" placeholder="@anna_eng" type="text">
+</div>
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherPhone">Телефон</label>
+<input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-xs text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" id="newTeacherPhone" placeholder="+7 (999) 000-00-00" type="tel">
+</div>
+</div>
+<!-- Основная ссылка на созвон -->
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherCallLink">Основная ссылка на созвон (SaluteJazz) *</label>
+<input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-xs text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" id="newTeacherCallLink" placeholder="https://salutejazz.ru/calls/..." required="" type="url">
+</div>
+<!-- Запасная ссылка -->
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherBackupLink">Запасная ссылка (VK Звонки)</label>
+<input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-xs text-brand-carbon font-medium focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" id="newTeacherBackupLink" placeholder="https://vk.com/call/join/..." type="url">
+<p class="text-[12px] text-neutral-400 flex items-center gap-1 pt-0.5">
+<span class="material-symbols-outlined text-[13px]">info</span>
+          Показывается ученикам при сбое основной связи
+        </p>
+</div>
+<!-- Ставки SOLO и CREW -->
+<div class="grid grid-cols-2 gap-3">
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherRateSolo">Ставка SOLO, ₽/ч</label>
+<div class="relative">
+<input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm transition-all pr-12" id="newTeacherRateSolo" type="number" value="600">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽ / ч</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="newTeacherRateCrew">Ставка CREW, ₽/ч</label>
+<div class="relative">
+<input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm transition-all pr-12" id="newTeacherRateCrew" type="number" value="500">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽ / ч</span>
+</div>
+</div>
+</div>
+<!-- Статус готовности к набору -->
+<div class="flex items-center gap-3 pt-1">
+<input checked="" class="w-4 h-4 rounded text-brand-carbon focus:ring-0 border-neutral-300 cursor-pointer" id="newTeacherActive" type="checkbox">
+<label class="text-xs text-neutral-600 font-medium cursor-pointer select-none" for="newTeacherActive">
+          Открыт к новым ученикам (отображать в реестре распределения)
+        </label>
+</div>
+<!-- Modal Actions -->
+<div class="flex items-center justify-end gap-2.5 pt-4 border-t border-neutral-100/90">
+<button data-york-action="secondary" class="px-4 py-2.5 rounded-full border border-neutral-300 hover:border-neutral-800 text-xs font-semibold text-neutral-700 hover:text-neutral-900 transition-all glass-pill" onclick="closeAddTeacherModal()" type="button">
+          Отмена
+        </button>
+<button data-york-action="lime" class="lime-badge text-brand-carbon font-bold text-xs px-5 py-2.5 rounded-full shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+<span>Сохранить преподавателя</span>
+</button>
+</div>
+</form>
+</div>
+</div><div aria-hidden="true" class="fixed inset-0 z-50 items-center justify-center p-4 bg-neutral-900/40 backdrop-blur-md transition-all duration-200 hidden" id="editTeacherModal" onclick="if(event.target === this) closeEditTeacherModal()"><div class="glass-card bg-white/90 backdrop-blur-2xl border border-white/80 rounded-3xl p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-lg w-full max-h-[90vh] overflow-y-auto transform transition-all duration-200" id="editTeacherModalContainer"><div class="flex items-start justify-between gap-4 pb-4 border-b border-neutral-100/90"><div><h3 class="font-display font-bold text-xl text-brand-carbon tracking-tight">Редактировать учителя</h3><p class="text-xs text-neutral-500 mt-1 leading-normal">Управление ссылками на онлайн-комнаты, запасными каналами и ставками оплаты</p></div><button class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-neutral-400 hover:text-brand-carbon hover:bg-white transition-all shrink-0" onclick="closeEditTeacherModal()" title="Закрыть" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button></div><form class="mt-5 space-y-4" id="modalEditTeacherForm" onsubmit="handleEditTeacherSubmit(event)"><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalTeacherName">Преподаватель</label><input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-4 py-2.5 text-xs text-brand-carbon font-semibold focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" id="modalTeacherName" required="" type="text" value="Дарья Павлова"></div><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalCallLink">Основная ссылка на созвон (SaluteJazz)</label><div class="relative flex items-center"><input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl pl-4 pr-11 py-2.5 text-xs font-medium text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" id="modalCallLink" placeholder="https://salutejazz.ru/calls/..." required="" type="url" value="https://salutejazz.ru/calls/pavlova-room-48"><button class="absolute right-3 text-neutral-400 hover:text-brand-carbon p-1" onclick="copyToClipboard(document.getElementById('modalCallLink').value)" title="Копировать" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button></div></div><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalBackupLink">Запасная ссылка (VK Звонки)</label><div class="relative flex items-center"><input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl pl-4 pr-11 py-2.5 text-xs font-medium text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm placeholder-neutral-400 transition-all" id="modalBackupLink" placeholder="https://vk.com/call/join/..." type="url" value="https://vk.com/call/join/daria-reserve-backup"><button class="absolute right-3 text-neutral-400 hover:text-brand-carbon p-1" onclick="copyToClipboard(document.getElementById('modalBackupLink').value)" title="Копировать" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button></div><p class="text-[12px] text-neutral-400 flex items-center gap-1 pt-0.5"><span class="material-symbols-outlined text-[13px]">info</span>Показывается преподавателю и ученикам при сбое связи</p></div><div class="grid grid-cols-2 gap-3"><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalRateSolo">Ставка SOLO, ₽/ч</label><div class="relative"><input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm transition-all pr-12" id="modalRateSolo" type="number" value="600"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽ / ч</span></div></div><div class="space-y-1.5"><label class="block text-[12px] font-bold uppercase tracking-wider text-neutral-500" for="modalRateCrew">Ставка CREW, ₽/ч</label><div class="relative"><input class="w-full bg-white/90 border border-neutral-200/90 rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-brand-carbon focus:border-brand-carbon focus:ring-0 shadow-sm transition-all pr-12" id="modalRateCrew" type="number" value="500"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽ / ч</span></div></div></div><div class="flex items-center gap-3 pt-1"><input checked="" class="w-4 h-4 rounded text-brand-carbon focus:ring-0 border-neutral-300 cursor-pointer" id="modalTeacherActive" type="checkbox"><label class="text-xs text-neutral-600 font-medium cursor-pointer select-none" for="modalTeacherActive">Применить ставки ко всем запланированным урокам</label></div><div class="flex items-center justify-end gap-2.5 pt-4 border-t border-neutral-100/90"><button data-york-action="secondary" class="px-4 py-2.5 rounded-full border border-neutral-300 hover:border-neutral-800 text-xs font-semibold text-neutral-700 hover:text-neutral-900 transition-all glass-pill whitespace-nowrap" onclick="closeEditTeacherModal()" type="button">Отмена</button><button data-york-action="lime" class="lime-badge text-brand-carbon font-bold text-xs px-5 py-2.5 rounded-full shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 whitespace-nowrap" type="submit"><span class="material-symbols-outlined text-[16px] font-bold">check</span><span>Сохранить изменения</span></button></div></form></div></div>
+<!-- END: AddTeacherModal --><div aria-hidden="true" class="fixed inset-0 z-50 items-center justify-center p-4 bg-neutral-900/40 backdrop-blur-md transition-all duration-200 hidden" id="ratesRegulationModal" onclick="if(event.target === this) closeRatesRegulationModal()"><div class="glass-card bg-white/95 backdrop-blur-2xl border border-white/80 rounded-3xl p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] max-w-2xl w-full max-h-[90vh] overflow-y-auto transform transition-all duration-200"><div class="flex items-start justify-between gap-4 pb-4 border-b border-neutral-100/90"><div><div class="flex items-center gap-2 mb-1"><span class="w-7 h-7 rounded-xl bg-neutral-100 flex items-center justify-center text-brand-carbon"><span class="material-symbols-outlined text-[18px]">payments</span></span><h3 class="font-display font-extrabold text-xl text-brand-carbon tracking-tight">Ставки и регламент школы</h3></div><p class="text-xs text-neutral-500 leading-normal">Базовые тарифы оплаты занятий, правила расчёта и регламент проведения уроков</p></div><button class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-neutral-400 hover:text-brand-carbon hover:bg-white transition-all shrink-0" onclick="closeRatesRegulationModal()" title="Закрыть" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button></div><div class="mt-5 space-y-6"><div class="space-y-3"><div class="flex items-center justify-between"><span class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Базовые ставки за академический час (60 мин)</span><span class="text-[12px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/80 whitespace-nowrap">Действует с 01.09.2024</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"><div class="p-4 rounded-2xl bg-neutral-50/50 border border-neutral-200/80 relative space-y-2"><div class="flex items-center justify-between"><span class="font-display font-bold text-[13px] text-brand-carbon">Тариф SOLO</span><span class="text-[12px] font-semibold text-neutral-400">1-на-1</span></div><p class="text-[12px] text-neutral-500 leading-normal">Индивидуальные уроки (General, Teens, Business)</p><div class="flex items-center gap-2 pt-1"><div class="relative flex-1"><input class="w-full bg-white border border-neutral-200/90 rounded-xl px-3 py-2 text-xs font-bold text-brand-carbon focus:border-brand-carbon focus:ring-0 pr-10" id="defaultRateSolo" type="number" value="600"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽/ч</span></div></div></div><div class="p-4 rounded-2xl bg-neutral-50/50 border border-neutral-200/80 relative space-y-2"><div class="flex items-center justify-between"><span class="font-display font-bold text-[13px] text-brand-carbon">Тариф CREW</span><span class="text-[12px] font-semibold text-neutral-400">Группы 3+</span></div><p class="text-[12px] text-neutral-500 leading-normal">Групповые занятия и встречи разговорных клубов Talk Club</p><div class="flex items-center gap-2 pt-1"><div class="relative flex-1"><input class="w-full bg-white border border-neutral-200/90 rounded-xl px-3 py-2 text-xs font-bold text-brand-carbon focus:border-brand-carbon focus:ring-0 pr-10" id="defaultRateCrew" type="number" value="500"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-neutral-400">₽/ч</span></div></div></div></div></div><div class="space-y-3"><span class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Повышающие коэффициенты и надбавки</span><div class="space-y-2 text-xs"><div class="p-3 rounded-2xl border border-neutral-200/70 bg-white/60 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><div><span class="font-semibold text-brand-carbon">Старший методист / Ментор направления</span><p class="text-[12px] text-neutral-400">Курирование программы, ввод в строй новых преподавателей</p></div></div><span class="px-2.5 py-1 rounded-xl bg-neutral-100 font-bold text-brand-carbon text-[12px] whitespace-nowrap">+100 ₽ / ч</span></div><div class="p-3 rounded-2xl border border-neutral-200/70 bg-white/60 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><div><span class="font-semibold text-brand-carbon">Demo &amp; Пробные вводные уроки</span><p class="text-[12px] text-neutral-400">При конверсии в абонемент выше 60% по итогам месяца</p></div></div><span class="px-2.5 py-1 rounded-xl bg-lime-100 text-neutral-900 font-bold text-[12px] whitespace-nowrap">+200 ₽ / студент</span></div></div></div><div class="space-y-3"><span class="text-[12px] font-bold uppercase tracking-wider text-neutral-500">Регламент проведения онлайн-уроков</span><div class="p-4 rounded-2xl bg-neutral-50/50 border border-neutral-200/80 space-y-2.5 text-xs text-neutral-700"><div class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[16px] text-neutral-500 shrink-0 mt-0.5">videocam</span><span><strong>Подключение к занятию:</strong> вход в SaluteJazz за 2-3 минуты до старта. При сбое сети — мгновенный переход в запасную комнату VK Звонков.</span></div><div class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[16px] text-neutral-500 shrink-0 mt-0.5">fact_check</span><span><strong>Отметка в журнале CRM:</strong> статус проведенного урока необходимо проставить в течение 30 минут для начисления в ведомость.</span></div><div class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[16px] text-neutral-500 shrink-0 mt-0.5">schedule</span><span><strong>Перенос или отмена:</strong> допустимы не позднее чем за 3 часа до урока по согласованию со студентом и куратором.</span></div></div></div><div class="p-3.5 rounded-2xl bg-amber-100/60 border border-amber-200 text-amber-800 text-xs flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] shrink-0">event_repeat</span><span><strong>Памятка по выплатам:</strong> расчётные периоды — 1-е и 16-е число каждого месяца на основании подтвержденных журналов занятий.</span></div></div><div class="flex items-center justify-end gap-2.5 pt-4 mt-6 border-t border-neutral-100/90"><button data-york-action="secondary" class="px-4 py-2.5 rounded-full border border-neutral-300 hover:border-neutral-800 text-xs font-semibold text-neutral-700 hover:text-neutral-900 transition-all glass-pill whitespace-nowrap" onclick="closeRatesRegulationModal()" type="button">Отмена / Закрыть</button><button data-york-action="lime" class="lime-badge text-brand-carbon font-bold text-xs px-5 py-2.5 rounded-full shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 whitespace-nowrap" onclick="saveRatesRegulation()" type="button"><span class="material-symbols-outlined text-[16px] font-bold">check</span><span>Сохранить регламент</span></button></div></div></div><!-- BEGIN: StudentLessonDetailsModal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/40 backdrop-blur-md transition-all duration-200 hidden opacity-0 pointer-events-none" id="studentLessonModal" onclick="if(event.target === this) closeLessonStudentModal()" aria-hidden="true">
+  <div class="glass-card bg-white/85 backdrop-blur-2xl border border-white/90 rounded-3xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.1)] max-w-md w-full max-h-[90vh] overflow-y-auto transform scale-100 transition-all duration-200" id="studentLessonModalContainer"><div class="flex items-center justify-between pb-4 border-b border-neutral-200/50"><div><div class="flex items-center gap-2"><h3 class="font-display font-bold text-[16px] text-brand-carbon tracking-tight">Детали урока</h3><span class="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600 font-semibold text-[12px]" id="modalLessonFormatBadge">SOLO 60 мин</span></div><p class="text-xs text-neutral-400 mt-0.5" id="modalLessonDateTime">Сб, 28 ноя • 10:00 – 11:00</p></div><button class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-neutral-400 hover:text-brand-carbon hover:bg-white transition-all shadow-sm shrink-0" onclick="closeLessonStudentModal()" title="Закрыть" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button></div><div class="mt-4 space-y-3"><div class="p-3.5 rounded-2xl bg-neutral-50/50 border border-neutral-200/60 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl lime-badge text-brand-carbon font-display text-xs font-bold flex items-center justify-center shadow-sm shrink-0" id="modalStudentAvatar">МА</div><div><div class="flex items-center gap-2"><span class="font-display font-bold text-[13px] text-brand-carbon leading-snug" id="modalStudentName"><strong class="york-person-name">Муслима Аманбаева</strong></span></div><span class="text-[12px] font-medium text-neutral-400" id="modalStudentLevel">A1 Solo • Beginner</span></div></div><div class="text-right"><span class="text-[12px] uppercase font-bold tracking-wider text-neutral-400 block">Учитель</span><span class="text-xs font-semibold text-brand-carbon" id="modalLessonTeacherName"><strong class="york-person-name">Софья Кравцова</strong></span></div></div><div class="px-3.5 py-2.5 rounded-2xl bg-white/60 border border-neutral-200/50 flex items-center justify-between text-xs"><div class="flex items-center gap-2 text-neutral-500 truncate"><span class="material-symbols-outlined text-[16px] text-neutral-400 shrink-0">menu_book</span><span class="font-medium truncate text-brand-carbon" id="modalLessonTopic">Unit 4: Travel &amp; Present Simple</span></div><span class="text-[12px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/60 whitespace-nowrap shrink-0" id="modalLessonStatus">Подтверждён</span></div><div class="px-3.5 py-2.5 rounded-2xl border text-xs flex items-center justify-between gap-2" id="modalBalanceCard"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-amber-800">schedule</span><span class="font-medium text-neutral-700" id="modalBalanceText">Остался 1 урок из 16</span></div><span class="text-[12px] font-bold uppercase tracking-wider text-amber-800">Требует продления</span></div></div><div class="mt-4 pt-4 border-t border-neutral-200/50 space-y-2"><div class="grid grid-cols-2 gap-2"><button data-york-action="secondary" class="p-2 rounded-2xl bg-white/80 border border-neutral-200/70 hover:bg-white text-brand-carbon text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all" id="btnCopySalute" onclick="copyLessonUrl('salute')" type="button"><span class="material-symbols-outlined text-[16px] text-emerald-700">video_call</span><span class="truncate">SaluteJazz</span></button><button data-york-action="secondary" class="p-2 rounded-2xl bg-white/80 border border-neutral-200/70 hover:bg-white text-brand-carbon text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all" id="btnCopyReserve" onclick="copyLessonUrl('reserve')" type="button"><span class="material-symbols-outlined text-[16px] text-blue-600">call</span><span class="truncate">VK Звонки</span></button></div><button data-york-action="secondary" class="w-full p-2 rounded-2xl bg-white/80 border border-neutral-200/70 hover:bg-white text-brand-carbon text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95" id="btnStudentTg" onclick="openStudentTg()" type="button"><span class="material-symbols-outlined text-[16px] text-neutral-500">send</span><span>Написать в Telegram (<span id="modalTgUsername">@muslimaa_eng</span>)</span></button></div><div class="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-neutral-200/50"><button data-york-action="secondary" class="px-3.5 py-2 rounded-full border border-neutral-200 hover:border-neutral-800 text-xs font-semibold text-neutral-600 hover:text-brand-carbon transition-all glass-pill flex items-center gap-1.5" onclick="rescheduleLessonPrompt()" type="button"><span class="material-symbols-outlined text-[15px]">edit_calendar</span><span>Перенести</span></button><div class="flex items-center gap-2"><button data-york-action="secondary" class="px-3.5 py-2 rounded-full border border-neutral-200 hover:border-neutral-400 text-xs font-semibold text-neutral-600 transition-all glass-pill" onclick="closeLessonStudentModal()" type="button">Закрыть</button><button data-york-action="secondary" class="lime-badge text-brand-carbon font-bold text-xs px-4 py-2 rounded-full shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1 whitespace-nowrap" onclick="openStudentFullProfile()" type="button"><span>В профиль</span><span class="material-symbols-outlined text-[15px] font-bold">arrow_forward</span></button></div></div></div>
+</div>
+<!-- END: StudentLessonDetailsModal -->
+
+<!-- BEGIN: StudentModalLogic -->
+<script>
+  let currentLessonData = {};
+
+  function openLessonStudentModal(data) {
+    currentLessonData = data || {};
+    document.getElementById('modalStudentName').innerText = data.studentName || 'Ученик';
+    document.getElementById('modalStudentAvatar').innerText = data.studentAvatar || 'УЧ';
+    document.getElementById('modalStudentLevel').innerText = data.studentLevel || 'General English';
+    document.getElementById('modalLessonTeacherName').innerText = data.teacher || 'Преподаватель';
+    document.getElementById('modalTeacherAvatar').innerText = data.teacherAvatar || 'ПР';
+    document.getElementById('modalLessonDateTime').innerText = `${data.date} • ${data.time}`;
+    document.getElementById('modalLessonTopic').innerText = data.topic || 'Общий курс английского';
+    document.getElementById('modalBalanceText').innerText = data.balanceText || '8 из 8 уроков';
+    document.getElementById('modalTgUsername').innerText = data.tgUser || '@student';
+
+    const balanceCard = document.getElementById('modalBalanceCard');
+    if (data.balanceAlert) {
+      balanceCard.className = 'p-3.5 rounded-2xl bg-amber-100/60 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-3';
+    } else {
+      balanceCard.className = 'p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs flex items-center justify-between gap-3';
+    }
+
+    const modal = document.getElementById('studentLessonModal');
+    const container = document.getElementById('studentLessonModalContainer');
+    modal.classList.remove('hidden');
+    setTimeout(() => {
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      container.classList.remove('scale-95');
+      container.classList.add('scale-100');
+    }, 10);
+  }
+
+  function closeLessonStudentModal() {
+    const modal = document.getElementById('studentLessonModal');
+    const container = document.getElementById('studentLessonModalContainer');
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    container.classList.remove('scale-100');
+    container.classList.add('scale-95');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+    }, 200);
+  }
+
+  function copyLessonUrl(type) {
+    const url = type === 'salute' ? (currentLessonData.saluteJazz || 'https://salutejazz.ru') : (currentLessonData.vkReserve || 'https://vk.com/call');
+    navigator.clipboard.writeText(url).then(() => {
+      showToast('Ссылка на комнату урока скопирована');
+    }).catch(() => {
+      showToast('Скопировано: ' + url);
+    });
+  }
+
+  function openStudentTg() {
+    const username = (currentLessonData.tgUser || '@student').replace('@', '');
+    showToast(`Открытие чата с учеником t.me/${username}...`);
+  }
+
+  function rescheduleLessonPrompt() {
+    closeLessonStudentModal();
+    showToast(`Запущен мастер переноса урока для: ${currentLessonData.studentName}`);
+  }
+
+  function openStudentFullProfile() {
+    closeLessonStudentModal();
+    showToast(`Переход в профиль ученика ${currentLessonData.studentName}...`);
+  }
+</script>
+<!-- END: StudentModalLogic --><div class="fixed bottom-6 right-8 bg-brand-carbon text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none" id="toastNotification">
+<span class="material-symbols-outlined text-[18px] text-brand-lime">check_circle</span>
+<span id="toastMessage">Изменения сохранены!</span>
+</div>
+<!-- END: ToastNotification -->
+<!-- BEGIN: LogicScript -->
+<script data-purpose="teachers-page-interactivity">
+    // Mock Data Store for Teachers
+    const teachersData = {
+      "Дарья Павлова": {
+        name: "Дарья Павлова",
+        callLink: "https://salutejazz.ru/calls/dp-york",
+        backupLink: "https://vk.com/call/join/dp-york-reserve",
+        rateSolo: "600",
+        rateCrew: "500"
+      },
+      "Дарья Пархамович": {
+        name: "Дарья Пархамович",
+        callLink: "https://salutejazz.ru/calls/dparkh-york",
+        backupLink: "https://vk.com/call/join/dparkh-reserve",
+        rateSolo: "600",
+        rateCrew: "500"
+      },
+      "Софья Кравцова": {
+        name: "Софья Кравцова",
+        callLink: "https://salutejazz.ru/calls/sofia-york",
+        backupLink: "https://vk.com/call/join/sofia-reserve",
+        rateSolo: "600",
+        rateCrew: "500"
+      },
+      "Софья Демо": {
+        name: "Софья Демо",
+        callLink: "https://salutejazz.ru/calls/demo-york",
+        backupLink: "",
+        rateSolo: "450",
+        rateCrew: "550"
+      },
+      "Михаил Белов": {
+        name: "Михаил Белов",
+        callLink: "https://salutejazz.ru/calls/belov-york",
+        backupLink: "https://vk.com/call/join/belov-reserve",
+        rateSolo: "600",
+        rateCrew: "700"
+      }
+    };
+
+    function populateForm(name, callLink, backupLink, rateSolo, rateCrew) {
+      document.getElementById('teacherSelect').value = name;
+      document.getElementById('teacherNameInput').value = name;
+      document.getElementById('callLinkInput').value = callLink;
+      document.getElementById('backupLinkInput').value = backupLink;
+      document.getElementById('rateSoloInput').value = rateSolo;
+      document.getElementById('rateCrewInput').value = rateCrew;
+
+      // Scroll smoothly to form
+      document.querySelector('[data-purpose="edit-teacher-form-container"]').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    function handleTeacherSelect(selectedName) {
+      const data = teachersData[selectedName];
+      if (data) {
+        populateForm(data.name, data.callLink, data.backupLink, data.rateSolo, data.rateCrew);
+      }
+    }
+
+    function copyToClipboard(text) {
+      if (!text) {
+        showToast('Ссылка еще не задана');
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Ссылка скопирована в буфер');
+      }).catch(() => {
+        showToast('Не удалось скопировать');
+      });
+    }
+
+    function testCall() {
+      const url = document.getElementById('callLinkInput').value;
+      if (url) {
+        window.open(url, '_blank');
+      } else {
+        showToast('Укажите корректный URL ссылки');
+      }
+    }
+
+    function showSavedToast() {
+      showToast('Параметры преподавателя успешно сохранены');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.innerText = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+  </script>
+<!-- END: LogicScript -->
+
+
+<script src="assets/admin-redesign-session.js?v=20261226-profile"></script><script src="assets/admin-availability-data.js?v=20261226-sync"></script><script src="assets/admin-availability-page.js?v=20261226-auth"></script><script src="assets/admin-availability-preview.js?v=20261226-auth"></script>
+</body></html>
