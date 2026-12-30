@@ -127,7 +127,16 @@ ym(111997160,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
     </a>
   </div>
 
-  <a class="admin-link" href="admin.html">Я админ</a>
+  <a class="admin-link" id="admin-entry" href="admin-overview-redesign-preview.html">Я админ</a>
+  <script>
+    const adminEntry = document.getElementById('admin-entry');
+    const adminModes = new URLSearchParams(location.search).getAll('db');
+    if (adminModes.length) {
+      const adminUrl = new URL(adminEntry.href);
+      for (const mode of adminModes) adminUrl.searchParams.append('db', mode);
+      adminEntry.href = adminUrl.href;
+    }
+  </script>
 
   <hr class="divider">
 
