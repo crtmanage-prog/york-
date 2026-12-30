@@ -72,6 +72,44 @@
     }
   }
 
+  function getProductionCaptcha(host) {
+    if (isTestDatabase) return Promise.resolve(null);
+    return new Promise(resolve => {
+      let script;
+      let widget;
+      let settled = false;
+      const timeout = setTimeout(() => finish(null), 12000);
+      function finish(token) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
+        if (widget !== undefined) root.turnstile?.remove(widget);
+        script?.remove();
+        resolve(token);
+      }
+      function render() {
+        if (settled) return;
+        try {
+          widget = root.turnstile.render(host, {
+            sitekey: '0x4AAAAAAFS9YWfpfkbW7laY',
+            appearance: 'interaction-only',
+            callback: finish,
+            'error-callback': () => finish(null),
+            'expired-callback': () => finish(null)
+          });
+        } catch (_) {
+          finish(null);
+        }
+      }
+      if (root.turnstile) return render();
+      script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.onload = render;
+      script.onerror = () => finish(null);
+      document.head.append(script);
+    });
+  }
+
   function requestLogin(client) {
     return new Promise((resolve, reject) => {
       let dialog = document.getElementById('york-preview-admin-login');
@@ -85,6 +123,12 @@
         document.body.append(dialog);
       }
       const form = dialog.querySelector('form'), status = dialog.querySelector('[role="status"]');
+      let captchaHost = form.querySelector('[data-admin-captcha]');
+      if (!captchaHost) {
+        captchaHost = document.createElement('div');
+        captchaHost.setAttribute('data-admin-captcha', '');
+        status.before(captchaHost);
+      }
       const cancel = dialog.querySelector('[data-cancel]'), submit = form.querySelector('[type="submit"]');
       const cleanup = () => { form.removeEventListener('submit', onSubmit); cancel.removeEventListener('click', onCancel); dialog.removeEventListener('cancel', onDialogCancel); };
       const onCancel = () => { cleanup(); dialog.close(); reject(new Error('Вход отменён.')); };
@@ -94,7 +138,13 @@
         const credentials = Object.fromEntries(new FormData(form));
         form.elements.password.value = '';
         try {
-          const { error } = await client.auth.signInWithPassword({ email: String(credentials.email || '').trim(), password: String(credentials.password || '') });
+          const captchaToken = await getProductionCaptcha(captchaHost);
+          if (!dialog.open) return;
+          const { error } = await client.auth.signInWithPassword({
+            email: String(credentials.email || '').trim(),
+            password: String(credentials.password || ''),
+            options: captchaToken ? { captchaToken } : undefined
+          });
           credentials.password = '';
           if (error) throw error;
           cleanup(); dialog.close(); resolve();
@@ -102,6 +152,8 @@
           credentials.password = '';
           status.textContent = error.message || 'Не удалось войти в админку.';
           submit.disabled = false;
+        } finally {
+          credentials.password = '';
         }
       };
       form.addEventListener('submit', onSubmit); cancel.addEventListener('click', onCancel); dialog.addEventListener('cancel', onDialogCancel);
