@@ -1527,6 +1527,14 @@ function getCaptchaToken(box){
 <style>.msk-note{background:#F3F8DC;border:1.5px solid #D2E739;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4;color:#1C1C1C}</style>
 <link rel="stylesheet" href="assets/homework-feedback-stickers.css">
 <script src="assets/homework-feedback-stickers.js"></script>
+<script src="assets/lesson-pay.js"></script>
+<style>
+  .btn.lesson-confirm-button,
+  .btn.lesson-confirm-button:hover,
+  .btn.lesson-confirm-button:active {
+    box-shadow: none;
+  }
+</style>
 <script src="assets/homework-edit.js"></script>
 <link rel="stylesheet" href="assets/teacher-winter.css">
 <style>.york-holiday{position:relative;isolation:isolate;overflow:hidden;background:#dceeff!important;color:#21486a!important;box-shadow:inset 0 0 0 1px #b2d5f3}.york-holiday-label{position:absolute;right:5px;bottom:5px;color:#326a98;font-size:15px;line-height:1;pointer-events:none;animation:york-holiday-fall 5s ease-in-out infinite}.york-holiday:nth-child(even) .york-holiday-label{animation-delay:-2s}.york-holiday::after{content:"";position:absolute;inset:-50% 0 0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 22% 30%,white 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,white 0 1px,transparent 2px);background-size:100% 50%;animation:york-holiday-snow 7s linear infinite}@keyframes york-holiday-fall{0%{transform:translateY(-14px);opacity:0}25%,75%{opacity:.9}100%{transform:translateY(4px);opacity:0}}@keyframes york-holiday-snow{to{transform:translateY(50%)}}@media(prefers-reduced-motion:reduce){.york-holiday-label,.york-holiday::after{animation:none}}</style>
@@ -2256,6 +2264,13 @@ async function enterApp(user){
   updateTopbarTitle('overview');
   document.getElementById('lsTimezone').innerHTML = timezoneOptionsHtml(teacherViewTz());
   await loadLessons();
+  if (location.hash === '#lesson-checks') {
+    goTab('lessons');
+    historyCollapsed = false;
+    renderTeacherHistoryList();
+    const history = document.getElementById('lessonHistory');
+    if (history?.offsetHeight) history.scrollIntoView({block:'start'});
+  }
   renderOverview();
   setupTelegramBlock();
   await setupNotifBell();
@@ -2668,14 +2683,14 @@ function renderOvAvail(){
     <div class="ov-foot"><span>На неделе</span><b>${weekHours} ч открыто</b></div>`;
 }
 function ovMonthPay(){
-  const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), 1), end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-  const rs = (currentProfile && Number(currentProfile.rate_solo)) || 500, rc = (currentProfile && Number(currentProfile.rate_crew)) || 600;
+  const now = new Date(), { start, end } = getSalaryPeriodRange('month', now);
+  const rs = (currentProfile && Number(currentProfile.rate_solo)) || 600, rc = (currentProfile && Number(currentProfile.rate_crew)) || 500;
   let hours = 0, total = 0;
-  (window.__lessonsList || []).filter(l => (l.is_trial || l.student_id) && lessonCountsForPay(l) && isLessonPast(l)).forEach(l => {
+  paidTeacherSessions().forEach(l => {
     const d = new Date(l.lesson_date); if (d < start || d >= end) return;
     const st = l.is_trial ? null : (myStudents || []).find(s => s.id === l.student_id);
-    const h = (l.duration_minutes || 60) / 60;
-    hours += h; total += h * ((st && st.format === 'CREW') ? rc : rs);
+    const h = window.yorkPayMinutes(l) / 60;
+    hours += h; total += h * (isCrewLesson(l, st) ? rc : rs);
   });
   return { hours, total, rs, rc, month: new Date().toLocaleDateString('ru-RU', { month:'long', timeZone:SCHOOL_TZ }) };
 }
@@ -3799,21 +3814,38 @@ function isLessonPast(lesson){
 
 function computeRemaining(payment, allLessons){
   if (!payment) return null;
-  const linked = (allLessons || []).filter(l => l.payment_id === payment.id);
-  if (linked.length > 0){
-    // отменённые и перенесённые не считаются использованными — занятие возвращается в абонемент
-    const usedCount = linked.filter(l =>
-      isLessonPast(l) && l.status !== 'cancelled' && l.status !== 'rescheduled'
-    ).length;
-    return (payment.lessons_included || 0) - usedCount;
+  const completed = (allLessons || []).filter(l => l.payment_id === payment.id && l.status === 'completed' && !l.is_trial).length;
+  return Math.max(0, Number(payment.lessons_included || 0) - Math.max(completed, Number(payment.lessons_used || 0)));
+}
+
+function canConfirmLesson(l){
+  return l.status === 'upcoming' && !l.is_trial && !l.needs_reschedule && isLessonPast(l);
+}
+function confirmLessonButton(l){
+  return `<button type="button" class="btn btn-dark btn-sm lesson-confirm-button" onclick="confirmTeacherLesson(this,'${l.id}')"><span aria-hidden="true">✓</span> ${l.group_id ? 'Подтвердить группу' : 'Урок проведён'}</button>`;
+}
+async function confirmTeacherLesson(button,id){
+  const l = (window.__lessonsList || []).find(row => row.id === id);
+  if (!l || !canConfirmLesson(l) || button.disabled) return;
+  if (!confirm(l.group_id ? 'Подтвердить занятие всей группы и списать по одному уроку у участников?' : 'Подтвердить проведение и списать одно занятие с абонемента?')) return;
+  button.disabled = true;
+  try {
+    const {data,error} = await supabase.rpc('teacher_complete_lesson',{p_id:id,p_expected:l.lesson_date});
+    if (error || !data) throw new Error(error?.message || 'Проведение не подтверждено.');
+  } catch (e) {
+    alert(e.message || 'Проверьте соединение и обновите расписание.');
+  } finally {
+    await Promise.allSettled([loadLessons(), loadStudents()]);
+    button.disabled = false;
   }
-  return (payment.lessons_included || 0) - (payment.lessons_used || 0);
 }
 
 function lessonBadge(l){
   if (l.status === 'cancelled') return `<span class="badge" style="background:var(--panel); color:var(--ink-soft);">Отменён</span>`;
   if (l.status === 'rescheduled') return `<span class="badge" style="background:var(--panel); color:var(--ink-soft);">Перенесён</span>`;
   const past = isLessonPast(l);
+  if (canConfirmLesson(l)) return confirmLessonButton(l);
+  if (l.needs_reschedule) return '<span class="badge">Ждёт переноса</span>';
   if (past) return `<span class="badge badge-completed">${l.is_trial ? 'Пробный проведён' : '✅ Проведено'}</span>`;
   if (l.is_trial) return `<span class="badge badge-trial">🎓 Пробный</span>`;
   return `<span class="badge badge-upcoming">Предстоит</span>`;
@@ -4043,23 +4075,23 @@ document.addEventListener('click', (e) => {
   renderSalary();
 });
 
-function getSalaryPeriodRange(sel){
-  const now = new Date();
-  let start = null, end = null;
-  if (sel === 'month'){ start = new Date(now.getFullYear(), now.getMonth(), 1); end = new Date(now.getFullYear(), now.getMonth()+1, 1); }
-  else if (sel === 'lastmonth'){ start = new Date(now.getFullYear(), now.getMonth()-1, 1); end = new Date(now.getFullYear(), now.getMonth(), 1); }
-  else if (sel === 'year'){ start = new Date(now.getFullYear(), 0, 1); end = new Date(now.getFullYear()+1, 0, 1); }
-  return { start, end };
+function getSalaryPeriodRange(sel, now = new Date()){
+  const [year, month] = fmtDateKey(now).split('-').map(Number);
+  const monthStart = offset => new Date(Date.UTC(year, month - 1 + offset, 1) - 3 * 3600000);
+  if (sel === 'month') return { start: monthStart(0), end: monthStart(1) };
+  if (sel === 'lastmonth') return { start: monthStart(-1), end: monthStart(0) };
+  if (sel === 'year') return { start: monthStart(1 - month), end: monthStart(13 - month) };
+  return { start: null, end: null };
 }
 
-// единое правило "оплачивается ли учителю это занятие" — то же самое, что в
-// админке и в рассылке бота, чтобы цифры нигде не расходились. Перенесённые —
-// никогда (платится новый урок). Отменённые — только если явно помечено
-// pay_despite_cancel (разовое исключение вроде позднего отказа ученика).
-function lessonCountsForPay(l){
-  if (l.status === 'rescheduled') return false;
-  if (l.status === 'cancelled') return !!l.pay_despite_cancel;
-  return true;
+function paidTeacherSessions(){
+  const now = Date.now();
+  return window.yorkPaySessions((window.__lessonsList || []).filter(l =>
+    (l.is_trial || l.student_id) && window.yorkLessonPayable(l, now)));
+}
+
+function isCrewLesson(lesson, student){
+  return !lesson.is_trial && (Boolean(lesson.group_id) || student?.format === 'CREW');
 }
 
 function renderSalary(){
@@ -4067,11 +4099,11 @@ function renderSalary(){
   const { start, end } = getSalaryPeriodRange(sel);
   const noFilter = !start && !end;
 
-  const rateSolo = (currentProfile && currentProfile.rate_solo) ? Number(currentProfile.rate_solo) : 500;
-  const rateCrew = (currentProfile && currentProfile.rate_crew) ? Number(currentProfile.rate_crew) : 600;
+  const rateSolo = (currentProfile && currentProfile.rate_solo) ? Number(currentProfile.rate_solo) : 600;
+  const rateCrew = (currentProfile && currentProfile.rate_crew) ? Number(currentProfile.rate_crew) : 500;
   document.getElementById('salary-rate').textContent = `${rateSolo}₽ SOLO / ${rateCrew}₽ CREW`;
 
-  const lessons = (window.__lessonsList || []).filter(l => (l.is_trial || l.student_id) && lessonCountsForPay(l) && isLessonPast(l));
+  const lessons = paidTeacherSessions();
   const inRange = lessons.filter(l => {
     if (noFilter) return true;
     const d = new Date(l.lesson_date);
@@ -4084,8 +4116,8 @@ function renderSalary(){
   const summaryLines = [];
   const rows = inRange.map(l => {
     const student = l.is_trial ? null : myStudents.find(s => s.id === l.student_id);
-    const format = student ? student.format : 'SOLO'; // пробный всегда индивидуальный — считаем по ставке SOLO
-    const hours = (l.duration_minutes || 60) / 60;
+    const format = isCrewLesson(l, student) ? 'CREW' : 'SOLO'; // Talk Club и другие групповые уроки считаются по CREW.
+    const hours = window.yorkPayMinutes(l) / 60;
     const rate = format === 'CREW' ? rateCrew : rateSolo;
     const pay = hours * rate;
     totalHours += hours; total += pay;
@@ -4181,6 +4213,8 @@ function renderTeacherHistoryList(){
     let pill = `<span class="t-pill ${l.is_trial ? 'trial' : 'ok'}">${l.is_trial ? 'Пробный проведён' : 'Проведено'}</span>`;
     if (l.status === 'cancelled') pill = '<span class="t-pill">Отменён</span>';
     else if (l.status === 'rescheduled') pill = '<span class="t-pill">Перенесён</span>';
+    else if (canConfirmLesson(l)) pill = confirmLessonButton(l);
+    else if (l.needs_reschedule) pill = '<span class="t-pill">Ждёт переноса</span>';
     return `<div class="t-r hs-row">
       <div class="d"><b>${day}</b><small>${mon}</small></div>
       <div class="bar ${l.is_trial ? 'trial' : ''}"${studentBarStyle(l)}></div>
@@ -5063,6 +5097,11 @@ async function gzSave(id){
   function renderSch(){
     var box = $('mSch'); if (!box) return;
     var list = lessonsUpcoming(), today = fmtDateKey(new Date());
+    const pending = window.yorkPaySessions((window.__lessonsList || []).filter(canConfirmLesson))
+      .sort((a,b) => new Date(b.lesson_date) - new Date(a.lesson_date));
+    const awaiting = pending.length ? '<div class="m-sec">Ждут подтверждения</div>' + pending.map(l =>
+      '<div class="m-lesson"><b>' + esc(studentName(l)) + '</b><small> · ' + esc(fmtDate(l.lesson_date)) + ' ' + fmtTimeOnly(l.lesson_date) +
+      '</small><div class="m-la">' + confirmLessonButton(l) + '</div></div>').join('') : '';
     var byDay = {}; list.forEach(function(l){ (byDay[fmtDateKey(l.lesson_date)] = byDay[fmtDateKey(l.lesson_date)] || []).push(l); });
     if (!selDay) selDay = today;
     var wdN = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
@@ -5072,7 +5111,7 @@ async function gzSave(id){
       return '<button type="button" class="' + cls.trim() + ((key >= '2026-12-31' && key <= '2027-01-10') ? ' york-holiday' : '') + '" onclick="M.pickDay(\'' + key + '\')"><small>' + wdN[d.getDay()] + '</small><b>' + d.getDate() + '</b><i></i>' + ((key >= '2026-12-31' && key <= '2027-01-10') ? '<small class="york-holiday-label" role="img" aria-label="Нет занятий" title="Нет занятий">❄</small>' : '') + '</button>';
     }).join('') + '</div>';
     var keys = Object.keys(byDay).sort();
-    if (!keys.length){ box.innerHTML = strip + '<div class="m-empty"><span class="e">' + I.cal + '</span><b>Уроков пока нет</b><span>Новые занятия появятся здесь.</span></div>'; return; }
+    if (!keys.length){ box.innerHTML = strip + awaiting + '<div class="m-empty"><span class="e">' + I.cal + '</span><b>Уроков пока нет</b><span>Новые занятия появятся здесь.</span></div>'; return; }
     var out = keys.map(function(key){
       var ls = byDay[key], isToday = key === today;
       var head = '<div class="m-sec" id="mday-' + key + '">' + esc(dayLabel(key, isToday)) + '</div>';
@@ -5094,7 +5133,7 @@ async function gzSave(id){
       }).join('');
       return head + (isToday ? cards : '<div class="m-list">' + cards + '</div>');
     }).join('');
-    box.innerHTML = strip + out;
+    box.innerHTML = strip + awaiting + out;
   }
 
   /* ---------- Ученики ---------- */
@@ -5120,19 +5159,20 @@ async function gzSave(id){
   function renderPay(){
     var box = $('mPay'); if (!box || !$('salaryPeriod')) return;
     var sel = $('salaryPeriod').value, now = new Date();
-    var monthName = function(off){ var d = new Date(now.getFullYear(), now.getMonth() + off, 1); var n = d.toLocaleDateString('ru-RU', { month:'long' }); return n.charAt(0).toUpperCase() + n.slice(1); };
-    var range = getSalaryPeriodRange(sel === 'month' || sel === 'lastmonth' ? sel : 'month');
-    var rateSolo = (currentProfile && currentProfile.rate_solo) ? Number(currentProfile.rate_solo) : 500;
-    var rateCrew = (currentProfile && currentProfile.rate_crew) ? Number(currentProfile.rate_crew) : 600;
-    var inRange = (window.__lessonsList || []).filter(function(l){
-      if (!(l.is_trial || l.student_id) || !lessonCountsForPay(l)) return false;
+    var monthName = function(off){ var d = getSalaryPeriodRange(off ? 'lastmonth' : 'month', now).start; var n = d.toLocaleDateString('ru-RU', { month:'long', timeZone:SCHOOL_TZ }); return n.charAt(0).toUpperCase() + n.slice(1); };
+    var range = getSalaryPeriodRange(sel === 'month' || sel === 'lastmonth' ? sel : 'month', now);
+    var rateSolo = (currentProfile && currentProfile.rate_solo) ? Number(currentProfile.rate_solo) : 600;
+    var rateCrew = (currentProfile && currentProfile.rate_crew) ? Number(currentProfile.rate_crew) : 500;
+    var inRange = function(l){
       var d = new Date(l.lesson_date); return (!range.start || d >= range.start) && (!range.end || d < range.end);
-    });
-    var past = inRange.filter(isLessonPast).sort(function(a, b){ return new Date(b.lesson_date) - new Date(a.lesson_date); });
-    var pend = inRange.filter(function(l){ return !isLessonPast(l); }).sort(function(a, b){ return new Date(a.lesson_date) - new Date(b.lesson_date); });
+    };
+    var past = paidTeacherSessions().filter(inRange).sort(function(a, b){ return new Date(b.lesson_date) - new Date(a.lesson_date); });
+    var pend = window.yorkPaySessions((window.__lessonsList || []).filter(function(l){
+      return (l.is_trial || l.student_id) && l.status === 'upcoming' && !window.yorkLessonEnded(l) && inRange(l);
+    })).sort(function(a, b){ return new Date(a.lesson_date) - new Date(b.lesson_date); });
     var row = function(l, wait){
       var st = l.is_trial ? null : myStudents.find(function(s){ return s.id === l.student_id; });
-      var crew = st && st.format === 'CREW', hours = (l.duration_minutes || 60) / 60, pay = hours * (crew ? rateCrew : rateSolo);
+      var crew = isCrewLesson(l, st), hours = window.yorkPayMinutes(l) / 60, pay = hours * (crew ? rateCrew : rateSolo);
       var d = new Date(l.lesson_date), name = studentName(l);
       var dd = d.toLocaleDateString('ru-RU', { day:'numeric', timeZone:SCHOOL_TZ }), wd = d.toLocaleDateString('ru-RU', { weekday:'short', timeZone:SCHOOL_TZ }).replace('.', '');
       return '<div class="m-li' + (wait ? ' off' : '') + '"><div class="m-dt"><b>' + dd + '</b><small>' + wd + '</small></div><span class="m-stripe' + (l.is_trial ? ' t' : '') + '"' + studentBarStyle(l) + '></span>'
