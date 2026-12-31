@@ -2133,8 +2133,21 @@ async function setupNotifBell(){
   const list = document.getElementById('notifList');
   if (!btn || !panel) return;
 
-  const { data } = await supabase.from('cabinet_notifications').select('message, created_at').or('and(recipient_id.is.null,audience.in.(students,all)),recipient_id.eq.' + currentUser.id).order('created_at', { ascending: false }).limit(20);
-  const notifications = data || [];
+  const [legacy, campaigns] = await Promise.all([
+    supabase.from('cabinet_notifications').select('message, created_at')
+      .or('and(recipient_id.is.null,audience.in.(students,all)),recipient_id.eq.' + currentUser.id)
+      .order('created_at', { ascending: false }).limit(20),
+    supabase.from('notification_campaign_recipients').select('message_snapshot, sent_at')
+      .eq('profile_id', currentUser.id).eq('channel', 'cabinet').eq('status', 'sent')
+      .order('sent_at', { ascending: false }).limit(20)
+  ]);
+  const notifications = [
+    ...(legacy.data || []),
+    ...(campaigns.data || []).map(({ message_snapshot: message, sent_at }) => ({
+      message: [message?.title, message?.body].filter(Boolean).join('\n\n'),
+      created_at: sent_at
+    }))
+  ].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 20);
   const readAt = currentProfile.notifications_read_at ? new Date(currentProfile.notifications_read_at) : null;
   const hasUnread = notifications.some(n => !readAt || new Date(n.created_at) > readAt);
   window.__sNotifs = notifications; window.__sReadAt = readAt; window.__sHasUnread = hasUnread;

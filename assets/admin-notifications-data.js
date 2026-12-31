@@ -1,8 +1,8 @@
-/* Admin notification campaign draft adapter. It never dispatches messages. */
+/* Admin notification drafts and explicit publication. */
 (function (root) {
   'use strict';
 
-  const ALLOWED_CHANNELS = new Set(['cabinet']);
+  const ALLOWED_CHANNELS = new Set(['cabinet', 'telegram']);
   const MAX_RECIPIENTS = 500;
 
   function requireValue(value, label, max) {
@@ -37,14 +37,36 @@
       if (error) throw error;
       const campaigns = data || [];
       if (!campaigns.length) return campaigns;
-      const recipientsResult = await client.from('notification_campaign_recipients')
-        .select('campaign_id,profile_id,channel,status')
-        .in('campaign_id', campaigns.map(campaign => campaign.id))
-        .eq('channel', 'cabinet').eq('status', 'sent');
-      if (recipientsResult.error) throw recipientsResult.error;
       const counts = new Map();
-      (recipientsResult.data || []).forEach(row => counts.set(row.campaign_id, (counts.get(row.campaign_id) || 0) + 1));
-      return campaigns.map(campaign => ({ ...campaign, recipient_count: counts.get(campaign.id) || 0 }));
+      const published = campaigns.filter(campaign => campaign.status === 'sent').map(campaign => campaign.id);
+      if (published.length) {
+        const pageSize = 500;
+        for (let offset = 0; ; offset += pageSize) {
+          const { data: recipients, error: recipientError } = await client.from('notification_campaign_recipients')
+            .select('campaign_id,channel,status').in('campaign_id', published)
+            .order('id').range(offset, offset + pageSize - 1);
+          if (recipientError) throw recipientError;
+          for (const row of recipients || []) {
+            if (!counts.has(row.campaign_id)) counts.set(row.campaign_id, { cabinet: 0, telegram: 0 });
+            if (row.channel === 'cabinet' && row.status === 'sent') counts.get(row.campaign_id).cabinet++;
+            if (row.channel === 'telegram') counts.get(row.campaign_id).telegram++;
+          }
+          if ((recipients || []).length < pageSize) break;
+        }
+      }
+      return campaigns.map(campaign => {
+        const totals = counts.get(campaign.id);
+        return { ...campaign, cabinet_count: totals?.cabinet || 0, telegram_count: totals?.telegram || 0 };
+      });
+    }
+
+    async function loadTelegramAudience() {
+      const { data, error } = await client.rpc('admin_notification_telegram_audience');
+      if (error) {
+        if (['PGRST202', '42883'].includes(error.code)) return { available: false, profileIds: [] };
+        throw error;
+      }
+      return { available: data?.available === true, profileIds: Array.isArray(data?.profile_ids) ? data.profile_ids : [] };
     }
 
     async function saveDraft(input) {
@@ -84,11 +106,11 @@
     async function publishDraft(id) {
       const { data, error } = await client.rpc('admin_publish_notification_campaign', { p_campaign_id: id });
       if (error) throw error;
-      if (!data?.campaign_id || data.status !== 'sent') throw new Error('The cabinet notification was not published. Refresh and try again.');
+      if (!data?.campaign_id || data.status !== 'sent') throw new Error('Рассылка не опубликована. Обновите страницу и попробуйте ещё раз.');
       return data;
     }
 
-    return Object.freeze({ loadAddressBook, listCampaigns, saveDraft, deleteDraft, publishDraft });
+    return Object.freeze({ loadAddressBook, loadTelegramAudience, listCampaigns, saveDraft, deleteDraft, publishDraft });
   }
 
   root.YORK_NOTIFICATIONS_DATA = Object.freeze({ createRepository });

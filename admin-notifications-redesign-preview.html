@@ -282,7 +282,7 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
 <!-- Main 2-Column Interactive Workspace -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 <!-- LEFT COLUMN: Notification Composer (7 Cols) -->
-<div class="lg:col-span-12 flex flex-col gap-6">
+<div class="lg:col-span-7 flex flex-col gap-6">
 <div class="rounded-3xl p-6 lg:p-7 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col gap-6" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%); backdrop-filter: blur(24px) saturate(180%);">
 <!-- Step 1: Аудитория сообщения -->
 <div class="flex flex-col gap-3.5">
@@ -305,7 +305,11 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
 </div>
 <span class="text-[12px] font-bold uppercase tracking-wider text-neutral-400 whitespace-nowrap">Шаг 2 из 3</span>
 </div>
-<div id="notification-live-channels" class="text-[13px]">Кабинет ученика · Telegram и email отключены</div>
+<div id="notification-live-channels" class="flex flex-wrap gap-2 text-[13px]">
+<label class="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-2"><input type="checkbox" name="notification-channel" value="cabinet" checked>Кабинет ученика</label>
+<label class="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-2"><input type="checkbox" name="notification-channel" value="telegram" disabled aria-describedby="notification-telegram-status">Telegram</label>
+</div>
+<p id="notification-telegram-status" class="text-[12px] text-neutral-500">Проверяем доступность Telegram…</p>
 </div>
 <!-- Step 3: Шаблон и отправка -->
 <div class="flex flex-col gap-3.5 pt-2 border-t border-neutral-200/40">
@@ -367,6 +371,28 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
 <div class="flex flex-wrap gap-3"><button id="save-campaign" type="button" data-york-action="secondary" disabled>Сохранить черновик</button><button id="publish-campaign" type="button" data-york-action="ink" class="rounded-full bg-black text-white px-5 py-2" disabled>Опубликовать в кабинете</button></div>
 </div>
 </div>
+<aside class="flex flex-col gap-4 rounded-3xl border border-white bg-white/80 p-5 lg:sticky lg:top-2 lg:col-span-5" aria-labelledby="message-preview-heading">
+<h2 id="message-preview-heading" class="font-display text-[16px] font-bold text-neutral-900">Предпросмотр</h2>
+<section class="rounded-2xl border border-neutral-200 bg-[#e8ecef] p-3" aria-labelledby="telegram-preview-heading">
+<div class="flex items-center gap-2.5 rounded-xl bg-white p-2.5">
+<img src="favicon-32.png" width="32" height="32" alt="" class="shrink-0 rounded-full">
+<div class="min-w-0">
+<h3 id="telegram-preview-heading" class="text-[13px] font-semibold text-neutral-900">Telegram</h3>
+<p class="text-[12px] text-neutral-500">@weyorkonlinebot</p>
+</div>
+</div>
+<div class="mt-3 w-fit max-w-full rounded-2xl rounded-tl-sm bg-white px-3.5 py-3 text-[13px] text-neutral-900">
+<p id="notification-telegram-preview" class="whitespace-pre-wrap break-words">Введите тему и текст сообщения</p>
+</div>
+</section>
+<section class="rounded-2xl border border-neutral-200 bg-white p-4" aria-labelledby="cabinet-preview-heading">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-neutral-500" aria-hidden="true">notifications</span>
+<h3 id="cabinet-preview-heading" class="text-[13px] font-semibold text-neutral-900">Кабинет ученика</h3>
+</div>
+<p id="notification-cabinet-preview" class="mt-2 border-t border-neutral-100 pt-2 whitespace-pre-wrap break-words text-[13px] text-neutral-900">Введите тему и текст сообщения</p>
+</section>
+</aside>
 </div>
 <!-- BOTTOM SECTION: История и журнал оповещений -->
 <section class="rounded-3xl p-6 lg:p-7 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.03)] flex flex-col gap-5" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%); backdrop-filter: blur(24px) saturate(180%);">
@@ -388,6 +414,18 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
 
 
 <script>
+  const subjectInput = document.getElementById('msg-subject');
+  const bodyInput = document.getElementById('msg-body');
+  function updateNotificationPreview() {
+    const message = [subjectInput.value.trim(), bodyInput.value.trim()].filter(Boolean).join('\n\n')
+      || 'Введите тему и текст сообщения';
+    for (const id of ['notification-telegram-preview', 'notification-cabinet-preview']) {
+      document.getElementById(id).textContent = message;
+    }
+  }
+  subjectInput.addEventListener('input', updateNotificationPreview);
+  bodyInput.addEventListener('input', updateNotificationPreview);
+
   function showNotificationPreviewStatus(message) {
     const status = document.getElementById('notification-preview-status');
     if (!status) return;
@@ -405,8 +443,9 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
     const title = button.textContent.trim();
     if (notificationTemplates[title]) button.addEventListener('click', () => {
       const [subject, body] = notificationTemplates[title];
-      document.getElementById('msg-subject').value = subject;
-      document.getElementById('msg-body').value = body;
+      subjectInput.value = subject;
+      bodyInput.value = body;
+      updateNotificationPreview();
       showNotificationPreviewStatus(`Выбран шаблон «${title}». Заполните поля в фигурных скобках перед публикацией.`);
     });
     if (title.startsWith('+{')) button.addEventListener('click', () => {
@@ -416,10 +455,11 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
       const end = field.selectionEnd ?? start;
       field.setRangeText(token, start, end, 'end');
       field.focus();
+      updateNotificationPreview();
     });
   });
 </script>
 <script src="assets/admin-redesign-session.js?v=20261227-cabinet"></script>
-<script src="assets/admin-notifications-data.js?v=20261227-cabinet"></script>
-<script src="assets/admin-notifications-live.js?v=20261227-cabinet"></script>
+<script src="assets/admin-notifications-data.js?v=20270102-telegram"></script>
+<script src="assets/admin-notifications-live.js?v=20270102-telegram"></script>
 </body></html>
