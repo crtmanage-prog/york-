@@ -75,32 +75,41 @@
     header.append(source);
 
     const alerts = $('div', 'grid gap-3 md:grid-cols-3');
+    const positiveColor = 'text-emerald-700';
     const alertCards = [
-      { title: `Новые заявки · ${count.format(newLeads)}`, detail: `${trialInbox} пробных · ${talkInbox} Talk Club`, href: talkInbox && !trialInbox ? 'admin-talk-club-redesign-preview.html' : 'admin-applications-redesign-preview.html', label: 'Разобрать' },
-      { title: `К продлению · ${count.format(renewalCount)}`, detail: 'Остаток не более одного урока', href: 'admin-finances-redesign-preview.html', label: 'Открыть оплаты' },
-      { title: `Уроки сегодня · ${count.format(todaysLessons.length)}`, detail: upcoming ? `Ближайший · ${dateTimeFormatter.format(new Date(upcoming.lesson_date))}` : 'Ближайших уроков нет', href: 'admin-schedule-redesign-preview.html', label: 'Расписание' }
+      { title: 'Новые заявки', total: newLeads, href: talkInbox && !trialInbox ? 'admin-talk-club-redesign-preview.html' : 'admin-applications-redesign-preview.html', label: 'Разобрать' },
+      { title: 'К продлению', total: renewalCount, detail: 'Остаток не более одного урока', href: 'admin-finances-redesign-preview.html', label: 'Открыть оплаты' },
+      { title: 'Уроки сегодня', total: todaysLessons.length, detail: upcoming ? `Ближайший · ${dateTimeFormatter.format(new Date(upcoming.lesson_date))}` : 'Ближайших уроков нет', href: 'admin-schedule-redesign-preview.html', label: 'Расписание' }
     ];
     for (const item of alertCards) {
       const card = $('article', 'flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-neutral-200/70 bg-white/80 p-4');
       const textBox = $('div', 'min-w-0');
-      textBox.append($('h2', 'text-[15px] font-semibold text-neutral-900', item.title), $('p', 'mt-1 text-[12px] text-neutral-500', item.detail));
+      const isInbox = item === alertCards[0];
+      const heading = $('h2', 'text-[15px] font-semibold text-neutral-900', item.title + ' · ');
+      heading.append($('span', isInbox ? positiveColor : '', count.format(item.total)));
+      const detail = $('p', 'mt-1 text-[12px] text-neutral-500', item.detail);
+      if (isInbox) detail.append($('span', positiveColor, count.format(trialInbox)), ' пробных · ',
+        $('span', positiveColor, count.format(talkInbox)), ' Talk Club');
+      textBox.append(heading, detail);
       card.append(textBox, link(item.href, item.label));
-      if (item === alertCards[0] && trialInbox && talkInbox)
+      if (isInbox && trialInbox && talkInbox)
         card.append(link('admin-talk-club-redesign-preview.html', 'Talk Club'));
       alerts.append(card);
     }
 
     const kpis = $('div', 'grid gap-3 sm:grid-cols-2 xl:grid-cols-4');
+    const profitColor = snapshot.netIncome > 0 ? positiveColor
+      : snapshot.netIncome < 0 ? 'text-red-700' : 'text-neutral-900';
     const metrics = [
       ['Выручка за месяц', moneyText(snapshot.revenue), 'Оплаченные абонементы в текущем месяце'],
-      ['Чистая прибыль', moneyText(snapshot.netIncome), snapshot.payoutRatesComplete ? `Выплаты ${moneyText(snapshot.teacherPayout)} · расходы ${moneyText(snapshot.expenses)}` : 'Не хватает ставок для точного расчёта'],
+      ['Чистая прибыль', moneyText(snapshot.netIncome), snapshot.payoutRatesComplete ? `Выплаты ${moneyText(snapshot.teacherPayout)} · расходы ${moneyText(snapshot.expenses)}` : 'Не хватает ставок для точного расчёта', profitColor],
       ['Занятия', count.format(snapshot.completedLessons), 'Без пробных и отмен'],
       ['Активные ученики', count.format(snapshot.activeStudents), `${solo} SOLO · ${crew} CREW` + (other ? ' · другие ' + other : '')]
     ];
-    for (const [labelText, value, detail] of metrics) {
+    for (const [labelText, value, detail, valueColor = 'text-neutral-900'] of metrics) {
       const card = $('article', 'rounded-2xl border border-neutral-200/70 bg-white/80 p-4');
       card.append($('p', 'text-[12px] font-semibold uppercase tracking-wide text-neutral-400', labelText));
-      card.append($('p', 'mt-2 font-display text-[24px] font-bold text-neutral-900', value));
+      card.append($('p', `mt-2 font-display text-[24px] font-bold ${valueColor}`, value));
       card.append($('p', 'mt-1 text-[12px] text-neutral-500', detail));
       kpis.append(card);
     }
