@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/lesson-pay.js"></script>
 <script>
   // Supabase JS library embedded directly (works without VPN / CDN access)
   (function(){
@@ -854,11 +855,11 @@ ym(111997160,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
       <div class="card">
         <div class="field">
           <label for="rateSolo">SOLO, ₽/час</label>
-          <input id="rateSolo" type="number" min="0" value="500">
+          <input id="rateSolo" type="number" min="0" value="600">
         </div>
         <div class="field">
           <label for="rateCrew">CREW (группа), ₽/час</label>
-          <input id="rateCrew" type="number" min="0" value="600">
+          <input id="rateCrew" type="number" min="0" value="500">
         </div>
         <button class="btn btn-dark btn-sm" id="recalcBtn" onclick="renderStats()">Пересчитать</button>
       </div>
@@ -1103,11 +1104,11 @@ ym(111997160,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
         </div>
         <div class="field">
           <label for="editTeacherRateSolo">Ставка SOLO, ₽/час</label>
-          <input id="editTeacherRateSolo" type="number" min="0" placeholder="Например: 500">
+          <input id="editTeacherRateSolo" type="number" min="0" placeholder="Например: 600">
         </div>
         <div class="field">
           <label for="editTeacherRateCrew">Ставка CREW, ₽/час</label>
-          <input id="editTeacherRateCrew" type="number" min="0" placeholder="Например: 600">
+          <input id="editTeacherRateCrew" type="number" min="0" placeholder="Например: 500">
         </div>
         <p id="editTeacherError" style="color:var(--red); font-size:13px; font-weight:600; min-height:18px;"></p>
         <p id="editTeacherSuccess" style="color:#3B7A1E; font-size:13px; font-weight:600; min-height:18px;"></p>
@@ -1965,9 +1966,9 @@ async function loadAll(){
   if (document.getElementById('expDate') && !document.getElementById('expDate').value){
     document.getElementById('expDate').value = new Date().toISOString().slice(0,10);
   }
-  renderStats();
   await loadGroups();
   await loadPricingSettings();
+  renderStats();
   await loadReferralStats();
   renderDashboardKPIs();
   renderDashboardChart();
@@ -3423,18 +3424,15 @@ function renderMonthlyReport(){
   document.getElementById('monthlyReportTitle').textContent = `Отчёт: ${MONTH_NAMES[now.getMonth()]} ${now.getFullYear()}`;
 
   const revenue = computeRevenueInRange(monthStart, monthEnd);
-  const payout = computeTeacherPayoutInRange(monthStart, monthEnd);
+  const lessons = getPayableLessonsInRange(monthStart, monthEnd);
+  const payout = getTeacherPayroll(lessons).total;
   const expenses = computeExpensesInRange(monthStart, monthEnd);
   const net = revenue - payout - expenses;
 
   const totalStudents = allStudents.length;
   const newStudents = allStudents.filter(s => s.created_at && inStatsRange(s.created_at, monthStart, monthEnd)).length;
 
-  const lessonsCount = (window.__lessonsList || []).filter(l =>
-    !l.is_trial && l.student_id && l.status !== 'cancelled' && l.status !== 'rescheduled'
-    && isLessonPast(l) && inStatsRange(l.lesson_date, monthStart, monthEnd)).length;
-  const trialsCount = (window.__lessonsList || []).filter(l =>
-    l.is_trial && isLessonPast(l) && inStatsRange(l.lesson_date, monthStart, monthEnd)).length;
+  const { lessonsCount, trialsCount } = getCompletedLessonCounts(lessons);
 
   const trialsCompletedThisMonth = (window.__trialRequests || []).filter(r =>
     r.status === 'completed' && inStatsRange(r.created_at, monthStart, monthEnd));
@@ -3543,44 +3541,52 @@ function computeRevenueInRange(start, end){
 // ни в расчёт выплат, ни в финансовую статистику (см. CLAUDE.md)
 const TEST_TEACHER_ID = 'd492122c-5d5b-41ad-aae9-e01c044fd77f';
 
-// единое правило "оплачивается ли учителю это занятие" — одно и то же здесь,
-// в кабинете учителя и в рассылке бота, чтобы цифры нигде не расходились.
-// Перенесённые — никогда (платится новый урок). Отменённые — только если
-// явно помечено pay_despite_cancel (разовое исключение вроде позднего отказа ученика).
-function lessonCountsForPay(l){
-  if (l.status === 'rescheduled') return false;
-  if (l.status === 'cancelled') return !!l.pay_despite_cancel;
-  return true;
+function getPayableLessonsInRange(start, end, teacherId){
+  const now = Date.now();
+  return (window.__lessonsList || []).filter(lesson =>
+    lesson.teacher_id && lesson.teacher_id !== TEST_TEACHER_ID
+    && (lesson.is_trial || lesson.student_id)
+    && (!teacherId || lesson.teacher_id === teacherId)
+    && window.yorkLessonPayable(lesson, now)
+    && ((!start && !end) || inStatsRange(lesson.lesson_date, start, end)));
+}
+
+function getCompletedLessonCounts(payableLessons){
+  const completed = window.yorkPaySessions(payableLessons.filter(lesson => lesson.status === 'completed'));
+  const trialsCount = completed.filter(lesson => lesson.is_trial).length;
+  return { lessonsCount: completed.length - trialsCount, trialsCount };
+}
+
+function getTeacherPayroll(payableLessons){
+  const rateSoloDefault = Number(document.getElementById('rateSolo')?.value || 600);
+  const rateCrewDefault = Number(document.getElementById('rateCrew')?.value || 500);
+  const students = new Map(allStudents.map(student => [student.id, student]));
+  const teachers = new Map(allTeachers.map(teacher => [teacher.id, teacher]));
+  const byTeacher = new Map();
+
+  for (const lesson of window.yorkPaySessions(payableLessons)){
+    if (!byTeacher.has(lesson.teacher_id)){
+      byTeacher.set(lesson.teacher_id, { teacher: teachers.get(lesson.teacher_id), soloHours: 0, crewHours: 0, trialHours: 0 });
+    }
+    const row = byTeacher.get(lesson.teacher_id);
+    const hours = window.yorkPayMinutes(lesson) / 60;
+    if (lesson.is_trial) row.trialHours += hours;
+    else if (lesson.group_id || students.get(lesson.student_id)?.format === 'CREW') row.crewHours += hours;
+    else row.soloHours += hours;
+  }
+
+  const rows = Array.from(byTeacher.values(), row => {
+    const soloRate = Number(row.teacher?.rate_solo) || rateSoloDefault;
+    const crewRate = Number(row.teacher?.rate_crew) || rateCrewDefault;
+    const payout = (row.soloHours + row.trialHours) * soloRate + row.crewHours * crewRate;
+    return { ...row, payout: Math.round(payout * 100) / 100 };
+  });
+  const total = Math.round(rows.reduce((sum, row) => sum + row.payout, 0) * 100) / 100;
+  return { rows, total };
 }
 
 function computeTeacherPayoutInRange(start, end){
-  const lessons = (window.__lessonsList || []).filter(l =>
-    !l.is_trial && l.student_id && l.teacher_id !== TEST_TEACHER_ID && lessonCountsForPay(l)
-    && isLessonPast(l) && (!start || inStatsRange(l.lesson_date, start, end)));
-  const trials = (window.__lessonsList || []).filter(l =>
-    l.is_trial && l.teacher_id !== TEST_TEACHER_ID && lessonCountsForPay(l)
-    && isLessonPast(l) && (!start || inStatsRange(l.lesson_date, start, end)));
-  const rateSoloDefault = Number((document.getElementById('rateSolo') || {}).value) || 500;
-  const rateCrewDefault = Number((document.getElementById('rateCrew') || {}).value) || 600;
-  let payout = 0;
-  lessons.forEach(l => {
-    const student = allStudents.find(s => s.id === l.student_id);
-    const format = student ? student.format : 'SOLO';
-    const teacher = allTeachers.find(t => t.id === l.teacher_id);
-    const hours = (l.duration_minutes || 60) / 60;
-    const rate = format === 'CREW'
-      ? ((teacher && teacher.rate_crew) || rateCrewDefault)
-      : ((teacher && teacher.rate_solo) || rateSoloDefault);
-    payout += hours * rate;
-  });
-  // пробные — по ставке SOLO, пропорционально длительности (напр. 30 мин = половина часовой ставки)
-  trials.forEach(l => {
-    const teacher = allTeachers.find(t => t.id === l.teacher_id);
-    const hours = (l.duration_minutes || 30) / 60;
-    const rate = (teacher && teacher.rate_solo) || rateSoloDefault;
-    payout += hours * rate;
-  });
-  return payout;
+  return getTeacherPayroll(getPayableLessonsInRange(start, end)).total;
 }
 
 function computeExpensesInRange(start, end){
@@ -3704,13 +3710,11 @@ function renderDashboardKPIs(){
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
   const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 1);
 
-  const lessonsThisMonth = (window.__lessonsList || []).filter(l =>
-    !l.is_trial && l.student_id && l.status !== 'cancelled' && l.status !== 'rescheduled'
-    && isLessonPast(l) && inStatsRange(l.lesson_date, monthStart, monthEnd));
-  document.getElementById('ov-lessons-month').textContent = lessonsThisMonth.length;
+  const { lessonsCount } = getCompletedLessonCounts(getPayableLessonsInRange(monthStart, monthEnd));
+  document.getElementById('ov-lessons-month').textContent = lessonsCount;
 
-  const trialsTotal = (window.__lessonsList || []).filter(l => l.is_trial && isLessonPast(l));
-  document.getElementById('ov-trials-total').textContent = trialsTotal.length;
+  const { trialsCount } = getCompletedLessonCounts(getPayableLessonsInRange(null, null));
+  document.getElementById('ov-trials-total').textContent = trialsCount;
 
   document.getElementById('ov-revenue-total').textContent = computeRevenueInRange(null, null).toLocaleString('ru-RU') + ' ₽';
   document.getElementById('ov-net-total').textContent = computeNetIncomeInRange(null, null).toLocaleString('ru-RU') + ' ₽';
@@ -3750,13 +3754,9 @@ function getDashboardBuckets(periodKey){
 }
 
 function computeMetricForRange(metric, start, end){
-  if (metric === 'lessons'){
-    return (window.__lessonsList || []).filter(l =>
-      !l.is_trial && l.student_id && l.status !== 'cancelled' && l.status !== 'rescheduled'
-      && isLessonPast(l) && inStatsRange(l.lesson_date, start, end)).length;
-  }
-  if (metric === 'trials'){
-    return (window.__lessonsList || []).filter(l => l.is_trial && isLessonPast(l) && inStatsRange(l.lesson_date, start, end)).length;
+  if (metric === 'lessons' || metric === 'trials'){
+    const { lessonsCount, trialsCount } = getCompletedLessonCounts(getPayableLessonsInRange(start, end));
+    return metric === 'lessons' ? lessonsCount : trialsCount;
   }
   if (metric === 'new_students'){
     return (allStudents || []).filter(s => s.created_at && inStatsRange(s.created_at, start, end)).length;
@@ -3797,69 +3797,30 @@ function renderStats(){
   const noFilter = !start && !end;
   const teacherFilter = document.getElementById('statsTeacher').value;
 
-  const lessons = window.__lessonsList || [];
+  const lessons = getPayableLessonsInRange(start, end, teacherFilter);
   const payments = window.__paymentsList || [];
-
-  let pastLessons = lessons.filter(l => isLessonPast(l) && (noFilter || inStatsRange(l.lesson_date, start, end)));
-  if (teacherFilter) pastLessons = pastLessons.filter(l => l.teacher_id === teacherFilter);
-
-  // отменённые и перенесённые не считаются ни проведённым уроком, ни оплачиваемым учителю;
-  // тестовый профиль учителя тоже не в счёт
-  const countedLessons = pastLessons.filter(l => lessonCountsForPay(l) && l.teacher_id !== TEST_TEACHER_ID);
-
-  const trialsCount = pastLessons.filter(l => l.is_trial).length;
-  const realLessonsCount = countedLessons.filter(l => !l.is_trial).length;
-
+  const { lessonsCount, trialsCount } = getCompletedLessonCounts(lessons);
   document.getElementById('stat-trials').textContent = trialsCount;
-  document.getElementById('stat-lessons').textContent = realLessonsCount;
+  document.getElementById('stat-lessons').textContent = lessonsCount;
 
   const revenue = payments
     .filter(p => p.status === 'active' && (noFilter || inStatsRange(p.paid_at || p.created_at, start, end)))
     .reduce((sum, p) => sum + (p.amount || 0), 0);
   document.getElementById('stat-revenue').textContent = revenue.toLocaleString('ru-RU') + ' ₽';
 
-  const rateSolo = Number(document.getElementById('rateSolo').value) || 0;
-  const rateCrew = Number(document.getElementById('rateCrew').value) || 0;
-
-  const byTeacher = {};
-  countedLessons.filter(l => !l.is_trial && l.student_id).forEach(l => {
-    const student = allStudents.find(s => s.id === l.student_id);
-    const format = student ? student.format : 'SOLO';
-    const hours = (l.duration_minutes || 60) / 60;
-    if (!byTeacher[l.teacher_id]) byTeacher[l.teacher_id] = { soloHours: 0, crewHours: 0, trialHours: 0 };
-    if (format === 'CREW') byTeacher[l.teacher_id].crewHours += hours;
-    else byTeacher[l.teacher_id].soloHours += hours;
-  });
-  // пробные — по ставке SOLO, пропорционально длительности
-  countedLessons.filter(l => l.is_trial).forEach(l => {
-    const hours = (l.duration_minutes || 30) / 60;
-    if (!byTeacher[l.teacher_id]) byTeacher[l.teacher_id] = { soloHours: 0, crewHours: 0, trialHours: 0 };
-    byTeacher[l.teacher_id].trialHours += hours;
-  });
-
-  let totalPayout = 0;
-  const teacherIds = Object.keys(byTeacher);
-  const rows = teacherIds.map(teacherId => {
-    const t = allTeachers.find(t => t.id === teacherId);
-    const { soloHours, crewHours, trialHours } = byTeacher[teacherId];
-    const soloRate = (t && t.rate_solo) ? Number(t.rate_solo) : rateSolo;
-    const crewRate = (t && t.rate_crew) ? Number(t.rate_crew) : rateCrew;
-    // пробные оплачиваются по ставке SOLO
-    const payout = soloHours * soloRate + crewHours * crewRate + trialHours * soloRate;
-    totalPayout += payout;
-    return `
+  const { rows, total: totalPayout } = getTeacherPayroll(lessons);
+  const payoutRows = rows.map(({ teacher, soloHours, crewHours, trialHours, payout }) => `
       <tr>
-        <td>${t ? t.full_name : '—'}</td>
+        <td>${teacher ? teacher.full_name : '—'}</td>
         <td>${soloHours.toFixed(1)}</td>
         <td>${crewHours.toFixed(1)}</td>
         <td>${trialHours.toFixed(1)}</td>
         <td>${payout.toLocaleString('ru-RU')} ₽</td>
       </tr>
-    `;
-  });
+    `);
 
-  document.getElementById('payoutTableBody').innerHTML = rows.length
-    ? rows.join('')
+  document.getElementById('payoutTableBody').innerHTML = payoutRows.length
+    ? payoutRows.join('')
     : '<tr><td colspan="5" class="empty-state">Нет проведённых уроков за этот период.</td></tr>';
   document.getElementById('stat-payout').textContent = totalPayout.toLocaleString('ru-RU') + ' ₽';
 
@@ -3897,6 +3858,8 @@ async function loadPricingSettings(){
   set('priceCrew12', pricing.crew_12);
   set('priceDiscount', pricing.referral_discount_percent);
   set('payLinkSingle', pricing.pay_link || '');
+  if (pricing.rate_solo != null) set('rateSolo', pricing.rate_solo);
+  if (pricing.rate_crew != null) set('rateCrew', pricing.rate_crew);
 }
 
 document.getElementById('priceSaveBtn').addEventListener('click', async () => {
