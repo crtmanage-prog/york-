@@ -250,11 +250,15 @@
       if (request.format === 'pdf') {
         const popup = window.open('', '_blank');
         if (!popup) throw new Error('Браузер заблокировал окно печати. Разрешите всплывающие окна для этого сайта.');
-        const tableRows = rows.slice(3).map(([label, value]) => `<tr><th>${xmlEscape(label)}</th><td>${xmlEscape(value)}</td></tr>`).join('');
+        const tableRows = rows.slice(3).map(([label, value]) => `<tr><th scope="row">${xmlEscape(label)}</th><td>${xmlEscape(value)}</td></tr>`);
+        const lastRow = tableRows.pop();
+        const generatedDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeZone: 'Europe/Moscow' }).format(new Date());
         popup.document.open();
         popup.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YORK! — Отчёт ${xmlEscape(range.label)}</title><style>
-          @page{size:A4;margin:18mm}*{box-sizing:border-box}body{font:14px/1.5 Arial,sans-serif;color:#1b1b1b;margin:0}header{border-bottom:2px solid #1b1b1b;padding-bottom:18px;margin-bottom:22px}h1{font-size:24px;margin:0 0 6px}p{margin:0;color:#666}.source{font-size:12px;margin-top:8px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;padding:12px 8px;text-align:left}th{font-weight:400;color:#666}td{text-align:right;font-weight:700}.foot{margin-top:24px;color:#777;font-size:11px}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-        </style></head><body><header><h1>Отчёт YORK!</h1><p>${xmlEscape(range.label)}</p><p class="source">Источник: ${crm}</p></header><table><tbody>${tableRows}</tbody></table><p class="foot">Сформировано ${xmlEscape(new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeZone: 'Europe/Moscow' }).format(new Date()))}.</p><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));</script></body></html>`);
+          @page{size:A4;margin:18mm}*{box-sizing:border-box}body{font:14px/1.5 Arial,sans-serif;color:#1b1b1b;margin:0}header{border-bottom:2px solid #1b1b1b;padding-bottom:18px;margin-bottom:22px}h1{font-size:24px;margin:0 0 6px}p{margin:0;color:#666}.source{font-size:12px;margin-top:8px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;padding:12px 8px;text-align:left}th{font-weight:400;color:#666}td{text-align:right;font-weight:700}
+          tr,.print-tail{break-inside:avoid}.print-date td{border:0;padding:16px 0 0;text-align:left;color:#777;font-size:11px;font-weight:400}
+          @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}th,td{padding-block:10px}.print-date td{padding-top:12px}}
+        </style></head><body><header><h1>Отчёт YORK!</h1><p>${xmlEscape(range.label)}</p><p class="source">Источник: ${crm}</p></header><table><tbody>${tableRows.join('')}</tbody><tbody class="print-tail">${lastRow}<tr class="print-date"><td colspan="2">Сформировано ${xmlEscape(generatedDate)}</td></tr></tbody></table><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));</script></body></html>`);
         popup.document.close();
         return { printOpened: true, fileName: `YORK_Analytics_${range.label}.pdf` };
       }
