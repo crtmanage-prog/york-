@@ -16,6 +16,10 @@ drop index public.payments_contract_number_unique_idx;
 
 alter table public.payment_contracts add column representative_full_name text;
 
+alter table public.pricing_settings
+  add column if not exists contract_payment_phone text
+  check (contract_payment_phone is null or contract_payment_phone ~ '^\+7[0-9]{10}$');
+
 create or replace function public.admin_resolve_contract_student(p_operation uuid, p_student jsonb)
 returns uuid
 language plpgsql

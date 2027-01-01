@@ -76,7 +76,7 @@
   const pdfParts = parts => parts.map(part =>
     typeof part === 'string' ? part : { text: part.value, style: fieldStyle });
 
-  function definition(input) {
+  function definition(input, environment, paymentPhone) {
     const template = root.YORK_CONTRACT_TEMPLATE;
     const summary = sections(input);
     const fields = {
@@ -89,14 +89,18 @@
     };
     const replace = value => pdfParts(value.split(/(\{\{[^}]+\}\}|\[\[[^\]]+\]\])/).map((part, index) => {
       if (index % 2 === 0) return part;
+      if (part === '[[ТЕЛЕФОН_ДЛЯ_ОПЛАТЫ]]') return paymentPhone ? ', или переводом по номеру телефона ' + paymentPhone : '';
       if (!Object.hasOwn(fields, part)) throw new Error('Неизвестное поле в шаблоне договора.');
       return { value: fields[part] };
     }));
-    const content = [
-      { text: 'ОБРАЗЕЦ ДЛЯ ТЕСТОВОЙ CRM', style: 'draft' },
+    const content = [];
+    if (environment === 'test') {
+      content.push({ text: 'ОБРАЗЕЦ ДЛЯ ТЕСТОВОЙ CRM', style: 'draft' });
+    }
+    content.push(
       { text: summary.title, style: 'title' },
       { text: pdfParts(summary.number), alignment: 'center', margin: [0, 0, 0, 8] }
-    ];
+    );
     if (summary.reference.length) content.push({ text: pdfParts(summary.reference), alignment: 'center', margin: [0, 0, 0, 8] });
     for (const block of template.body) {
       if (!input.representative && block.text.includes('[[ФИО_УЧЕНИКА_ИЗ_CRM]]')) continue;
@@ -148,9 +152,18 @@
     };
   }
 
-  async function createFile(input) {
+  async function createFile(input, { environment = 'test', paymentPhone = null } = {}) {
+    if (environment !== 'test' && environment !== 'production') {
+      throw new Error('Не удалось определить среду для договора.');
+    }
+    if (paymentPhone && !/^\+7\d{10}$/.test(paymentPhone)) {
+      throw new Error('Проверьте телефон для оплаты в настройках договоров.');
+    }
+    if (environment === 'production' && !paymentPhone) {
+      throw new Error('Сначала укажите телефон для оплаты в настройках договоров.');
+    }
     const library = await getPdfLibrary();
-    const document = library.createPdf(definition(input));
+    const document = library.createPdf(definition(input, environment, paymentPhone));
     const blob = await new Promise(resolve => document.getBlob(resolve));
     return new File([blob], `york-contract-${input.number}.pdf`, { type: 'application/pdf' });
   }
