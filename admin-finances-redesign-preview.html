@@ -295,7 +295,7 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
   </div>
 </dialog>
 <script src="assets/admin-redesign-session.js"></script>
-<script src="assets/admin-finances-data.js?v=20270101-contract-issuer"></script>
+<script src="assets/admin-finances-data.js?v=20270101-manual-contract-retry"></script>
 <script src="assets/admin-contract-template.js?v=3"></script>
 <script src="assets/admin-contract-document.js?v=6"></script>
 <script src="assets/admin-pdf-preview.js?v=20270101-viewer"></script>
@@ -596,11 +596,12 @@ async function savePayment(form){
   if(inputError){setPaymentError(inputError);return}
   const mode=contractMode(), fresh=canCreateStudent();
   const student=paymentStudent(), source=mode==='reuse'?contractSource():null, draft=contractDraft();
+  let file=paymentFields.contractFile.files?.[0];
   const purchases=readPurchases();
-  if(mode==='file'&&purchases.some(row=>row.studentId===student?.id&&!row.paid)){
+  if(mode==='file'&&!file&&purchases.some(row=>row.studentId===student?.id&&!row.paid)){
     setPaymentError('У ученика уже есть абонемент, ожидающий оплаты. Отметьте его оплаченным перед продлением.');return;
   }
-  if(mode==='file'&&purchases.some(row=>row.contractNumber===draft.number)){
+  if(mode==='file'&&!file&&purchases.some(row=>row.contractNumber===draft.number)){
     setPaymentError('Этот номер уже используется. Укажите свободный номер договора.');return;
   }
   if(mode==='reuse'&&!source){setPaymentError('Действующий договор не найден.');return}
@@ -610,22 +611,14 @@ async function savePayment(form){
     amount:draft.amount, status:paid?'active':'pending', paid_at:paid?localToday():null,
     contract_number:draft.number, contract_date:draft.date, contract_starts_on:draft.starts
   };
-  let file=paymentFields.contractFile.files?.[0];
   let access;
   const closeButtons=paymentForm.querySelectorAll('[data-close-payment]');
   paymentBusy=true;paymentSubmit.disabled=true;closeButtons.forEach(button=>button.disabled=true);
   setPaymentError();
   try{
     if(mode==='file'){
-      const row=await financeRepository.createPayment(payment);
-      if(file){
-        try{await financeRepository.uploadPaymentContract(row.id,file)}
-        catch(error){
-          try{await financeRepository.rollbackNewPayment(row.id)}
-          catch(rollbackError){throw new Error('Файл не прикреплён. Абонемент создан, но откат не удался: '+rollbackError.message)}
-          throw error;
-        }
-      }
+      if(file) await financeRepository.savePaymentWithUploadedContract(payment,file);
+      else await financeRepository.createPayment(payment);
     }else{
       if(mode==='generate') file=await createContractFile(draft);
       const contact=draft.contact;

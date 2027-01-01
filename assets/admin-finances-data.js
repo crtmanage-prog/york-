@@ -48,7 +48,6 @@
     if (!client?.from || !client?.auth?.getUser) {
       throw new Error('Для финансов нужен авторизованный клиент Supabase.');
     }
-    const newlyCreatedPaymentIds = new Set();
     const loginDrafts = new Map();
     const pendingOperations = new Map();
 
@@ -150,9 +149,7 @@
         status
       };
       const { data, error } = await client.from('payments').insert(payload).select().single();
-      const row = assertResult({ data, error }, 'Не удалось сохранить абонемент');
-      newlyCreatedPaymentIds.add(row.id);
-      return row;
+      return assertResult({ data, error }, 'Не удалось сохранить абонемент');
     }
 
     async function updatePayment(paymentId, input) {
@@ -255,14 +252,19 @@
       return true;
     }
 
-    async function uploadPaymentContract(paymentId, file) {
-      const user = await requireAdmin();
-      if (!paymentId || !file) throw new Error('Выберите абонемент и файл договора.');
+    function contractFileDetails(file) {
       if (file.size < 1 || file.size > MAX_CONTRACT_BYTES) throw new Error('Файл договора должен быть не больше 10 МБ.');
       const extension = String(file.name || '').split('.').pop().toLowerCase();
       const fallbackTypes = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
       const contentType = file.type || fallbackTypes[extension];
       if (!CONTRACT_TYPES.has(contentType) || (file.type && fallbackTypes[extension] !== file.type)) throw new Error('Разрешены файлы PDF, PNG, JPG или WEBP.');
+      return { file_name: file.name, content_type: contentType, size_bytes: file.size };
+    }
+
+    async function uploadPaymentContract(paymentId, file) {
+      const user = await requireAdmin();
+      if (!paymentId || !file) throw new Error('Выберите абонемент и файл договора.');
+      const details = contractFileDetails(file);
       const { data: payment, error: paymentError } = await client.from('payments').select('id,student_id')
         .eq('id', paymentId).maybeSingle();
       if (paymentError) throw paymentError;
@@ -270,7 +272,7 @@
       const safeName = String(file.name || 'contract').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').slice(-120) || 'contract';
       const path = `${paymentId}/${crypto.randomUUID()}-${safeName}`;
       const { error: uploadError } = await client.storage.from(CONTRACT_BUCKET).upload(path, file, {
-        contentType, upsert: false
+        contentType: details.content_type, upsert: false
       });
       if (uploadError) throw uploadError;
       const { data: previous, error: previousError } = await client.from('payment_contracts').select('storage_path')
@@ -282,7 +284,7 @@
       }
       const { error: saveError } = await client.from('payment_contracts').upsert({
         payment_id: paymentId, student_id: payment.student_id, storage_path: path,
-        file_name: file.name, content_type: contentType, size_bytes: file.size, uploaded_by: user.id
+        ...details, uploaded_by: user.id
       }, { onConflict: 'payment_id' });
       if (saveError) {
         const { error: cleanupError } = await client.storage.from(CONTRACT_BUCKET).remove([path]);
@@ -293,7 +295,64 @@
         const { error: removeOldError } = await client.storage.from(CONTRACT_BUCKET).remove([previous.storage_path]);
         if (removeOldError) throw new Error(`Новый договор привязан, но старый файл не удалось удалить: ${removeOldError.message}`);
       }
-      return { payment_id: paymentId, storage_path: path, file_name: file.name, content_type: contentType, size_bytes: file.size };
+      return { payment_id: paymentId, storage_path: path, ...details };
+    }
+
+    async function savePaymentWithUploadedContract(payment, file) {
+      const user = await requireAdmin();
+      const details = contractFileDetails(file);
+      const number = String(payment.contract_number || '').trim();
+      if (!/^\d{4}-\d{3,}$/.test(number)) throw new Error('Укажите номер договора для прикрепления файла.');
+
+      // The issued number is unique. Resume only a payment matching the submitted details.
+      const existing = assertResult(await client.from('payments')
+        .select('id,student_id,package_format,lessons_included,amount,status,contract_date')
+        .eq('contract_number', number).is('contract_source_payment_id', null).maybeSingle(), 'Не удалось проверить номер договора');
+      if (existing && (existing.student_id !== payment.student_id || existing.package_format !== payment.package_format ||
+          existing.lessons_included !== payment.lessons_included || existing.amount == null ||
+          Number(existing.amount) !== payment.amount || existing.status !== payment.status || existing.contract_date !== payment.contract_date)) {
+        throw new Error('Этот номер уже относится к другому абонементу. Проверьте номер и данные абонемента.');
+      }
+      if (!existing) {
+        const pending = assertResult(await client.from('payments').select('id')
+          .eq('student_id', payment.student_id).eq('status', 'pending').limit(1), 'Не удалось проверить ожидающие оплаты абонементы');
+        if (pending?.length) throw new Error('У ученика уже есть абонемент, ожидающий оплаты.');
+      }
+      const row = existing || await createPayment(payment);
+      const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+      const fingerprint = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+      const path = `${row.id}/manual-${fingerprint}`;
+      const bucket = client.storage.from(CONTRACT_BUCKET);
+      const findContract = () => client.from('payment_contracts').select('storage_path')
+        .eq('payment_id', row.id).maybeSingle();
+
+      const linked = assertResult(await findContract(), 'Не удалось проверить готовый договор');
+      if (linked?.storage_path === path) return row;
+      if (linked) throw new Error('У абонемента уже есть договор. Чтобы заменить его, откройте реестр.');
+
+      try {
+        const { error: uploadError } = await bucket.upload(path, file, { contentType: details.content_type, upsert: false });
+        if (uploadError) {
+          // The upload may have reached storage before its response was lost.
+          const { data: uploaded, error: lookupError } = await bucket.download(path);
+          if (lookupError || uploaded?.size !== details.size_bytes) throw uploadError;
+        }
+        const { error: saveError } = await client.from('payment_contracts').insert({
+          payment_id: row.id, student_id: row.student_id, storage_path: path, ...details, uploaded_by: user.id
+        });
+        if (saveError) {
+          const saved = assertResult(await findContract(), 'Не удалось подтвердить прикрепление договора');
+          if (saved?.storage_path === path) return row;
+          if (saved) {
+            assertResult(await bucket.remove([path]), 'Не удалось удалить лишний файл');
+            throw new Error('К абонементу уже прикрепили другой договор.');
+          }
+          throw saveError;
+        }
+        return row;
+      } catch (error) {
+        throw new Error(`Абонемент № ${number} сохранён. Проверьте связь и повторите сохранение с тем же номером и файлом. ${error.message || ''}`, { cause: error });
+      }
     }
 
     async function getContractOperation(userId, payment, student) {
@@ -437,26 +496,6 @@
       return true;
     }
 
-    async function rollbackNewPayment(paymentId) {
-      await requireAdmin();
-      if (!paymentId) throw new Error('Не указан абонемент для отмены.');
-      if (!newlyCreatedPaymentIds.has(paymentId)) throw new Error('Можно отменить только что созданный в этой сессии абонемент.');
-      const { data: linkedLessons, error: lessonsError } = await client.from('lessons').select('id').eq('payment_id', paymentId).limit(1);
-      if (lessonsError) throw lessonsError;
-      if (linkedLessons?.length) throw new Error('Нельзя отменить абонемент: к нему уже привязано занятие.');
-      const { data: contract, error: contractError } = await client.from('payment_contracts').select('storage_path').eq('payment_id', paymentId).maybeSingle();
-      if (contractError) throw contractError;
-      const { data: deleted, error: deleteError } = await client.from('payments').delete().eq('id', paymentId).select('id').maybeSingle();
-      if (deleteError) throw deleteError;
-      if (!deleted) throw new Error('Новый абонемент не найден или доступ к нему запрещён.');
-      newlyCreatedPaymentIds.delete(paymentId);
-      if (contract?.storage_path) {
-        const { error: storageError } = await client.storage.from(CONTRACT_BUCKET).remove([contract.storage_path]);
-        if (storageError) throw new Error(`Абонемент отменён, но файл договора остался в хранилище: ${storageError.message}`);
-      }
-      return true;
-    }
-
     return Object.freeze({
       loadSnapshot,
       createPayment,
@@ -466,11 +505,11 @@
       deleteExpense,
       savePricing,
       uploadPaymentContract,
+      savePaymentWithUploadedContract,
       savePaymentWithContract,
       getContractPaymentPhone,
       getPaymentContractUrl,
       deletePaymentContract,
-      rollbackNewPayment,
       remainingLessons,
       capabilities: Object.freeze({
         payments: true, paymentDelete: false, expenses: true, pricing: true,
