@@ -16,6 +16,45 @@ drop index public.payments_contract_number_unique_idx;
 
 alter table public.payment_contracts add column representative_full_name text;
 
+create or replace function public.admin_resolve_contract_student(p_operation uuid, p_student jsonb)
+returns uuid
+language plpgsql
+security definer
+set search_path = pg_catalog
+as $$
+declare
+  account_id uuid;
+  student_role text;
+  internal_email text := 'stucontract' || replace(p_operation::text, '-', '') || '@weyork.internal';
+begin
+  if not public.is_admin() then
+    raise exception 'Действие доступно администратору.' using errcode = '42501';
+  end if;
+  select u.id into account_id from auth.users u where u.email = internal_email;
+  if account_id is null then return null; end if;
+  select p.role into student_role from public.profiles p where p.id = account_id;
+  if student_role is null then
+    if nullif(btrim(p_student->>'full_name'), '') is null then
+      raise exception 'Укажите ФИО ученика.' using errcode = '22023';
+    end if;
+    -- The Auth account already exists. Repair a profile if provisioning stopped between these writes.
+    insert into public.profiles (id, full_name, role, format, contact_telegram, contact_phone)
+    values (account_id, btrim(p_student->>'full_name'), 'student',
+      case when p_student->>'format' = 'CREW' then 'CREW' else 'SOLO' end,
+      nullif(btrim(p_student->>'contact_telegram'), ''), nullif(btrim(p_student->>'contact_phone'), ''))
+    on conflict (id) do nothing;
+    select p.role into student_role from public.profiles p where p.id = account_id;
+  end if;
+  if student_role is distinct from 'student' then
+    raise exception 'Учётная запись для договора не является профилем ученика.' using errcode = '22023';
+  end if;
+  return account_id;
+end;
+$$;
+
+revoke all on function public.admin_resolve_contract_student(uuid, jsonb) from public, anon;
+grant execute on function public.admin_resolve_contract_student(uuid, jsonb) to authenticated;
+
 create or replace function public.admin_save_payment_contract(
   p_payment jsonb, p_student jsonb, p_file jsonb, p_source uuid
 ) returns uuid
@@ -25,7 +64,7 @@ set search_path = public, storage, pg_catalog
 as $$
 declare
   target_payment_id uuid := (p_payment->>'id')::uuid;
-  target_student_id uuid := coalesce((p_student->>'id')::uuid, (p_payment->>'student_id')::uuid);
+  target_student_id uuid := (p_payment->>'student_id')::uuid;
   package_format text := p_payment->>'package_format';
   contract_number text := btrim(p_payment->>'contract_number');
   contract_date date := (p_payment->>'contract_date')::date;
@@ -40,12 +79,25 @@ begin
   if not public.is_admin() then
     raise exception 'Действие доступно администратору.' using errcode = '42501';
   end if;
+  if p_student is not null then
+    raise exception 'Сначала создайте учётную запись ученика.' using errcode = '22023';
+  end if;
   if target_payment_id is null or target_student_id is null or starts_on is null
     or coalesce(package_format, '') not in ('SOLO', 'CREW', 'TALK_CLUB')
     or coalesce(package_status, '') not in ('pending', 'active')
     or coalesce(lesson_count, 0) < 1 or package_amount is null or package_amount < 0
     or package_amount <> trunc(package_amount) then
     raise exception 'Проверьте данные абонемента.' using errcode = '22023';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended(target_payment_id::text, 1));
+  if exists (select 1 from public.payments p where p.id = target_payment_id) then
+    if exists (
+      select 1 from public.payment_contracts c
+      where c.payment_id = target_payment_id and c.student_id = target_student_id
+    ) then
+      return target_payment_id;
+    end if;
+    raise exception 'Найден конфликт сохранения абонемента.' using errcode = '23505';
   end if;
   if file_path is null or file_path not like target_payment_id::text || '/%'
     or not exists (
@@ -57,16 +109,7 @@ begin
     raise exception 'Загруженный файл договора не найден.' using errcode = '22023';
   end if;
   perform pg_advisory_xact_lock(hashtextextended(target_student_id::text, 0));
-  if p_student is not null then
-    if nullif(btrim(p_student->>'full_name'), '') is null or p_source is not null then
-      raise exception 'Укажите имя нового ученика.' using errcode = '22023';
-    end if;
-    insert into public.profiles (id, full_name, role, format, contact_telegram, contact_phone)
-    values (target_student_id, btrim(p_student->>'full_name'), 'student',
-      case when package_format = 'CREW' then 'CREW' else 'SOLO' end,
-      nullif(btrim(p_student->>'contact_telegram'), ''),
-      nullif(btrim(p_student->>'contact_phone'), ''));
-  elsif not exists (select 1 from public.profiles p where p.id = target_student_id and p.role = 'student') then
+  if not exists (select 1 from public.profiles p where p.id = target_student_id and p.role = 'student') then
     raise exception 'Профиль ученика не найден.' using errcode = '22023';
   end if;
   if exists (select 1 from public.payments p where p.student_id = target_student_id and p.status = 'pending') then

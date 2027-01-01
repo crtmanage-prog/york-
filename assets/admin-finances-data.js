@@ -49,6 +49,8 @@
       throw new Error('Для финансов нужен авторизованный клиент Supabase.');
     }
     const newlyCreatedPaymentIds = new Set();
+    const loginDrafts = new Map();
+    const pendingOperations = new Map();
 
     async function requireAdmin() {
       const { data: authData, error: authError } = await client.auth.getUser();
@@ -294,34 +296,102 @@
       return { payment_id: paymentId, storage_path: path, file_name: file.name, content_type: contentType, size_bytes: file.size };
     }
 
+    async function getContractOperation(userId, payment, student) {
+      const identity = student
+        ? [student.full_name.trim().toLowerCase(), student.contact_telegram, student.contact_phone]
+        : [payment.student_id];
+      const encoded = new TextEncoder().encode(JSON.stringify(identity));
+      const hash = await crypto.subtle.digest('SHA-256', encoded);
+      const fingerprint = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+      const key = `york-contract-operation:${userId}:${fingerprint}`;
+      let id = pendingOperations.get(key);
+      try { id ||= sessionStorage.getItem(key); } catch { /* Same-page retries remain available. */ }
+      if (!/^[a-f0-9-]{36}$/.test(id || '')) id = crypto.randomUUID();
+      pendingOperations.set(key, id);
+      try { sessionStorage.setItem(key, id); } catch { /* No credentials are kept in storage. */ }
+      return { id, key };
+    }
+
+    async function provisionContractStudent(id, student, packageFormat) {
+      const email = 'stucontract' + id.replace(/-/g, '') + '@weyork.internal';
+      const payload = { ...student, format: packageFormat === 'CREW' ? 'CREW' : 'SOLO' };
+      async function recover() {
+        return assertResult(await client.rpc('admin_resolve_contract_student', {
+          p_operation: id, p_student: payload
+        }), 'Не удалось проверить учётную запись ученика');
+      }
+      const existing = await recover();
+      const previous = loginDrafts.get(id);
+      if (existing) return { id: existing, email, password: previous?.confirmed ? previous.password : null };
+      const password = previous?.password || 'Aa9!' + crypto.randomUUID().replace(/-/g, '');
+      loginDrafts.set(id, { password, confirmed: false });
+      const result = await client.functions.invoke('smart-endpoint', {
+        body: { ...payload, email, password, role: 'student', level: 'A1', timezone: 'Europe/Moscow' }
+      });
+      const recovered = await recover();
+      if (!recovered) {
+        throw new Error(result.data?.error || result.error?.message || 'Сервис входа не создал учётную запись ученика.');
+      }
+      if (result.data?.id && result.data.id !== recovered) {
+        throw new Error('Сервис входа вернул другой профиль. Договор не сохранён.');
+      }
+      const confirmed = !result.error && result.data?.id === recovered;
+      if (confirmed) loginDrafts.set(id, { password, confirmed });
+      return { id: recovered, email, password: confirmed ? password : null };
+    }
+
     async function savePaymentWithContract({ payment, student, file, source, representative }) {
-      await requireAdmin();
-      const id = crypto.randomUUID();
+      const user = await requireAdmin();
+      const { id, key } = await getContractOperation(user.id, payment, student);
+      const access = student ? await provisionContractStudent(id, student, payment.package_format) : null;
+      const studentId = access?.id || payment.student_id;
       const bucket = client.storage.from(CONTRACT_BUCKET);
+      async function findSaved() {
+        return client.from('payment_contracts').select('payment_id,storage_path')
+          .eq('payment_id', id).eq('student_id', studentId).maybeSingle();
+      }
+      function complete() {
+        pendingOperations.delete(key);
+        loginDrafts.delete(id);
+        try { sessionStorage.removeItem(key); } catch { /* The result is already recorded. */ }
+        return { paymentId: id, access };
+      }
+      const existing = assertResult(await findSaved(), 'Не удалось проверить ранее сохранённый договор');
+      if (existing) return complete();
       if (source) {
         const record = assertResult(await client.from('payment_contracts').select('storage_path,file_name,content_type')
-          .eq('payment_id', source).eq('student_id', payment.student_id).single(), 'Договор ученика не найден');
+          .eq('payment_id', source).eq('student_id', studentId).single(), 'Договор ученика не найден');
         const blob = assertResult(await bucket.download(record.storage_path), 'Не удалось получить исходный договор');
         file = new File([blob], record.file_name, { type: record.content_type });
       }
       if (!file || file.size < 1 || file.size > MAX_CONTRACT_BYTES || !CONTRACT_TYPES.has(file.type)) {
         throw new Error('Допустимы PDF, PNG, JPG или WEBP до 10 МБ.');
       }
-      const path = id + '/contract';
-      assertResult(await bucket.upload(path, file, { contentType: file.type, upsert: false }), 'Не удалось загрузить договор');
-      const { data, error } = await client.rpc('admin_save_payment_contract', {
-        p_payment: { ...payment, id },
-        p_student: student ? { ...student, id: crypto.randomUUID() } : null,
+      const path = id + '/contract-' + crypto.randomUUID();
+      const uploaded = await bucket.upload(path, file, { contentType: file.type, upsert: false });
+      if (uploaded.error) {
+        const cleanup = await bucket.remove([path]);
+        if (cleanup.error) throw new Error('Не удалось подтвердить загрузку или очистить подготовленный файл. Повторите сохранение.');
+        assertResult(uploaded, 'Не удалось загрузить договор');
+      }
+      const { error } = await client.rpc('admin_save_payment_contract', {
+        p_payment: { ...payment, id, student_id: studentId },
+        p_student: null,
         p_file: {
           path, file_name: file.name, content_type: file.type, size_bytes: file.size,
           representative_full_name: representative || null
         },
         p_source: source || null
       });
-      if (!error) return data;
-      const check = await client.from('payment_contracts').select('payment_id').eq('payment_id', id).maybeSingle();
-      if (check.data) return check.data.payment_id;
-      if (check.error || !error.code || error.code.startsWith('PGRST0')) {
+      const check = await findSaved();
+      if (check.data) {
+        if (check.data.storage_path !== path) {
+          const cleanup = await bucket.remove([path]);
+          if (cleanup.error) throw new Error('Договор сохранён, но лишний подготовленный файл не удалился. Повторите сохранение для подтверждения.');
+        }
+        return complete();
+      }
+      if (check.error || !error?.code || error.code.startsWith('PGRST0')) {
         throw new Error('Не удалось подтвердить сохранение. Проверьте реестр перед повтором.');
       }
       const { error: cleanupError } = await bucket.remove([path]);

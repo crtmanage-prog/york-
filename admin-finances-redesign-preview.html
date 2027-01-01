@@ -273,6 +273,18 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
 </dialog>
 <dialog id="tariffDialog" class="w-[min(620px,calc(100%-24px))] max-h-[90vh] overflow-y-auto rounded-3xl p-0 border border-neutral-200 shadow-2xl backdrop:bg-carbon-ink/30"><form class="p-5 md:p-7 space-y-4" onsubmit="event.preventDefault(); saveFinancePricing(this)"><div class="flex justify-between gap-4"><div><h2 class="font-display font-bold text-[20px]">Ставки преподавателей</h2><p class="text-[13px] text-secondary mt-1">Резервные почасовые ставки для расчёта выплат, если у преподавателя не задан индивидуальный тариф.</p></div><button class="w-9 h-9 rounded-full bg-neutral-100" onclick="this.closest('dialog').close()" type="button" aria-label="Закрыть">×</button></div><div class="grid sm:grid-cols-2 gap-3"><label class="block text-[13px] font-semibold">SOLO, ₽/час<input name="rate_solo" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px]" type="number" min="0" step="1" value="600" required></label><label class="block text-[13px] font-semibold">CREW, ₽/час<input name="rate_crew" class="block w-full mt-1.5 rounded-xl text-[16px] md:text-[13px]" type="number" min="0" step="1" value="500" required></label></div><p class="text-[12px] text-secondary">Talk Club считается по ставке CREW. Индивидуальная ставка преподавателя имеет приоритет.</p><div class="flex justify-end gap-2"><button data-york-action="secondary" class="px-4 py-2.5 rounded-full border text-[13px]" onclick="this.closest('dialog').close()" type="button">Закрыть</button><button data-york-action="lime" class="px-5 py-2.5 rounded-full bg-carbon-ink text-white text-[13px] font-bold" type="submit">Сохранить ставки</button></div></form></dialog>
 <div id="financeToast" role="status" class="fixed bottom-6 right-6 bg-carbon-ink text-white px-4 py-3 rounded-2xl text-[13px] shadow-xl opacity-0 pointer-events-none transition-all z-[100]">—</div>
+<dialog id="payment-account-dialog" class="w-[min(460px,calc(100%-24px))] rounded-3xl border border-neutral-200 p-0 backdrop:bg-carbon-ink/40" aria-labelledby="payment-account-title">
+  <form method="dialog" class="space-y-4 p-6">
+    <h2 id="payment-account-title" class="font-display text-[20px]">Данные входа ученика</h2>
+    <p id="payment-account-note" class="text-[13px] text-secondary"></p>
+    <label class="block text-[13px]">Логин<input id="payment-account-login" class="mt-1 block w-full rounded-xl text-[15px]" type="text" readonly></label>
+    <div id="payment-account-password-row">
+      <label class="block text-[13px]">Временный пароль<input id="payment-account-password" class="mt-1 block w-full rounded-xl text-[15px]" type="password" readonly></label>
+      <label class="mt-2 flex items-center gap-2 text-[13px]"><input id="payment-account-show" type="checkbox"> Показать пароль</label>
+    </div>
+    <button class="rounded-full bg-carbon-ink px-4 py-2 text-[13px] text-white">Готово</button>
+  </form>
+</dialog>
 <dialog id="contractViewerDialog" class="w-[min(1000px,calc(100%-24px))] max-h-[92vh] h-[88vh] rounded-3xl border border-neutral-200 p-0 shadow-2xl backdrop:bg-carbon-ink/50">
   <div class="flex h-full min-h-0 flex-col bg-white p-4 md:p-6">
     <header class="mb-4 flex items-start justify-between gap-4 border-b border-neutral-100 pb-4">
@@ -283,7 +295,7 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
   </div>
 </dialog>
 <script src="assets/admin-redesign-session.js"></script>
-<script src="assets/admin-finances-data.js?v=20270101-representative"></script>
+<script src="assets/admin-finances-data.js?v=20270101-contract-auth"></script>
 <script src="assets/admin-contract-template.js?v=1"></script>
 <script src="assets/admin-contract-document.js?v=4"></script>
 <script src="assets/admin-pdf-preview.js?v=20270101-viewer"></script>
@@ -579,10 +591,10 @@ async function savePayment(form){
   const mode=contractMode(), fresh=canCreateStudent();
   const student=paymentStudent(), source=mode==='reuse'?contractSource():null, draft=contractDraft();
   const purchases=readPurchases();
-  if(!fresh&&purchases.some(row=>row.studentId===student?.id&&!row.paid)){
+  if(mode==='file'&&purchases.some(row=>row.studentId===student?.id&&!row.paid)){
     setPaymentError('У ученика уже есть абонемент, ожидающий оплаты. Отметьте его оплаченным перед продлением.');return;
   }
-  if(mode!=='reuse'&&purchases.some(row=>row.contractNumber===draft.number)){
+  if(mode==='file'&&purchases.some(row=>row.contractNumber===draft.number)){
     setPaymentError('Этот номер уже используется. Укажите свободный номер договора.');return;
   }
   if(mode==='reuse'&&!source){setPaymentError('Действующий договор не найден.');return}
@@ -593,6 +605,7 @@ async function savePayment(form){
     contract_number:draft.number, contract_date:draft.date, contract_starts_on:draft.starts
   };
   let file=paymentFields.contractFile.files?.[0];
+  let access;
   const closeButtons=paymentForm.querySelectorAll('[data-close-payment]');
   paymentBusy=true;paymentSubmit.disabled=true;closeButtons.forEach(button=>button.disabled=true);
   setPaymentError();
@@ -614,12 +627,14 @@ async function savePayment(form){
         full_name:draft.name,contact_telegram:contact.startsWith('@')?contact.slice(1):null,
         contact_phone:contact&&!contact.startsWith('@')?contact:null
       }:null;
-      await financeRepository.savePaymentWithContract({
+      const result=await financeRepository.savePaymentWithContract({
         payment,student:newStudent,file,source:source?.id,
         representative:draft.representative?draft.customer:null
       });
+      access=result.access;
     }
     paymentDialog.close();
+    if(access) showContractAccount(access);
     try{await refreshFinance()}
     catch(error){showFinanceToast('Абонемент сохранён. Обновите страницу, чтобы увидеть его в реестре.');return}
     showFinanceToast('Абонемент сохранён в CRM'+(mode!=='file'||file?' вместе с договором.':'.'));
@@ -635,6 +650,25 @@ async function savePayment(form){
     paymentBusy=false;paymentSubmit.disabled=false;closeButtons.forEach(button=>button.disabled=false);
   }
 }
+function showContractAccount(access){
+  const dialog=paymentField('payment-account-dialog');
+  paymentField('payment-account-login').value=access.email;
+  paymentField('payment-account-password').value=access.password||'';
+  paymentField('payment-account-password').type='password';
+  paymentField('payment-account-password-row').hidden=!access.password;
+  paymentField('payment-account-note').textContent=access.password
+    ?'Сохраните временный пароль. Данные ученику автоматически не отправляются.'
+    :'Учётная запись уже создана. Если временный пароль не сохранился, потребуется его сброс администратором.';
+  dialog.showModal();
+}
+paymentField('payment-account-show').addEventListener('change',event=>{
+  paymentField('payment-account-password').type=event.target.checked?'text':'password';
+});
+paymentField('payment-account-dialog').addEventListener('close',()=>{
+  paymentField('payment-account-login').value='';
+  paymentField('payment-account-password').value='';
+  paymentField('payment-account-show').checked=false;
+});
 paymentForm.querySelectorAll('[data-close-payment]').forEach(button=>button.addEventListener('click',()=>paymentDialog.close()));
 paymentDialog.addEventListener('cancel',event=>{if(paymentBusy)event.preventDefault()});
 paymentFields.studentMode.addEventListener('change',()=>{
