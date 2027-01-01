@@ -399,6 +399,15 @@
       throw error;
     }
 
+    async function getContractPaymentPhone() {
+      await requireAdmin();
+      const settings = assertResult(
+        await client.from('contract_issuer_settings').select('payment_phone').eq('id', 1).maybeSingle(),
+        'Не удалось загрузить реквизиты исполнителя'
+      );
+      return settings?.payment_phone || null;
+    }
+
     async function getPaymentContractUrl(paymentId, expiresIn = 300, download = false) {
       await requireAdmin();
       if (!paymentId) throw new Error('Не указан абонемент.');
@@ -458,6 +467,7 @@
       savePricing,
       uploadPaymentContract,
       savePaymentWithContract,
+      getContractPaymentPhone,
       getPaymentContractUrl,
       deletePaymentContract,
       rollbackNewPayment,

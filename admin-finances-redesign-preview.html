@@ -295,7 +295,7 @@ header[data-purpose="top-header"] [data-profile] > div:last-child {
   </div>
 </dialog>
 <script src="assets/admin-redesign-session.js"></script>
-<script src="assets/admin-finances-data.js?v=20270101-contract-auth"></script>
+<script src="assets/admin-finances-data.js?v=20270101-contract-issuer"></script>
 <script src="assets/admin-contract-template.js?v=3"></script>
 <script src="assets/admin-contract-document.js?v=6"></script>
 <script src="assets/admin-pdf-preview.js?v=20270101-viewer"></script>
@@ -576,10 +576,10 @@ function previewContractDraft(file, draft){
   paymentField('contractViewerDialog').showModal();
   YORK_PDF_PREVIEW.open('contractViewerFrame',activeContractObjectUrl,file.type);
 }
-function createContractFile(draft){
+async function createContractFile(draft){
   return YORK_CONTRACT_DOCUMENT.createFile(draft,{
     environment:financeEnvironment,
-    paymentPhone:financeSnapshot?.pricing?.contract_payment_phone||null
+    paymentPhone:await financeRepository.getContractPaymentPhone()
   });
 }
 function generatedContractError(form){

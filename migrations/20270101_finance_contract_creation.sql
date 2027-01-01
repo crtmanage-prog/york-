@@ -16,9 +16,21 @@ drop index public.payments_contract_number_unique_idx;
 
 alter table public.payment_contracts add column representative_full_name text;
 
-alter table public.pricing_settings
-  add column if not exists contract_payment_phone text
-  check (contract_payment_phone is null or contract_payment_phone ~ '^\+7[0-9]{10}$');
+-- Pricing has a public read policy on legacy installations. Keep payment details separate.
+create table public.contract_issuer_settings (
+  id smallint primary key check (id = 1),
+  payment_phone text check (payment_phone is null or payment_phone ~ '^\+7[0-9]{10}$')
+);
+
+alter table public.contract_issuer_settings enable row level security;
+revoke all on table public.contract_issuer_settings from public, anon, authenticated, service_role;
+grant select on table public.contract_issuer_settings to authenticated;
+
+create policy contract_issuer_admin_read on public.contract_issuer_settings
+  for select to authenticated
+  using ((select public.is_admin()));
+
+insert into public.contract_issuer_settings (id) values (1);
 
 create or replace function public.admin_resolve_contract_student(p_operation uuid, p_student jsonb)
 returns uuid
