@@ -64,7 +64,7 @@
     async function loadSnapshot() {
       await requireAdmin();
       const [studentsResult, teachersResult, paymentsResult, lessonsResult, expensesResult, pricingResult, linksResult, contractsResult] = await Promise.all([
-        client.from('profiles').select('id,full_name,role,student_status,format,level,teacher_id,group_id,created_at')
+        client.from('profiles').select('id,full_name,role,student_status,format,level,teacher_id,group_id,created_at,contact_telegram,contact_phone,contact_email')
           .eq('role', 'student').order('full_name'),
         client.from('profiles').select('id,full_name,role,rate_solo,rate_crew').eq('role', 'teacher').order('full_name'),
         client.from('payments').select('*, profiles!payments_student_id_fkey(id,full_name)')
@@ -294,6 +294,41 @@
       return { payment_id: paymentId, storage_path: path, file_name: file.name, content_type: contentType, size_bytes: file.size };
     }
 
+    async function savePaymentWithContract({ payment, student, file, source, representative }) {
+      await requireAdmin();
+      const id = crypto.randomUUID();
+      const bucket = client.storage.from(CONTRACT_BUCKET);
+      if (source) {
+        const record = assertResult(await client.from('payment_contracts').select('storage_path,file_name,content_type')
+          .eq('payment_id', source).eq('student_id', payment.student_id).single(), 'Договор ученика не найден');
+        const blob = assertResult(await bucket.download(record.storage_path), 'Не удалось получить исходный договор');
+        file = new File([blob], record.file_name, { type: record.content_type });
+      }
+      if (!file || file.size < 1 || file.size > MAX_CONTRACT_BYTES || !CONTRACT_TYPES.has(file.type)) {
+        throw new Error('Допустимы PDF, PNG, JPG или WEBP до 10 МБ.');
+      }
+      const path = id + '/contract';
+      assertResult(await bucket.upload(path, file, { contentType: file.type, upsert: false }), 'Не удалось загрузить договор');
+      const { data, error } = await client.rpc('admin_save_payment_contract', {
+        p_payment: { ...payment, id },
+        p_student: student ? { ...student, id: crypto.randomUUID() } : null,
+        p_file: {
+          path, file_name: file.name, content_type: file.type, size_bytes: file.size,
+          representative_full_name: representative || null
+        },
+        p_source: source || null
+      });
+      if (!error) return data;
+      const check = await client.from('payment_contracts').select('payment_id').eq('payment_id', id).maybeSingle();
+      if (check.data) return check.data.payment_id;
+      if (check.error || !error.code || error.code.startsWith('PGRST0')) {
+        throw new Error('Не удалось подтвердить сохранение. Проверьте реестр перед повтором.');
+      }
+      const { error: cleanupError } = await bucket.remove([path]);
+      if (cleanupError) throw new Error(`Абонемент не сохранён. Не удалось убрать подготовленный файл (${path}): ${cleanupError.message}`);
+      throw error;
+    }
+
     async function getPaymentContractUrl(paymentId, expiresIn = 300, download = false) {
       await requireAdmin();
       if (!paymentId) throw new Error('Не указан абонемент.');
@@ -352,6 +387,7 @@
       deleteExpense,
       savePricing,
       uploadPaymentContract,
+      savePaymentWithContract,
       getPaymentContractUrl,
       deletePaymentContract,
       rollbackNewPayment,

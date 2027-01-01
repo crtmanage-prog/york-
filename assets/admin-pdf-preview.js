@@ -43,6 +43,7 @@
         .york-pdf-image{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:auto;background:#fff;box-shadow:0 2px 10px #00000018}
         .york-pdf-message{margin:auto;padding:1.5rem;text-align:center;font-family:inherit;font-size:13px;line-height:1.5;color:#52525b}
         .york-pdf-message a{display:inline-block;margin-top:.65rem;color:#27272a;text-decoration:underline}
+        .york-pdf-viewer [hidden]{display:none!important}
       </style>
       <div class="york-pdf-toolbar" aria-label="Управление просмотром PDF">
         <button type="button" data-pdf-prev aria-label="Предыдущая страница">‹</button>
@@ -54,7 +55,7 @@
       <div class="york-pdf-viewport" data-pdf-viewport><p class="york-pdf-message" data-pdf-message>Загружаем договор…</p><canvas class="york-pdf-canvas" data-pdf-canvas hidden></canvas><img class="york-pdf-image" data-pdf-image alt="Предпросмотр договора" hidden></div>`;
     frame.replaceWith(box);
 
-    const state = { box, pdf: null, task: null, page: 1, scale: 1, url: null, rendering: false, image: false };
+    const state = { box, pdf: null, task: null, page: 1, scale: 1, url: null, revision: 0, rendering: null, image: false };
     viewers.set(id, state);
     box.querySelector('[data-pdf-prev]').addEventListener('click', () => changePage(id, -1));
     box.querySelector('[data-pdf-next]').addEventListener('click', () => changePage(id, 1));
@@ -66,30 +67,40 @@
 
   async function render(id) {
     const s = viewers.get(id);
-    if (!s?.pdf || s.rendering) return;
-    s.rendering = true;
+    if (!s?.pdf || s.rendering === s.revision) return;
+    const { pdf, page: pageNumber, scale, revision } = s;
+    s.rendering = revision;
     try {
-      const page = await s.pdf.getPage(s.page);
-      const canvas = s.box.querySelector('[data-pdf-canvas]');
+      const page = await pdf.getPage(pageNumber);
+      if (s.revision !== revision) return;
+      const canvas = document.createElement('canvas');
+      canvas.className = 'york-pdf-canvas';
+      canvas.setAttribute('data-pdf-canvas', '');
       const viewportEl = s.box.querySelector('[data-pdf-viewport]');
       const base = page.getViewport({ scale: 1 });
       const fit = Math.max(.4, Math.min(2, (viewportEl.clientWidth - 32) / base.width));
-      const viewport = page.getViewport({ scale: fit * s.scale });
+      const viewport = page.getViewport({ scale: fit * scale });
       const ratio = Math.max(1, Math.min(2, root.devicePixelRatio || 1));
       const context = canvas.getContext('2d', { alpha: false });
       canvas.width = Math.floor(viewport.width * ratio);
       canvas.height = Math.floor(viewport.height * ratio);
       canvas.style.width = `${Math.floor(viewport.width)}px`;
       canvas.style.height = `${Math.floor(viewport.height)}px`;
-      canvas.hidden = false;
-      s.box.querySelector('[data-pdf-message]').hidden = true;
       await page.render({ canvasContext: context, viewport, transform: ratio === 1 ? null : [ratio, 0, 0, ratio, 0, 0] }).promise;
-      s.box.querySelector('[data-pdf-page]').textContent = `${s.page} / ${s.pdf.numPages}`;
-      s.box.querySelector('[data-pdf-prev]').disabled = s.page <= 1;
-      s.box.querySelector('[data-pdf-next]').disabled = s.page >= s.pdf.numPages;
+      if (s.revision !== revision) return;
+      s.box.querySelector('[data-pdf-canvas]').replaceWith(canvas);
+      s.box.querySelector('[data-pdf-message]').hidden = true;
+      s.box.querySelector('[data-pdf-page]').textContent = `${pageNumber} / ${pdf.numPages}`;
+      s.box.querySelector('[data-pdf-prev]').disabled = pageNumber <= 1;
+      s.box.querySelector('[data-pdf-next]').disabled = pageNumber >= pdf.numPages;
     } catch (error) {
-      showError(s, error);
-    } finally { s.rendering = false; }
+      if (s.revision === revision) showError(s, error);
+    } finally {
+      if (s.revision === revision) {
+        s.rendering = null;
+        if (s.page !== pageNumber || s.scale !== scale) render(id);
+      }
+    }
   }
 
   function showError(s, error) {
@@ -124,34 +135,53 @@
     return /\.(png|jpe?g|webp)(?:[?#]|$)/i.test(String(url || ''));
   }
 
+  function reset(s) {
+    const previous = s.task;
+    s.revision++;
+    s.task = null;
+    s.pdf = null;
+    s.rendering = null;
+    s.page = 1;
+    s.scale = 1;
+    s.box.querySelector('[data-pdf-page]').textContent = '— / —';
+    s.box.querySelector('[data-pdf-prev]').disabled = true;
+    s.box.querySelector('[data-pdf-next]').disabled = true;
+    s.box.querySelector('[data-pdf-viewport]').scrollTop = 0;
+    if (previous) previous.destroy().catch(() => {});
+    return s.revision;
+  }
+
   async function open(id, url, mimeType) {
     const s = mount(id);
-    if (s.task) { try { await s.task.destroy(); } catch {} }
-    s.pdf = null; s.url = url; s.page = 1; s.scale = 1; s.image = isImage(url, mimeType);
+    const revision = reset(s);
+    s.url = url; s.image = isImage(url, mimeType);
     const message = s.box.querySelector('[data-pdf-message]');
     message.textContent = 'Загружаем договор…'; message.hidden = false;
     s.box.querySelector('[data-pdf-canvas]').hidden = true;
     const image = s.box.querySelector('[data-pdf-image]'); image.hidden = true; image.removeAttribute('src');
     const toolbar = s.box.querySelector('.york-pdf-toolbar'); toolbar.hidden = s.image;
     if (s.image) {
-      image.onload = () => { message.hidden = true; image.hidden = false; };
-      image.onerror = () => showError(s, new Error('Не удалось загрузить изображение договора.'));
+      image.onload = () => { if (s.revision === revision) { message.hidden = true; image.hidden = false; } };
+      image.onerror = () => { if (s.revision === revision) showError(s, new Error('Не удалось загрузить изображение договора.')); };
       image.src = url;
       return;
     }
     try {
       const lib = await loadLibrary();
+      if (s.revision !== revision) return;
       s.task = lib.getDocument({ url, withCredentials: false, isEvalSupported: false });
-      s.pdf = await s.task.promise;
+      const pdf = await s.task.promise;
+      if (s.revision !== revision) return;
+      s.pdf = pdf;
       await render(id);
-    } catch (error) { showError(s, error); }
+    } catch (error) { if (s.revision === revision) showError(s, error); }
   }
 
   async function close(id) {
     const s = viewers.get(id);
     if (!s) return;
-    if (s.task) { try { await s.task.destroy(); } catch {} }
-    s.task = null; s.pdf = null; s.url = null; s.image = false;
+    reset(s);
+    s.url = null; s.image = false;
     s.box.querySelector('[data-pdf-canvas]').hidden = true;
     const image = s.box.querySelector('[data-pdf-image]'); image.hidden = true; image.removeAttribute('src');
     s.box.querySelector('.york-pdf-toolbar').hidden = false;
