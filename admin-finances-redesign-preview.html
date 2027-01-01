@@ -430,7 +430,7 @@ async function updatePurchase(id,changes){
 }
 const paymentForm=document.querySelector('#paymentDialog form');
 const paymentDialog=paymentForm.closest('dialog');
-const generatedContracts=financeEnvironment==='test';
+const generatedContracts=financeEnvironment==='test'||financeEnvironment==='production';
 const paymentFields=paymentForm.elements;
 const paymentField=id=>document.getElementById(id);
 const paymentSubmit=paymentForm.querySelector('[type="submit"]');
